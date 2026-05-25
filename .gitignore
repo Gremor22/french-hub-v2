@@ -1,0 +1,25 @@
+# macOS
+.DS_Store
+
+# Antigravity local files
+.antigravitycli/
+
+# dependencies / build
+node_modules/
+dist/
+build/
+
+# logs
+*.log
+npm-debug.log*
+
+# secrets
+.env
+.env.local
+.env.*.local
+
+# local runtime exports/backups
+localStorage-backup*.json
+anki-cache*.json
+backups/
+exports/

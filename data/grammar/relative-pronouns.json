@@ -1,0 +1,58 @@
+{
+  "id": "relative-pronouns",
+  "level": "A2",
+  "order": 309,
+  "status": "planned",
+  "prerequisites": ["subject-pronouns"],
+  "titlePl": "Zaimki względne",
+  "titleFr": "Les pronoms relatifs",
+  "shortDescription": "Zaimki względne qui / que / où / dont.",
+  "descriptionPl": "Zaimki względne (qui, que, où, dont) służą do łączenia zdań prostych w zdania złożone, zastępując powtarzające się rzeczowniki i pełniąc odpowiednie role składniowe.",
+  "learningGoals": [
+    "Rozumiem różnicę między qui (zaimek w funkcji podmiotu) a que (zaimek w funkcji dopełnienia bliższego).",
+    "Używam zaimka où do określania miejsca i czasu (gdzie, kiedy).",
+    "Rozumiem i potrafię użyć zaimka dont zastępującego dopełnienia wprowadzane przez przyimki z de (którego, o którym)."
+  ],
+  "lessonSteps": ["lesson"],
+  "exerciseFlow": ["lesson", "recognition", "guided", "production", "checkpoint", "summary"],
+  "masteryCriteria": {
+    "requiredCorrectRate": 0.85,
+    "priorityWeakTagThreshold": 3
+  },
+  "lesson": {
+    "sections": [
+      {
+        "titlePl": "Qui oraz Que / Qu'",
+        "contentPl": "- **qui**: zastępuje podmiot zdania podrzędnego. Po qui stoi zawsze czasownik (np. C'est un homme **qui** travaille – To człowiek, który pracuje).\n- **que / qu'**: zastępuje dopełnienie bliższe. Po que stoi zawsze podmiot i czasownik (np. C'est un livre **que** je lis – To książka, którą czytam; que skraca się do qu' przed samogłoską)."
+      },
+      {
+        "titlePl": "Où oraz Dont",
+        "contentPl": "- **où**: oznacza „gdzie” lub „kiedy” (np. La ville **où** j'habite – Miasto, w którym mieszkam; Le jour **où** je suis né – Dzień, w którym się urodziłem).\n- **dont**: zastępuje wyrażenia z przyimkiem de (np. o którym mówię, którego potrzebuję). Odpowiada polskiemu „którego”, „o którym” (np. C'est l'ami **dont** je parle – To przyjaciel, o którym mówię [bo mówimy: parler de quelqu'un])."
+      }
+    ],
+    "examples": [
+      { "fr": "C'est un film qui est très intéressant.", "pl": "To jest film, który jest bardzo ciekawy.", "notePl": "qui + czasownik (est)." },
+      { "fr": "C'est la chanson que j'aime.", "pl": "To jest piosenka, którą lubię.", "notePl": "que + podmiot (j') + czasownik (aime)." },
+      { "fr": "C'est la maison où je vis.", "pl": "To jest dom, w którym żyję.", "notePl": "où określa miejsce." },
+      { "fr": "Voici le livre dont j'ai besoin.", "pl": "Oto książka, której potrzebuję.", "notePl": "dont zastępuje de + livre (bo mówimy: avoir besoin de)." }
+    ],
+    "warnings": [
+      {
+        "id": "qui-que-vowel-exception",
+        "textPl": "Tylko que ulega skróceniu do qu' przed samogłoską! Zaimek qui nigdy się nie skraca (np. qui aime, a nie qu'aime)."
+      }
+    ]
+  },
+  "rules": [
+    {
+      "id": "qui-vs-que-rule",
+      "titlePl": "Qui vs Que",
+      "explanationPl": "qui + czasownik (funkcja podmiotu); que + podmiot (funkcja dopełnienia)."
+    },
+    {
+      "id": "ou-dont-rule",
+      "titlePl": "Où i Dont",
+      "explanationPl": "où = miejsce/czas; dont = zastępuje dopełnienie z de."
+    }
+  ]
+}

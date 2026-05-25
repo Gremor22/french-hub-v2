@@ -1,0 +1,88 @@
+{
+  "id": "indefinite-articles",
+  "level": "A0/A1",
+  "order": 8,
+  "status": "active",
+  "prerequisites": ["subject-pronouns", "etre", "avoir", "simple-sentence", "er-verbs-present", "negation-ne-pas", "simple-questions"],
+  "titlePl": "Rodzajniki nieokreślone: un / une / des",
+  "titleFr": "Les articles indéfinis : un / une / des",
+  "shortDescription": "Dobieranie un, une i des do rodzaju oraz liczby rzeczownika.",
+  "descriptionPl": "Uczysz się używać podstawowych rodzajników nieokreślonych przed policzalnymi rzeczownikami.",
+  "learningGoals": [
+    "Wiem, że un stoi przed jednym rzeczownikiem męskim.",
+    "Wiem, że une stoi przed jednym rzeczownikiem żeńskim.",
+    "Wiem, że des stoi przed rzeczownikiem w liczbie mnogiej.",
+    "Buduję proste zdania z avoir i c’est, nie pomijając rodzajnika."
+  ],
+  "lessonSteps": ["lesson"],
+  "exerciseFlow": ["lesson", "recognition", "guided", "production", "checkpoint", "summary"],
+  "masteryCriteria": {
+    "requiredCorrectRate": 0.85,
+    "requiredCheckpointRate": 0.8,
+    "maximumSeriousErrorCounts": {
+      "article_wrong_gender": 2,
+      "article_wrong_number": 2
+    },
+    "priorityWeakTagThreshold": 3
+  },
+  "lesson": {
+    "sections": [
+      {
+        "titlePl": "Po co są rodzajniki?",
+        "contentPl": "W języku francuskim przed policzalnym rzeczownikiem bardzo często potrzebny jest rodzajnik. Rodzajnik nieokreślony mówi o jednej rzeczy lub kilku rzeczach, których nie wskazujemy dokładnie."
+      },
+      {
+        "titlePl": "Trzy podstawowe formy",
+        "contentPl": "un + rzeczownik męski w liczbie pojedynczej; une + rzeczownik żeński w liczbie pojedynczej; des + rzeczownik w liczbie mnogiej."
+      },
+      {
+        "titlePl": "Ucz się rodzaju razem ze słowem",
+        "contentPl": "Po polsku rodzaj może nie podpowiadać francuskiej formy. Samochód to po francusku une voiture, ponieważ voiture jest rodzaju żeńskiego. Kawa to un café, ponieważ café jest rodzaju męskiego."
+      },
+      {
+        "titlePl": "Rodzajnik w zdaniu",
+        "contentPl": "Nie mówimy J’ai voiture. Poprawnie: J’ai une voiture. W tym module używamy też prostego zwrotu c’est, czyli „to jest”: C’est un livre."
+      },
+      {
+        "titlePl": "Najczęstsze błędy",
+        "contentPl": "Nie zamieniaj un z une, nie używaj des przed jednym rzeczownikiem i nie używaj un lub une przed liczbą mnogą. Nie pomijaj rodzajnika."
+      }
+    ],
+    "examples": [
+      { "fr": "un café", "pl": "kawa", "notePl": "Café jest rodzaju męskiego." },
+      { "fr": "une voiture", "pl": "samochód", "notePl": "Voiture jest rodzaju żeńskiego." },
+      { "fr": "un livre", "pl": "książka", "notePl": "Livre jest rodzaju męskiego." },
+      { "fr": "une maison", "pl": "dom", "notePl": "Maison jest rodzaju żeńskiego." },
+      { "fr": "des cafés", "pl": "kawy", "notePl": "W liczbie mnogiej używamy des." },
+      { "fr": "des voitures", "pl": "samochody", "notePl": "Des działa dla liczby mnogiej obu rodzajów." }
+    ],
+    "warnings": [
+      {
+        "id": "indefinite-negation-later",
+        "textPl": "Po przeczeniu un, une i des często zmieniają się w de lub d’. To osobna reguła; nie jest celem ćwiczeń ani checkpointu tego modułu."
+      }
+    ]
+  },
+  "rules": [
+    {
+      "id": "article-un-masculine-singular",
+      "titlePl": "Un",
+      "explanationPl": "Un stosujemy przed jednym rzeczownikiem rodzaju męskiego: un café, un livre."
+    },
+    {
+      "id": "article-une-feminine-singular",
+      "titlePl": "Une",
+      "explanationPl": "Une stosujemy przed jednym rzeczownikiem rodzaju żeńskiego: une voiture, une maison."
+    },
+    {
+      "id": "article-des-plural",
+      "titlePl": "Des",
+      "explanationPl": "Des stosujemy przed rzeczownikami w liczbie mnogiej: des cafés, des voitures."
+    }
+  ],
+  "mastery": {
+    "requiredCorrectRate": 0.85,
+    "requiredCheckpointRate": 0.8,
+    "requiredDifferentDays": 2
+  }
+}

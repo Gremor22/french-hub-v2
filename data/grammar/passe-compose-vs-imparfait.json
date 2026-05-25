@@ -1,0 +1,53 @@
+{
+  "id": "passe-compose-vs-imparfait",
+  "level": "A2",
+  "order": 303,
+  "status": "planned",
+  "prerequisites": ["passe-compose", "imparfait"],
+  "titlePl": "Passé composé vs imparfait",
+  "titleFr": "Passé composé vs imparfait",
+  "shortDescription": "Różnica między wydarzeniem a tłem.",
+  "descriptionPl": "Zrozumienie różnicy między passé composé a imparfait jest kluczem do poprawnego opowiadania historii w czasie przeszłym. Zasadniczo: passé composé opisuje wydarzenia, a imparfait opisuje tło i stany.",
+  "learningGoals": [
+    "Umiem zdecydować, którego czasu użyć do opisu tła (imparfait) a którego do konkretnego wydarzenia (passé composé).",
+    "Rozumiem strukturę zdań złożonych, w których trwająca czynność (imparfait) zostaje przerwana przez nagłe wydarzenie (passé composé).",
+    "Właściwie stosuję wskaźniki czasu (np. soudain, d'abord vs. souvent, pendant que)."
+  ],
+  "lessonSteps": ["lesson"],
+  "exerciseFlow": ["lesson", "recognition", "guided", "production", "checkpoint", "summary"],
+  "masteryCriteria": {
+    "requiredCorrectRate": 0.85,
+    "priorityWeakTagThreshold": 3
+  },
+  "lesson": {
+    "sections": [
+      {
+        "titlePl": "Podstawowe różnice",
+        "contentPl": "- **Imparfait** służy do opisywania tła (pogoda, wiek, wygląd, samopoczucie, czas), czynności ciągłych (bez określonego początku i końca) oraz nawyków z przeszłości (np. J'étais fatigué – Byłem zmęczony; Il pleuvait – Padało).\n- **Passé composé** służy do opisywania nagłych, konkretnych zdarzeń, czynności zakończonych oraz kolejnych punktów fabuły (np. J'ai mangé – Zjadłem; Le téléphone a sonné – Telefon zadzwonił)."
+      },
+      {
+        "titlePl": "Przerwanie czynności",
+        "contentPl": "Często łączymy oba te czasy w jednym zdaniu. Czynność trwającą w tle (imparfait) przerywa nagłe zdarzenie (passé composé):\n- Pendant qu'il lisait, le téléphone a sonné. (Podczas gdy czytał [imparfait], zadzwonił telefon [passé composé])."
+      }
+    ],
+    "examples": [
+      { "fr": "Il faisait beau quand nous sommes arrivés.", "pl": "Była ładna pogoda, kiedy przyjechaliśmy.", "notePl": "Il faisait beau (tło - imp) / sommes arrivés (wydarzenie - PC)." },
+      { "fr": "Je dormais quand tu as appelé.", "pl": "Spałem, kiedy zadzwoniłeś.", "notePl": "Je dormais (tło - imp) / as appelé (wydarzenie - PC)." },
+      { "fr": "Soudain, il a commencé à pleuvoir.", "pl": "Nagle zaczęło padać.", "notePl": "Soudain wskazuje na nagłe wydarzenie (a commencé - PC)." },
+      { "fr": "Souvent, nous visitions nos grands-parents.", "pl": "Często odwiedzaliśmy naszych dziadków.", "notePl": "Souvent wskazuje na nawyk (visitions - imp)." }
+    ],
+    "warnings": [
+      {
+        "id": "pc-imp-clash",
+        "textPl": "Nie używaj passé composé do opisywania pogody w tle, chyba że chcesz powiedzieć, że pogoda nagle uległa zmianie."
+      }
+    ]
+  },
+  "rules": [
+    {
+      "id": "pc-vs-imp-rules",
+      "titlePl": "Użycie czasów przeszłych",
+      "explanationPl": "imparfait = tło, opisy, nawyki; passé composé = nagłe, jednorazowe, zakończone akcje."
+    }
+  ]
+}

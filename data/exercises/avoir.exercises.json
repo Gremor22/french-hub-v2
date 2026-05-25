@@ -1,0 +1,420 @@
+[
+  {
+    "id": "avoir-rec-001",
+    "moduleId": "avoir",
+    "phase": "recognition",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "promptPl": "Co znaczy „j’ai”?",
+    "instructionPl": "Wybierz poprawne tłumaczenie.",
+    "miniRulePl": "j’ai = ja mam.",
+    "targetGrammar": ["avoir"],
+    "requires": [],
+    "options": [
+      "ja mam",
+      "ty masz",
+      "on ma",
+      "oni mają"
+    ],
+    "expectedAnswer": "ja mam",
+    "acceptedAnswers": [
+      "ja mam",
+      "mam"
+    ],
+    "feedbackCorrectPl": "Dobrze. j’ai = ja mam.",
+    "feedbackWrongPl": "Nie. j’ai znaczy ja mam.",
+    "errorTags": ["avoir_wrong_form"],
+    "correctAnswer": "ja mam",
+    "preAttemptHintPl": "Czasownik avoir znaczy „mieć”. Dopasuj osobę i formę czasownika.",
+    "postAttemptExplanationPl": "j’ai = ja mam. Je przed ai skraca się do j’.",
+    "teachingNotePl": "j’ai = ja mam.",
+    "errorFocus": ["avoir_wrong_form", "avoir"]
+  },
+  {
+    "id": "avoir-rec-002",
+    "moduleId": "avoir",
+    "phase": "recognition",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "promptPl": "Co znaczy „tu as”?",
+    "instructionPl": "Wybierz poprawne tłumaczenie.",
+    "miniRulePl": "tu as = ty masz.",
+    "targetGrammar": ["avoir"],
+    "requires": [],
+    "options": [
+      "ja mam",
+      "ty masz",
+      "ona ma",
+      "my mamy"
+    ],
+    "expectedAnswer": "ty masz",
+    "acceptedAnswers": [
+      "ty masz",
+      "masz"
+    ],
+    "feedbackCorrectPl": "Dobrze. tu as = ty masz.",
+    "feedbackWrongPl": "Nie. tu as znaczy ty masz.",
+    "errorTags": ["avoir_wrong_form"],
+    "correctAnswer": "ty masz",
+    "preAttemptHintPl": "Czasownik avoir znaczy „mieć”. Dopasuj osobę i formę czasownika.",
+    "postAttemptExplanationPl": "tu as = ty masz.",
+    "teachingNotePl": "tu as = ty masz.",
+    "errorFocus": ["avoir_wrong_form", "avoir"]
+  },
+  {
+    "id": "avoir-rec-003",
+    "moduleId": "avoir",
+    "phase": "recognition",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "promptPl": "Co znaczy „nous avons”?",
+    "instructionPl": "Wybierz poprawne tłumaczenie.",
+    "miniRulePl": "nous avons = my mamy.",
+    "targetGrammar": ["avoir"],
+    "requires": [],
+    "options": [
+      "ja mam",
+      "my mamy",
+      "wy macie",
+      "oni mają"
+    ],
+    "expectedAnswer": "my mamy",
+    "acceptedAnswers": [
+      "my mamy",
+      "mamy"
+    ],
+    "feedbackCorrectPl": "Dobrze. nous avons = my mamy.",
+    "feedbackWrongPl": "Nie. nous avons znaczy my mamy.",
+    "errorTags": ["avoir_wrong_form"],
+    "correctAnswer": "my mamy",
+    "preAttemptHintPl": "Czasownik avoir znaczy „mieć”. Dopasuj osobę i formę czasownika.",
+    "postAttemptExplanationPl": "nous avons = my mamy.",
+    "teachingNotePl": "nous avons = my mamy.",
+    "errorFocus": ["avoir_wrong_form", "avoir"]
+  },
+  {
+    "id": "avoir-rec-004",
+    "moduleId": "avoir",
+    "phase": "recognition",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "promptPl": "Co znaczy „ils ont”?",
+    "instructionPl": "Wybierz poprawne tłumaczenie.",
+    "miniRulePl": "ils ont = oni mają.",
+    "targetGrammar": ["avoir"],
+    "requires": [],
+    "options": [
+      "on ma",
+      "my mamy",
+      "wy macie",
+      "oni mają"
+    ],
+    "expectedAnswer": "oni mają",
+    "acceptedAnswers": [
+      "oni mają",
+      "mają"
+    ],
+    "feedbackCorrectPl": "Dobrze. ils ont = oni mają.",
+    "feedbackWrongPl": "Nie. ils ont znaczy oni mają.",
+    "errorTags": ["avoir_wrong_form"],
+    "correctAnswer": "oni mają",
+    "preAttemptHintPl": "Czasownik avoir znaczy „mieć”. Dopasuj osobę i formę czasownika.",
+    "postAttemptExplanationPl": "ils ont = oni mają.",
+    "teachingNotePl": "ils ont = oni mają.",
+    "errorFocus": ["avoir_wrong_form", "avoir"]
+  },
+  {
+    "id": "avoir-guided-001",
+    "moduleId": "avoir",
+    "phase": "guided",
+    "type": "short_answer",
+    "difficulty": 2,
+    "promptPl": "Uzupełnij: J’___ un café.",
+    "instructionPl": "Wpisz tylko brakującą formę avoir.",
+    "miniRulePl": "Po j’ używamy ai.",
+    "targetGrammar": ["avoir"],
+    "grammarTargets": ["j'ai"],
+    "glossItems": [
+      {
+        "surface": "J’",
+        "lexiconId": "pronoun-je",
+        "translationPl": "ja",
+        "notePl": "Zaimek osobowy."
+      },
+      {
+        "surface": "un café",
+        "lexiconId": "coffee",
+        "translationPl": "kawa",
+        "notePl": "Kawa (rodzaj męski)."
+      }
+    ],
+    "requires": [],
+    "options": [],
+    "expectedAnswer": "ai",
+    "acceptedAnswers": ["ai"],
+    "feedbackCorrectPl": "Dobrze. J'ai un café.",
+    "feedbackWrongPl": "Nie. Po j’ używamy ai.",
+    "errorTags": ["avoir_wrong_form"],
+    "correctAnswer": "ai",
+    "preAttemptHintPl": "Wpisz tylko brakującą formę czasownika avoir.",
+    "postAttemptExplanationPl": "Po j’ (skróconym je) używamy ai: j’ai.",
+    "teachingNotePl": "j’ai = ja mam.",
+    "errorFocus": ["avoir_wrong_form", "avoir"]
+  },
+  {
+    "id": "avoir-guided-002",
+    "moduleId": "avoir",
+    "phase": "guided",
+    "type": "short_answer",
+    "difficulty": 2,
+    "promptPl": "Uzupełnij: Tu ___ un livre.",
+    "instructionPl": "Wpisz tylko brakującą formę avoir.",
+    "miniRulePl": "Po tu używamy as.",
+    "targetGrammar": ["avoir"],
+    "grammarTargets": ["tu as"],
+    "glossItems": [
+      {
+        "surface": "Tu",
+        "lexiconId": "pronoun-tu",
+        "translationPl": "ty",
+        "notePl": "Zaimek osobowy."
+      },
+      {
+        "surface": "un livre",
+        "lexiconId": "book",
+        "translationPl": "książka",
+        "notePl": "Książka (rodzaj męski)."
+      }
+    ],
+    "requires": [],
+    "options": [],
+    "expectedAnswer": "as",
+    "acceptedAnswers": ["as"],
+    "feedbackCorrectPl": "Dobrze. Tu as un livre.",
+    "feedbackWrongPl": "Nie. Po tu używamy as.",
+    "errorTags": ["avoir_wrong_form"],
+    "correctAnswer": "as",
+    "preAttemptHintPl": "Wpisz tylko brakującą formę czasownika avoir.",
+    "postAttemptExplanationPl": "Po tu używamy as: tu as.",
+    "teachingNotePl": "tu as = ty masz.",
+    "errorFocus": ["avoir_wrong_form", "avoir"]
+  },
+  {
+    "id": "avoir-guided-003",
+    "moduleId": "avoir",
+    "phase": "guided",
+    "type": "short_answer",
+    "difficulty": 2,
+    "promptPl": "Uzupełnij: Elle ___ une voiture.",
+    "instructionPl": "Wpisz tylko brakującą formę avoir.",
+    "miniRulePl": "Po elle używamy a.",
+    "targetGrammar": ["avoir"],
+    "grammarTargets": ["elle a"],
+    "glossItems": [
+      {
+        "surface": "Elle",
+        "lexiconId": "pronoun-elle",
+        "translationPl": "ona",
+        "notePl": "Zaimek osobowy."
+      },
+      {
+        "surface": "une voiture",
+        "lexiconId": "car",
+        "translationPl": "samochód",
+        "notePl": "Samochód (rodzaj żeński)."
+      }
+    ],
+    "requires": [],
+    "options": [],
+    "expectedAnswer": "a",
+    "acceptedAnswers": ["a"],
+    "feedbackCorrectPl": "Dobrze. Elle a une voiture.",
+    "feedbackWrongPl": "Nie. Po elle używamy a.",
+    "errorTags": ["avoir_wrong_form"],
+    "correctAnswer": "a",
+    "preAttemptHintPl": "Wpisz tylko brakującą formę czasownika avoir.",
+    "postAttemptExplanationPl": "Po elle używamy a: elle a.",
+    "teachingNotePl": "elle a = ona ma.",
+    "errorFocus": ["avoir_wrong_form", "avoir"]
+  },
+  {
+    "id": "avoir-guided-004",
+    "moduleId": "avoir",
+    "phase": "guided",
+    "type": "short_answer",
+    "difficulty": 2,
+    "promptPl": "Uzupełnij: Nous ___ un chien.",
+    "instructionPl": "Wpisz tylko brakującą formę avoir.",
+    "miniRulePl": "Po nous używamy avons.",
+    "targetGrammar": ["avoir"],
+    "grammarTargets": ["nous avons"],
+    "glossItems": [
+      {
+        "surface": "Nous",
+        "lexiconId": "pronoun-nous",
+        "translationPl": "my",
+        "notePl": "Zaimek osobowy."
+      },
+      {
+        "surface": "un chien",
+        "lexiconId": "dog",
+        "translationPl": "pies",
+        "notePl": "Pies (rodzaj męski)."
+      }
+    ],
+    "requires": [],
+    "options": [],
+    "expectedAnswer": "avons",
+    "acceptedAnswers": ["avons"],
+    "feedbackCorrectPl": "Dobrze. Nous avons un chien.",
+    "feedbackWrongPl": "Nie. Po nous używamy avons.",
+    "errorTags": ["avoir_wrong_form"],
+    "correctAnswer": "avons",
+    "preAttemptHintPl": "Wpisz tylko brakującą formę czasownika avoir.",
+    "postAttemptExplanationPl": "Po nous używamy avons: nous avons.",
+    "teachingNotePl": "nous avons = my mamy.",
+    "errorFocus": ["avoir_wrong_form", "avoir"]
+  },
+  {
+    "id": "avoir-prod-001",
+    "moduleId": "avoir",
+    "phase": "production",
+    "type": "short_answer",
+    "difficulty": 4,
+    "promptPl": "Napisz po francusku: Mam kawę.",
+    "instructionPl": "Napisz całe zdanie.",
+    "miniRulePl": "Mam = J’ai.",
+    "targetGrammar": ["avoir"],
+    "grammarTargets": ["j'ai"],
+    "lexicalItems": [
+      {
+        "plText": "kawę",
+        "lexiconId": "coffee",
+        "requiredForm": "un café",
+        "role": "support_vocab"
+      }
+    ],
+    "requires": [],
+    "options": [],
+    "expectedAnswer": "J’ai un café.",
+    "acceptedAnswers": [
+      "J’ai un café",
+      "j’ai un café",
+      "J'ai un café",
+      "j'ai un café"
+    ],
+    "feedbackCorrectPl": "Dobrze. J’ai un café.",
+    "feedbackWrongPl": "Nie. Poprawnie: J’ai un café.",
+    "errorTags": ["avoir_wrong_form"],
+    "correctAnswer": "J’ai un café.",
+    "preAttemptHintPl": "Napisz całe zdanie. Pamiętaj o skróceniu je do j’ przed ai.",
+    "postAttemptExplanationPl": "Dla „ja mam” używamy j’ai. Kawa to un café.",
+    "teachingNotePl": "j’ai = ja mam.",
+    "errorFocus": ["avoir_wrong_form", "avoir"]
+  },
+  {
+    "id": "avoir-prod-002",
+    "moduleId": "avoir",
+    "phase": "production",
+    "type": "short_answer",
+    "difficulty": 4,
+    "promptPl": "Napisz po francusku: Masz książkę.",
+    "instructionPl": "Napisz całe zdanie.",
+    "miniRulePl": "Masz = Tu as.",
+    "targetGrammar": ["avoir"],
+    "grammarTargets": ["tu as"],
+    "lexicalItems": [
+      {
+        "plText": "książkę",
+        "lexiconId": "book",
+        "requiredForm": "un livre",
+        "role": "support_vocab"
+      }
+    ],
+    "requires": [],
+    "options": [],
+    "expectedAnswer": "Tu as un livre.",
+    "acceptedAnswers": [
+      "Tu as un livre",
+      "tu as un livre"
+    ],
+    "feedbackCorrectPl": "Dobrze. Tu as un livre.",
+    "feedbackWrongPl": "Nie. Poprawnie: Tu as un livre.",
+    "errorTags": ["avoir_wrong_form"],
+    "correctAnswer": "Tu as un livre.",
+    "preAttemptHintPl": "Napisz całe zdanie. Dopasuj formę avoir do osoby tu.",
+    "postAttemptExplanationPl": "Dla „ty masz” używamy tu as. Książka to un livre.",
+    "teachingNotePl": "tu as = ty masz.",
+    "errorFocus": ["avoir_wrong_form", "avoir"]
+  },
+  {
+    "id": "avoir-prod-003",
+    "moduleId": "avoir",
+    "phase": "production",
+    "type": "short_answer",
+    "difficulty": 4,
+    "promptPl": "Napisz po francusku: Mamy psa.",
+    "instructionPl": "Napisz całe zdanie.",
+    "miniRulePl": "Mamy = Nous avons.",
+    "targetGrammar": ["avoir"],
+    "grammarTargets": ["nous avons"],
+    "lexicalItems": [
+      {
+        "plText": "psa",
+        "lexiconId": "dog",
+        "requiredForm": "un chien",
+        "role": "support_vocab"
+      }
+    ],
+    "requires": [],
+    "options": [],
+    "expectedAnswer": "Nous avons un chien.",
+    "acceptedAnswers": [
+      "Nous avons un chien",
+      "nous avons un chien"
+    ],
+    "feedbackCorrectPl": "Dobrze. Nous avons un chien.",
+    "feedbackWrongPl": "Nie. Poprawnie: Nous avons un chien.",
+    "errorTags": ["avoir_wrong_form"],
+    "correctAnswer": "Nous avons un chien.",
+    "preAttemptHintPl": "Napisz całe zdanie. Dopasuj formę avoir do osoby nous.",
+    "postAttemptExplanationPl": "Dla „my mamy” używamy nous avons. Pies to un chien.",
+    "teachingNotePl": "nous avons = my mamy.",
+    "errorFocus": ["avoir_wrong_form", "avoir"]
+  },
+  {
+    "id": "avoir-prod-004",
+    "moduleId": "avoir",
+    "phase": "production",
+    "type": "short_answer",
+    "difficulty": 4,
+    "promptPl": "Napisz po francusku: Oni mają samochód.",
+    "instructionPl": "Napisz całe zdanie.",
+    "miniRulePl": "Oni mają = Ils ont.",
+    "targetGrammar": ["avoir"],
+    "grammarTargets": ["ils ont"],
+    "lexicalItems": [
+      {
+        "plText": "samochód",
+        "lexiconId": "car",
+        "requiredForm": "une voiture",
+        "role": "support_vocab"
+      }
+    ],
+    "requires": [],
+    "options": [],
+    "expectedAnswer": "Ils ont une voiture.",
+    "acceptedAnswers": [
+      "Ils ont une voiture",
+      "ils ont une voiture"
+    ],
+    "feedbackCorrectPl": "Dobrze. Ils ont une voiture.",
+    "feedbackWrongPl": "Nie. Poprawnie: Ils ont une voiture.",
+    "errorTags": ["avoir_wrong_form"],
+    "correctAnswer": "Ils ont une voiture.",
+    "preAttemptHintPl": "Napisz całe zdanie. Dopasuj formę avoir do osoby ils.",
+    "postAttemptExplanationPl": "Dla „oni mają” używamy ils ont. Samochód to une voiture.",
+    "teachingNotePl": "ils ont = oni mają.",
+    "errorFocus": ["avoir_wrong_form", "avoir"]
+  }
+]

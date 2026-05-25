@@ -1,0 +1,58 @@
+{
+  "id": "passe-recent",
+  "level": "A1",
+  "order": 207,
+  "status": "planned",
+  "prerequisites": ["subject-pronouns"],
+  "titlePl": "Passé récent",
+  "titleFr": "Le passé récent",
+  "shortDescription": "venir de + infinitif i bliska przeszłość.",
+  "descriptionPl": "Czas przeszły bliski (le passé récent) wyraża czynność, która wydarzyła się przed chwilą (dosłownie „właśnie co się stało”). Tworzy się go za pomocą odmienionego czasownika venir, przyimka de oraz bezokolicznika.",
+  "learningGoals": [
+    "Znam odmianę czasownika venir w czasie teraźniejszym.",
+    "Rozumiem budowę konstrukcji venir de + bezokolicznik.",
+    "Potrafię stosować elizję de -> d' przed samogłoską (np. venir d'arriver)."
+  ],
+  "lessonSteps": ["lesson"],
+  "exerciseFlow": ["lesson", "recognition", "guided", "production", "checkpoint", "summary"],
+  "masteryCriteria": {
+    "requiredCorrectRate": 0.85,
+    "priorityWeakTagThreshold": 3
+  },
+  "lesson": {
+    "sections": [
+      {
+        "titlePl": "Odmiana czasownika venir",
+        "contentPl": "Czasownik venir jest nieregularny:\n- je viens (ja przychodzę/pochodzę)\n- tu viens\n- il/elle/on vient\n- nous venons\n- vous venez\n- ils/elles viennent"
+      },
+      {
+        "titlePl": "Budowa passé récent",
+        "contentPl": "Konstrukcja wygląda tak:\n\n**[Podmiot] + [odmienione venir] + de / d' + [bezokolicznik]**\n\nPrzykłady:\n- Je viens de manger. (Właśnie zjadłem / Przed chwilą jadłem).\n- Il vient d'arriver. (On właśnie przyjechał / Przed chwilą przyjechał)."
+      }
+    ],
+    "examples": [
+      { "fr": "Je viens de parler.", "pl": "Właśnie mówiłem.", "notePl": "Czynność zakończona przed chwilą." },
+      { "fr": "Nous venons de finir les devoirs.", "pl": "Właśnie skończyliśmy zadania domowe.", "notePl": "venons de + finir." },
+      { "fr": "Ils viennent de danser.", "pl": "Oni przed chwilą tańczyli.", "notePl": "viennent de + danser." },
+      { "fr": "Elle vient d'écouter la radio.", "pl": "Ona właśnie słuchała radia.", "notePl": "d' przed samogłoską é." }
+    ],
+    "warnings": [
+      {
+        "id": "recent-past-de-obligatory",
+        "textPl": "Nie zapominaj o przyimku de (lub d') między venir a bezokolicznikiem! Je viens manger oznacza „przychodzę jeść”, a Je viens de manger oznacza „właśnie zjadłem”."
+      }
+    ]
+  },
+  "rules": [
+    {
+      "id": "venir-conjugation",
+      "titlePl": "Odmiana venir",
+      "explanationPl": "viens, viens, vient, venons, venez, viennent."
+    },
+    {
+      "id": "passe-recent-structure",
+      "titlePl": "Konstrukcja passé récent",
+      "explanationPl": "podmiot + venir + de + bezokolicznik."
+    }
+  ]
+}

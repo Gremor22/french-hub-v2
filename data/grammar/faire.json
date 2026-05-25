@@ -1,0 +1,67 @@
+{
+  "id": "faire",
+  "level": "A1",
+  "order": 202,
+  "status": "planned",
+  "prerequisites": ["subject-pronouns", "etre", "avoir"],
+  "titlePl": "Faire",
+  "titleFr": "Le verbe faire",
+  "shortDescription": "Czasownik robić oraz pogoda.",
+  "descriptionPl": "Faire oznacza „robić” lub „tworzyć”. Jest kluczowym czasownikiem nieregularnym, używanym w wielu wyrażeniach dotyczących pogody, sportu i codziennych zajęć.",
+  "learningGoals": [
+    "Znam odmianę czasownika faire w czasie teraźniejszym.",
+    "Potrafię opisać pogodę za pomocą wyrażeń z faire (np. Il fait beau).",
+    "Używam faire z przyimkami ściągniętymi do opisywania sportów i hobby (np. faire du ski)."
+  ],
+  "lessonSteps": ["lesson"],
+  "exerciseFlow": ["lesson", "recognition", "guided", "production", "checkpoint", "summary"],
+  "masteryCriteria": {
+    "requiredCorrectRate": 0.85,
+    "priorityWeakTagThreshold": 3
+  },
+  "lesson": {
+    "sections": [
+      {
+        "titlePl": "Odmiana czasownika faire",
+        "contentPl": "Czasownik faire jest nieregularny:\n- je fais (ja robię)\n- tu fais (ty robisz)\n- il/elle/on fait (on/ona robi)\n- nous faisons (my robimy)\n- vous faites (wy robicie)\n- ils/elles font (oni/one robią)"
+      },
+      {
+        "titlePl": "Opis pogody (Expressions météo)",
+        "contentPl": "Do opisu pogody używamy bezosobowego „Il fait”:\n- Il fait beau (Jest ładna pogoda)\n- Il fait mauvais (Jest brzydka pogoda)\n- Il fait froid (Jest zimno)\n- Il fait chaud (Jest ciepło)"
+      },
+      {
+        "titlePl": "Sporty i aktywności",
+        "contentPl": "Konstrukcja: faire + du/de la/de l'/des + rzeczownik:\n- faire du sport (uprawiać sport)\n- faire du bateau (pływać łódką)\n- faire du ski (jeździć na nartach)\n- faire une promenade (spacerować)"
+      }
+    ],
+    "examples": [
+      { "fr": "Qu'est-ce que tu fais?", "pl": "Co robisz?", "notePl": "Standardowe pytanie." },
+      { "fr": "Il fait froid aujourd'hui.", "pl": "Jest dzisiaj zimno.", "notePl": "Opis pogody." },
+      { "fr": "Nous faisons du ski.", "pl": "Jeździmy na nartach.", "notePl": "faire du ski." },
+      { "fr": "Vous faites vos devoirs.", "pl": "Robicie swoje zadania domowe.", "notePl": "faire ses devoirs." }
+    ],
+    "warnings": [
+      {
+        "id": "faire-irregular-vous",
+        "textPl": "Uważaj na formę vous: vous faites (nie: vous faisez) oraz ils font (nie: ils faisent)."
+      }
+    ]
+  },
+  "rules": [
+    {
+      "id": "faire-conjugation",
+      "titlePl": "Odmiana faire",
+      "explanationPl": "fais, fais, fait, faisons, faites, font."
+    },
+    {
+      "id": "faire-weather",
+      "titlePl": "Wyrażenia pogodowe",
+      "explanationPl": "Il fait beau / mauvais / chaud / froid."
+    },
+    {
+      "id": "faire-activities",
+      "titlePl": "Sporty i zajęcia z faire",
+      "explanationPl": "Użycie du/de la/des po czasowniku faire."
+    }
+  ]
+}

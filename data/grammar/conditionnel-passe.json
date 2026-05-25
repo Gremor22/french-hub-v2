@@ -1,0 +1,53 @@
+{
+  "id": "conditionnel-passe",
+  "level": "B1",
+  "order": 403,
+  "status": "planned",
+  "prerequisites": ["subject-pronouns", "conditionnel-present", "passe-compose"],
+  "titlePl": "Conditionnel passé",
+  "titleFr": "Le conditionnel passé",
+  "shortDescription": "Warunkowość w przeszłości.",
+  "descriptionPl": "Tryb warunkowy przeszły (le conditionnel passé) służy do wyrażania żalu, wyrzutów sumienia, formułowania spóźnionych rad lub opisywania hipotez dotyczących przeszłości (odpowiednik polskiego „zrobiłbym był”, „byłbym poszedł”).",
+  "learningGoals": [
+    "Rozumiem zastosowanie trybu warunkowego przeszłego do wyrażania żalu i niedoszłych zdarzeń.",
+    "Potrafię odmienić czasowniki posiłkowe avoir i être w trybie conditionnel présent.",
+    "Buduję poprawne zdania wyrażające żal z użyciem czasowników vouloir, pouvoir, devoir w conditionnel passé."
+  ],
+  "lessonSteps": ["lesson"],
+  "exerciseFlow": ["lesson", "recognition", "guided", "production", "checkpoint", "summary"],
+  "masteryCriteria": {
+    "requiredCorrectRate": 0.85,
+    "priorityWeakTagThreshold": 3
+  },
+  "lesson": {
+    "sections": [
+      {
+        "titlePl": "Budowa conditionnel passé",
+        "contentPl": "Tryb warunkowy przeszły jest czasem złożonym. Tworzymy go za pomocą:\n\n**czasownik posiłkowy (avoir lub être) w conditionnel présent** + **imiesłów przeszły (participe passé)**\n\nOdmiana czasowników posiłkowych w conditionnel présent:\n- **avoir**: j'aurais, tu aurais, il aurait, nous aurions, vous auriez, ils auraient\n- **être**: je serais, tu serais, il serait, nous serions, vous seriez, ils seraient\n\nZasady wyboru czasownika posiłkowego oraz uzgadniania końcówek są **identyczne** jak w passé composé."
+      },
+      {
+        "titlePl": "Wyrażanie żalu i modalności",
+        "contentPl": "Conditionnel passé jest bardzo często używany do mówienia, że żałujemy, że coś się stało lub nie stało w przeszłości. Szczególnie popularne są konstrukcje z czasownikami modalnymi:\n- **J'aurais voulu...** (Bardzo chciałem... / Chciałbym..., ale nie mogłem)\n- **J'aurais pu...** (Mógłbym był... / Mogłem...)\n- **J'aurais dû...** (Powinienem był... / Musiałem...)\n\nPrzykład:\n- J'aurais voulu visiter Paris. (Bardzo chciałem zwiedzić Paryż / Żałuję, że nie zwiedziłem)."
+      }
+    ],
+    "examples": [
+      { "fr": "J'aurais voulu t'aider.", "pl": "Chciałem ci pomóc (ale nie mogłem).", "notePl": "j'aurais voulu." },
+      { "fr": "Elle serait venue si tu l'avais appelée.", "pl": "Ona przyszłaby (byłaby przyszła), gdybyś do niej zadzwonił.", "notePl": "venir z être (serait venue)." },
+      { "fr": "Tu aurais dû faire tes devoirs.", "pl": "Powinieneś był zrobić swoje zadania.", "notePl": "devoir w CP (aurais dû)." },
+      { "fr": "Il aurait été content.", "pl": "Byłby zadowolony (wtedy).", "notePl": "être w CP (aurait été)." }
+    ],
+    "warnings": [
+      {
+        "id": "cp-past-regret",
+        "textPl": "Nie myl conditionnel présent (np. je serais content – byłbym teraz zadowolony) z conditionnel passé (np. j'aurais été content – byłbym wtedy zadowolony)."
+      }
+    ]
+  },
+  "rules": [
+    {
+      "id": "cp-formation",
+      "titlePl": "Budowa conditionnel passé",
+      "explanationPl": "podmiot + avoir/être w conditionnel présent + participe passé."
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "id": "infinitif-passe",
+  "level": "B1",
+  "order": 409,
+  "status": "planned",
+  "prerequisites": ["subject-pronouns", "passe-compose"],
+  "titlePl": "Infinitif passé",
+  "titleFr": "L'infinitif passé",
+  "shortDescription": "Bezokolicznik przeszły.",
+  "descriptionPl": "Bezokolicznik przeszły (l'infinitif passé) służy do wyrażania czynności, która zakończyła się przed czynnością główną. Najczęściej stosujemy go po przyimku „après” (po).",
+  "learningGoals": [
+    "Rozumiem zastosowanie bezokolicznika przeszłego do wyrażania uprzedniości.",
+    "Potrafię poprawnie zbudować bezokolicznik przeszły przy użyciu avoir/être oraz imiesłowu.",
+    "Pamiętam o uzgadnianiu imiesłowu (participe passé), gdy bezokolicznik przeszły łączy się z être."
+  ],
+  "lessonSteps": ["lesson"],
+  "exerciseFlow": ["lesson", "recognition", "guided", "production", "checkpoint", "summary"],
+  "masteryCriteria": {
+    "requiredCorrectRate": 0.85,
+    "priorityWeakTagThreshold": 3
+  },
+  "lesson": {
+    "sections": [
+      {
+        "titlePl": "Budowa infinitif passé",
+        "contentPl": "Bezokolicznik przeszły jest formą złożoną. Budujemy go według schematu:\n\n**bezokolicznik posiłkowego (avoir lub être)** + **imiesłów przeszły (participe passé)**\n\nPrzykłady:\n- **avoir** + *fini* -> **avoir fini** (skończywszy / po skończeniu)\n- **être** + *parti* -> **être parti** (wyjechawszy / po wyjechaniu)\n\nZasada wyboru posiłkowego (*avoir* lub *être*) jest taka sama jak w passé composé."
+      },
+      {
+        "titlePl": "Użycie z przyimkiem après",
+        "contentPl": "W języku francuskim po przyimku **après** (po) zawsze stosujemy bezokolicznik przeszły (w przeciwieństwie do języka polskiego, gdzie używamy rzeczownika odczasownikowego, np. *po zjedzeniu*, lub zdania podrzędnego, np. *po tym jak zjadłem*):\n- Après avoir mangé, je suis sorti. (Po zjedzeniu / Po tym jak zjadłem, wyszedłem).\n- Après être partie, elle a téléphoné. (Po wyjechaniu, ona zadzwoniła. Uwaga na uzgodnienie *partie* z 'elle')."
+      }
+    ],
+    "examples": [
+      { "fr": "Après avoir fini mes devoirs, je me suis couché.", "pl": "Po skończeniu zadań położyłem się spać.", "notePl": "avoir fini." },
+      { "fr": "Après être parti, il a regretté sa décision.", "pl": "Po wyjechaniu żałował swojej decyzji.", "notePl": "partir z être." },
+      { "fr": "Après avoir lu le livre, je l'ai rendu.", "pl": "Po przeczytaniu książki oddałem ją.", "notePl": "avoir lu." },
+      { "fr": "Après s'être levée, elle a pris un café.", "pl": "Po wstaniu (ona) wypiła kawę.", "notePl": "Zaimki zwrotne stoją przed bezokolicznikiem posiłkowym." }
+    ],
+    "warnings": [
+      {
+        "id": "ip-subject-identity",
+        "textPl": "Konstrukcję après + infinitif passé stosujemy tylko wtedy, gdy podmiotem obu czynności (wcześniejszej i późniejszej) jest ta sama osoba! W innym wypadku używamy zdania złożonego (np. Après qu'il est parti...)."
+      }
+    ]
+  },
+  "rules": [
+    {
+      "id": "ip-formation",
+      "titlePl": "Budowa bezokolicznika przeszłego",
+      "explanationPl": "avoir / être (w bezokoliczniku) + participe passé."
+    }
+  ]
+}

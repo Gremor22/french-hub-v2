@@ -1,0 +1,3267 @@
+{
+  "source": "Français interactif (2019 edition) — COERLL, University of Texas at Austin",
+  "license": "CC BY",
+  "language": "French",
+  "instruction_language": "English",
+  "total_entries": 77,
+  "schema_version": "1.0",
+  "fields": {
+    "id": "Grammar point identifier (chapter.number)",
+    "chapter": "Chapter number (integer)",
+    "chapter_title": "Chapter title in French",
+    "topic": "Short English description of the grammar point",
+    "category": "Grammar category (e.g. verb conjugation, articles, pronouns, tenses, etc.)",
+    "difficulty": "1 = beginner, 2 = intermediate, 3 = advanced",
+    "conjugation_table": "Object mapping pronoun → conjugated form (for verb entries)",
+    "forms": "Array of objects for non-verb grammar (articles, determiners, pronouns, etc.)",
+    "rules": "Array of rule strings from the textbook",
+    "examples": "Array of { french, english } sentence pairs",
+    "notes": "Additional notes or cross-references"
+  },
+  "grammar_points": [
+    {
+      "id": "1.1",
+      "chapter": 1,
+      "chapter_title": "Bonjour!",
+      "topic": "Subject pronouns",
+      "category": "pronouns",
+      "difficulty": 1,
+      "forms": [
+        {
+          "pronoun": "je",
+          "meaning": "I"
+        },
+        {
+          "pronoun": "tu",
+          "meaning": "you (informal)"
+        },
+        {
+          "pronoun": "il / elle / on",
+          "meaning": "he / she / one"
+        },
+        {
+          "pronoun": "nous",
+          "meaning": "we"
+        },
+        {
+          "pronoun": "vous",
+          "meaning": "you (formal or plural)"
+        },
+        {
+          "pronoun": "ils / elles",
+          "meaning": "they (m) / they (f)"
+        }
+      ],
+      "rules": [
+        "Use 'tu' with friends, family, and children.",
+        "Use 'vous' to express politeness, formality, or social distance; also used for all formal situations.",
+        "'On' can mean 'one', 'we', or 'people in general'."
+      ],
+      "examples": [],
+      "notes": "'Tu' or 'Vous'? In general, 'tu' is used with friends, family, and children. 'Vous' is the form of address for all formal situations."
+    },
+    {
+      "id": "1.2",
+      "chapter": 1,
+      "chapter_title": "Bonjour!",
+      "topic": "être 'to be'",
+      "category": "verb conjugation",
+      "difficulty": 1,
+      "conjugation_table": {
+        "je": "suis",
+        "tu": "es",
+        "il/elle/on": "est",
+        "nous": "sommes",
+        "vous": "êtes",
+        "ils/elles": "sont"
+      },
+      "rules": [],
+      "examples": [
+        {
+          "french": "Je suis de Lyon.",
+          "english": "I am from Lyon."
+        },
+        {
+          "french": "Vous êtes d'où?",
+          "english": "Where are you from?"
+        },
+        {
+          "french": "Nous sommes professeurs.",
+          "english": "We are professors."
+        }
+      ],
+      "notes": "être is one of the most important irregular verbs in French."
+    },
+    {
+      "id": "1.3",
+      "chapter": 1,
+      "chapter_title": "Bonjour!",
+      "topic": "Gender: masculine and feminine",
+      "category": "nouns & gender",
+      "difficulty": 1,
+      "rules": [
+        "All French nouns have a grammatical gender: masculine or feminine.",
+        "There is no single rule for determining gender; it must often be memorized.",
+        "Definite articles (le, la) signal gender: 'le' for masculine, 'la' for feminine."
+      ],
+      "examples": [
+        {
+          "french": "le livre (m)",
+          "english": "the book (masculine)"
+        },
+        {
+          "french": "la porte (f)",
+          "english": "the door (feminine)"
+        },
+        {
+          "french": "le bureau (m)",
+          "english": "the desk (masculine)"
+        },
+        {
+          "french": "la chaise (f)",
+          "english": "the chair (feminine)"
+        }
+      ],
+      "notes": "The article is the best indicator of a noun's gender. Always learn nouns with their article."
+    },
+    {
+      "id": "1.4",
+      "chapter": 1,
+      "chapter_title": "Bonjour!",
+      "topic": "Introduction to nouns",
+      "category": "nouns & gender",
+      "difficulty": 1,
+      "rules": [
+        "French nouns have gender (masculine or feminine) and number (singular or plural).",
+        "Most nouns form their plural by adding -s to the singular form.",
+        "The -s is not pronounced; plurality is indicated by the article."
+      ],
+      "examples": [
+        {
+          "french": "un étudiant → des étudiants",
+          "english": "a student → students"
+        },
+        {
+          "french": "une chaise → des chaises",
+          "english": "a chair → chairs"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "1.5",
+      "chapter": 1,
+      "chapter_title": "Bonjour!",
+      "topic": "Determiners: definite articles",
+      "category": "articles",
+      "difficulty": 1,
+      "forms": [
+        {
+          "form": "le",
+          "use": "masculine singular (before consonant)"
+        },
+        {
+          "form": "la",
+          "use": "feminine singular (before consonant)"
+        },
+        {
+          "form": "l'",
+          "use": "masculine or feminine singular before vowel or mute 'h'"
+        },
+        {
+          "form": "les",
+          "use": "all plural nouns"
+        }
+      ],
+      "rules": [
+        "Use 'le' before masculine singular nouns starting with a consonant.",
+        "Use 'la' before feminine singular nouns starting with a consonant.",
+        "Use 'l'' before any singular noun starting with a vowel or mute 'h'.",
+        "Use 'les' before any plural noun."
+      ],
+      "examples": [
+        {
+          "french": "le professeur",
+          "english": "the teacher (m)"
+        },
+        {
+          "french": "la chaise",
+          "english": "the chair"
+        },
+        {
+          "french": "l'étudiant / l'étudiante",
+          "english": "the student"
+        },
+        {
+          "french": "les livres",
+          "english": "the books"
+        }
+      ],
+      "notes": "Definite articles correspond to English 'the'."
+    },
+    {
+      "id": "1.6",
+      "chapter": 1,
+      "chapter_title": "Bonjour!",
+      "topic": "Determiners: indefinite articles",
+      "category": "articles",
+      "difficulty": 1,
+      "forms": [
+        {
+          "form": "un",
+          "use": "masculine singular"
+        },
+        {
+          "form": "une",
+          "use": "feminine singular"
+        },
+        {
+          "form": "des",
+          "use": "plural (masculine or feminine)"
+        }
+      ],
+      "rules": [
+        "Use 'un' before a masculine singular noun.",
+        "Use 'une' before a feminine singular noun.",
+        "Use 'des' before any plural noun (masculine or feminine).",
+        "'Des' corresponds to English 'some' or 'any', and is often omitted in English."
+      ],
+      "examples": [
+        {
+          "french": "un bureau",
+          "english": "a desk"
+        },
+        {
+          "french": "une affiche",
+          "english": "a poster"
+        },
+        {
+          "french": "des ordinateurs",
+          "english": "computers / some computers"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "1.7",
+      "chapter": 1,
+      "chapter_title": "Bonjour!",
+      "topic": "voilà vs. il y a",
+      "category": "expressions",
+      "difficulty": 1,
+      "forms": [
+        {
+          "form": "voilà / voici",
+          "use": "Here is / Here are — used to point out something nearby"
+        },
+        {
+          "form": "il y a",
+          "use": "There is / There are — used to state the existence of something"
+        }
+      ],
+      "rules": [
+        "Use 'voici' or 'voilà' when pointing something out (presentative).",
+        "Use 'il y a' to state that something exists or to describe what is in a place."
+      ],
+      "examples": [
+        {
+          "french": "Voici le professeur.",
+          "english": "Here is the teacher."
+        },
+        {
+          "french": "Voilà un stylo.",
+          "english": "There's a pen (look at it)."
+        },
+        {
+          "french": "Il y a des ordinateurs dans le bureau.",
+          "english": "There are computers in the office."
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "2.1",
+      "chapter": 2,
+      "chapter_title": "Me voici!",
+      "topic": "avoir 'to have'",
+      "category": "verb conjugation",
+      "difficulty": 1,
+      "conjugation_table": {
+        "j'": "ai",
+        "tu": "as",
+        "il/elle/on": "a",
+        "nous": "avons",
+        "vous": "avez",
+        "ils/elles": "ont"
+      },
+      "rules": [],
+      "examples": [
+        {
+          "french": "J'ai un frère.",
+          "english": "I have a brother."
+        },
+        {
+          "french": "Nous avons des aventures formidables.",
+          "english": "We have wonderful adventures."
+        },
+        {
+          "french": "Vous avez envie de visiter Lyon?",
+          "english": "Do you want to visit Lyon?"
+        }
+      ],
+      "notes": "avoir is used in many idiomatic expressions: avoir besoin de (to need), avoir envie de (to want/feel like), avoir l'intention de (to intend to)."
+    },
+    {
+      "id": "2.2",
+      "chapter": 2,
+      "chapter_title": "Me voici!",
+      "topic": "-er verbs (regular)",
+      "category": "verb conjugation",
+      "difficulty": 1,
+      "conjugation_table": {
+        "je": "-e",
+        "tu": "-es",
+        "il/elle/on": "-e",
+        "nous": "-ons",
+        "vous": "-ez",
+        "ils/elles": "-ent"
+      },
+      "rules": [
+        "Remove the -er ending from the infinitive to get the stem.",
+        "Add the endings: -e, -es, -e, -ons, -ez, -ent.",
+        "The singular forms (je, tu, il/elle) and the ils/elles form are all pronounced the same."
+      ],
+      "examples": [
+        {
+          "french": "danser → je danse, tu danses, il danse, nous dansons, vous dansez, ils dansent",
+          "english": "to dance"
+        },
+        {
+          "french": "Ils regardent la télévision.",
+          "english": "They watch television."
+        },
+        {
+          "french": "Il écoute de la musique.",
+          "english": "He listens to music."
+        }
+      ],
+      "notes": "Common -er verbs: danser, chanter, écouter, regarder, travailler, habiter, parler, voyager, aimer, étudier."
+    },
+    {
+      "id": "2.3",
+      "chapter": 2,
+      "chapter_title": "Me voici!",
+      "topic": "Possessive determiners",
+      "category": "determiners",
+      "difficulty": 1,
+      "forms": [
+        {
+          "owner": "je",
+          "masc_sing": "mon",
+          "fem_sing": "ma",
+          "plural": "mes"
+        },
+        {
+          "owner": "tu",
+          "masc_sing": "ton",
+          "fem_sing": "ta",
+          "plural": "tes"
+        },
+        {
+          "owner": "il/elle",
+          "masc_sing": "son",
+          "fem_sing": "sa",
+          "plural": "ses"
+        },
+        {
+          "owner": "nous",
+          "masc_sing": "notre",
+          "fem_sing": "notre",
+          "plural": "nos"
+        },
+        {
+          "owner": "vous",
+          "masc_sing": "votre",
+          "fem_sing": "votre",
+          "plural": "vos"
+        },
+        {
+          "owner": "ils/elles",
+          "masc_sing": "leur",
+          "fem_sing": "leur",
+          "plural": "leurs"
+        }
+      ],
+      "rules": [
+        "Possessive determiners agree in gender and number with the noun they modify (not with the owner).",
+        "Use mon/ton/son before feminine nouns starting with a vowel or mute 'h' (e.g., mon amie)."
+      ],
+      "examples": [
+        {
+          "french": "son nom",
+          "english": "his/her name"
+        },
+        {
+          "french": "ses prénoms",
+          "english": "his/her first names"
+        },
+        {
+          "french": "notre professeur",
+          "english": "our teacher"
+        },
+        {
+          "french": "leurs amis",
+          "english": "their friends"
+        }
+      ],
+      "notes": "Note that son/sa/ses can mean either 'his' or 'her' — context determines the owner."
+    },
+    {
+      "id": "2.4",
+      "chapter": 2,
+      "chapter_title": "Me voici!",
+      "topic": "Yes/no questions: est-ce que, n'est-ce pas",
+      "category": "questions",
+      "difficulty": 1,
+      "forms": [
+        {
+          "method": "rising intonation",
+          "example": "Tex, tu aimes les films?"
+        },
+        {
+          "method": "est-ce que",
+          "example": "Est-ce que tu aimes les films?"
+        },
+        {
+          "method": "n'est-ce pas",
+          "example": "Tu aimes les films, n'est-ce pas?"
+        }
+      ],
+      "rules": [
+        "Rising intonation: simply raise your voice at the end of a statement to form a question.",
+        "est-ce que: place 'est-ce que' at the beginning of a statement. Before a vowel: est-ce qu'.",
+        "n'est-ce pas: add 'n'est-ce pas' at the end of a statement; equivalent to 'isn't it?' or 'right?'."
+      ],
+      "examples": [
+        {
+          "french": "Tex, tu aimes les films?",
+          "english": "Tex, do you like films? (intonation)"
+        },
+        {
+          "french": "Est-ce que tu aimes les films?",
+          "english": "Do you like films? (est-ce que)"
+        },
+        {
+          "french": "Tu aimes les films, n'est-ce pas?",
+          "english": "You like films, right?"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "2.5",
+      "chapter": 2,
+      "chapter_title": "Me voici!",
+      "topic": "Basic negation: ne…pas",
+      "category": "negation",
+      "difficulty": 1,
+      "rules": [
+        "Place 'ne' before the verb and 'pas' after the verb: ne + verb + pas.",
+        "'ne' becomes 'n'' before a vowel or mute 'h'.",
+        "Indefinite articles (un, une, des) change to 'de' (or 'd'') after negation.",
+        "Definite articles (le, la, les) do NOT change after negation."
+      ],
+      "examples": [
+        {
+          "french": "Joe-Bob ne travaille pas beaucoup.",
+          "english": "Joe-Bob doesn't work much."
+        },
+        {
+          "french": "Il n'est pas très intelligent.",
+          "english": "He is not very intelligent."
+        },
+        {
+          "french": "Joe-Bob n'a pas de frère.",
+          "english": "Joe-Bob doesn't have a brother."
+        },
+        {
+          "french": "Je n'aime pas les films d'horreur.",
+          "english": "I don't like horror films."
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "2.6",
+      "chapter": 2,
+      "chapter_title": "Me voici!",
+      "topic": "Introduction to adverbs",
+      "category": "adverbs",
+      "difficulty": 1,
+      "rules": [
+        "In French, most adverbs end in -ment (equivalent to English -ly).",
+        "To form a regular adverb, add -ment to the feminine singular form of the adjective.",
+        "Adverbs of manner are generally placed after the verb."
+      ],
+      "examples": [
+        {
+          "french": "lent → lente → lentement",
+          "english": "slow → slowly"
+        },
+        {
+          "french": "heureux → heureuse → heureusement",
+          "english": "happy → happily"
+        },
+        {
+          "french": "Il parle lentement.",
+          "english": "He speaks slowly."
+        }
+      ],
+      "notes": "Common adverbs that don't follow this rule: bien (well), mal (badly), vite (quickly), souvent (often), toujours (always), jamais (never), déjà (already)."
+    },
+    {
+      "id": "2.7",
+      "chapter": 2,
+      "chapter_title": "Me voici!",
+      "topic": "Interrogative and exclamative quel",
+      "category": "questions",
+      "difficulty": 1,
+      "forms": [
+        {
+          "form": "quel",
+          "use": "masculine singular"
+        },
+        {
+          "form": "quelle",
+          "use": "feminine singular"
+        },
+        {
+          "form": "quels",
+          "use": "masculine plural"
+        },
+        {
+          "form": "quelles",
+          "use": "feminine plural"
+        }
+      ],
+      "rules": [
+        "Quel agrees in gender and number with the noun it modifies.",
+        "As an interrogative, it means 'what' or 'which'.",
+        "As an exclamative, it expresses surprise or emphasis."
+      ],
+      "examples": [
+        {
+          "french": "Quel âge as-tu?",
+          "english": "How old are you? (m)"
+        },
+        {
+          "french": "Quelle est ta nationalité?",
+          "english": "What is your nationality? (f)"
+        },
+        {
+          "french": "Quels sports aimes-tu?",
+          "english": "Which sports do you like?"
+        },
+        {
+          "french": "Quelle belle ville!",
+          "english": "What a beautiful city!"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "2.8",
+      "chapter": 2,
+      "chapter_title": "Me voici!",
+      "topic": "Introduction to adjectives",
+      "category": "adjectives",
+      "difficulty": 1,
+      "rules": [
+        "In French, adjectives agree in gender and number with the noun they modify.",
+        "Most adjectives are placed after the noun (unlike in English).",
+        "To make an adjective feminine, generally add -e to the masculine form.",
+        "To make an adjective plural, generally add -s."
+      ],
+      "examples": [
+        {
+          "french": "un tatou intelligent / une fourmi intelligente",
+          "english": "a smart armadillo / a smart ant"
+        },
+        {
+          "french": "des étudiants intelligents / des étudiantes intelligentes",
+          "english": "smart students"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "2.9",
+      "chapter": 2,
+      "chapter_title": "Me voici!",
+      "topic": "Adjectives: formation and placement (regular)",
+      "category": "adjectives",
+      "difficulty": 1,
+      "forms": [
+        {
+          "base": "petit (m. sing.)",
+          "feminine": "petite",
+          "m_plural": "petits",
+          "f_plural": "petites"
+        },
+        {
+          "base": "grand (m. sing.)",
+          "feminine": "grande",
+          "m_plural": "grands",
+          "f_plural": "grandes"
+        },
+        {
+          "base": "aimable (m. sing.)",
+          "feminine": "aimable",
+          "m_plural": "aimables",
+          "f_plural": "aimables"
+        },
+        {
+          "base": "français (m. sing.)",
+          "feminine": "française",
+          "m_plural": "français",
+          "f_plural": "françaises"
+        }
+      ],
+      "rules": [
+        "Add -e to form the feminine (if the adjective doesn't already end in -e).",
+        "Add -s to form the plural (if the adjective doesn't already end in -s or -x).",
+        "Most adjectives follow the noun: un tatou intelligent.",
+        "Adjectives ending in -s in the masculine do not add another -s in the plural."
+      ],
+      "examples": [
+        {
+          "french": "une étudiante française",
+          "english": "a French female student"
+        },
+        {
+          "french": "des étudiants sénégalais",
+          "english": "Senegalese students"
+        }
+      ],
+      "notes": "See 4.2 for irregular adjectives and 4.3 for adjectives that precede the noun (BANGS)."
+    },
+    {
+      "id": "3.1",
+      "chapter": 3,
+      "chapter_title": "Les vacances en France",
+      "topic": "faire 'to do, to make'",
+      "category": "verb conjugation",
+      "difficulty": 1,
+      "conjugation_table": {
+        "je": "fais",
+        "tu": "fais",
+        "il/elle/on": "fait",
+        "nous": "faisons",
+        "vous": "faites",
+        "ils/elles": "font"
+      },
+      "rules": [
+        "faire is irregular; its conjugation must be memorized.",
+        "Used extensively in weather expressions and sports/activity phrases."
+      ],
+      "examples": [
+        {
+          "french": "Quel temps fait-il?",
+          "english": "What is the weather like?"
+        },
+        {
+          "french": "Il fait beau.",
+          "english": "The weather is nice."
+        },
+        {
+          "french": "Qu'est-ce que tu fais?",
+          "english": "What are you doing?"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "3.2",
+      "chapter": 3,
+      "chapter_title": "Les vacances en France",
+      "topic": "faire expressions",
+      "category": "expressions",
+      "difficulty": 1,
+      "forms": [
+        {
+          "expression": "Il fait beau.",
+          "meaning": "The weather is nice."
+        },
+        {
+          "expression": "Il fait mauvais.",
+          "meaning": "The weather is bad."
+        },
+        {
+          "expression": "Il fait froid.",
+          "meaning": "It is cold."
+        },
+        {
+          "expression": "Il fait chaud.",
+          "meaning": "It is hot."
+        },
+        {
+          "expression": "faire du bateau",
+          "meaning": "to go boating"
+        },
+        {
+          "expression": "faire une promenade",
+          "meaning": "to take a walk"
+        },
+        {
+          "expression": "faire du sport",
+          "meaning": "to play sports"
+        },
+        {
+          "expression": "faire du ski",
+          "meaning": "to ski"
+        },
+        {
+          "expression": "faire du vélo",
+          "meaning": "to bike"
+        }
+      ],
+      "rules": [
+        "Weather expressions use 'il fait + adjective'.",
+        "Sports/activities use 'faire du/de la/de l'/des + activity noun'."
+      ],
+      "examples": [],
+      "notes": "faire de la + feminine activity, faire du + masculine activity, faire de l' + vowel."
+    },
+    {
+      "id": "3.3",
+      "chapter": 3,
+      "chapter_title": "Les vacances en France",
+      "topic": "partir, sortir, dormir — irregular -ir verbs",
+      "category": "verb conjugation",
+      "difficulty": 2,
+      "conjugation_table": {
+        "je": "pars / sors / dors",
+        "tu": "pars / sors / dors",
+        "il/elle/on": "part / sort / dort",
+        "nous": "partons / sortons / dormons",
+        "vous": "partez / sortez / dormez",
+        "ils/elles": "partent / sortent / dorment"
+      },
+      "rules": [
+        "These verbs drop the last consonant of the stem in singular forms.",
+        "Singular stems: par-, sor-, dor-; plural stems: part-, sort-, dorm-."
+      ],
+      "examples": [
+        {
+          "french": "Je pars demain.",
+          "english": "I'm leaving tomorrow."
+        },
+        {
+          "french": "Ils sortent le soir.",
+          "english": "They go out in the evening."
+        },
+        {
+          "french": "Elle dort bien.",
+          "english": "She sleeps well."
+        }
+      ],
+      "notes": "partir = to leave (a place), sortir = to go out, dormir = to sleep."
+    },
+    {
+      "id": "3.4",
+      "chapter": 3,
+      "chapter_title": "Les vacances en France",
+      "topic": "-er verbs (stem-changing)",
+      "category": "verb conjugation",
+      "difficulty": 2,
+      "conjugation_table": {
+        "je": "appelle",
+        "tu": "appelles",
+        "il/elle/on": "appelle",
+        "nous": "appelons",
+        "vous": "appelez",
+        "ils/elles": "appellent"
+      },
+      "rules": [
+        "Stem-changing verbs alter their spelling in the je, tu, il/elle, ils/elles forms (the 'boot' pattern).",
+        "appeler: doubles the 'l' → appelle, appellent (but appelons, appelez).",
+        "Other patterns: e→è (acheter), é→è (préférer), y→i (essayer)."
+      ],
+      "examples": [
+        {
+          "french": "Je m'appelle Marie.",
+          "english": "My name is Marie."
+        },
+        {
+          "french": "Comment tu t'appelles?",
+          "english": "What's your name?"
+        }
+      ],
+      "notes": "These changes are purely phonetic — to maintain the correct pronunciation of the stem vowel."
+    },
+    {
+      "id": "3.5",
+      "chapter": 3,
+      "chapter_title": "Les vacances en France",
+      "topic": "aller 'to go'",
+      "category": "verb conjugation",
+      "difficulty": 1,
+      "conjugation_table": {
+        "je": "vais",
+        "tu": "vas",
+        "il/elle/on": "va",
+        "nous": "allons",
+        "vous": "allez",
+        "ils/elles": "vont"
+      },
+      "rules": [
+        "aller is completely irregular and must be memorized.",
+        "Used with the futur proche (aller + infinitive).",
+        "Used with prepositions to express destination."
+      ],
+      "examples": [
+        {
+          "french": "Je vais à Paris.",
+          "english": "I'm going to Paris."
+        },
+        {
+          "french": "Ils vont en France.",
+          "english": "They're going to France."
+        },
+        {
+          "french": "Comment vas-tu?",
+          "english": "How are you? (informal)"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "3.6",
+      "chapter": 3,
+      "chapter_title": "Les vacances en France",
+      "topic": "Futur proche (the near future)",
+      "category": "tenses",
+      "difficulty": 1,
+      "rules": [
+        "Form: conjugated form of aller + infinitive.",
+        "Used to express what is going to happen (near future).",
+        "For negation, place ne...pas around the conjugated form of aller: ne + aller + pas + infinitive."
+      ],
+      "examples": [
+        {
+          "french": "Je vais voyager.",
+          "english": "I'm going to travel."
+        },
+        {
+          "french": "Nous allons voyager.",
+          "english": "We're going to travel."
+        },
+        {
+          "french": "Votre professeur ne va pas dormir.",
+          "english": "Your teacher is not going to sleep."
+        }
+      ],
+      "notes": "The infinitive that follows aller is not conjugated."
+    },
+    {
+      "id": "3.7",
+      "chapter": 3,
+      "chapter_title": "Les vacances en France",
+      "topic": "Prepositions with places",
+      "category": "prepositions",
+      "difficulty": 2,
+      "forms": [
+        {
+          "context": "city",
+          "to_in": "à",
+          "from": "de"
+        },
+        {
+          "context": "feminine country/state",
+          "to_in": "en",
+          "from": "de"
+        },
+        {
+          "context": "masculine country/state",
+          "to_in": "au",
+          "from": "du"
+        },
+        {
+          "context": "masculine country starting with vowel",
+          "to_in": "en",
+          "from": "d'"
+        },
+        {
+          "context": "plural country",
+          "to_in": "aux",
+          "from": "des"
+        }
+      ],
+      "rules": [
+        "Use 'à' for cities (à Paris, à Lyon).",
+        "Use 'en' for feminine countries and masculine countries beginning with a vowel (en France, en Iran).",
+        "Use 'au' for masculine singular countries (au Canada).",
+        "Use 'aux' for plural countries (aux États-Unis)."
+      ],
+      "examples": [
+        {
+          "french": "Je vais à Paris.",
+          "english": "I'm going to Paris."
+        },
+        {
+          "french": "Elle est en France.",
+          "english": "She is in France."
+        },
+        {
+          "french": "Il vient du Canada.",
+          "english": "He comes from Canada."
+        },
+        {
+          "french": "Nous allons aux États-Unis.",
+          "english": "We're going to the United States."
+        }
+      ],
+      "notes": "Most countries ending in -e are feminine (la France, la Suisse). Exceptions: le Mexique, le Cambodge."
+    },
+    {
+      "id": "4.1",
+      "chapter": 4,
+      "chapter_title": "Les gens",
+      "topic": "Definite articles with physical characteristics",
+      "category": "articles",
+      "difficulty": 2,
+      "rules": [
+        "In French, the definite article (le, la, l', les) is used with parts of the body instead of a possessive determiner (mon, ma, mes).",
+        "This is especially common with actions involving reflexive verbs."
+      ],
+      "examples": [
+        {
+          "french": "Tammy a les yeux brillants, le nez pointu.",
+          "english": "Tammy has bright eyes, a pointed nose."
+        },
+        {
+          "french": "Il se lave les mains.",
+          "english": "He washes his hands."
+        },
+        {
+          "french": "Elle a les cheveux blonds.",
+          "english": "She has blond hair."
+        }
+      ],
+      "notes": "Unlike English, French uses the definite article rather than possessives when describing body parts."
+    },
+    {
+      "id": "4.2",
+      "chapter": 4,
+      "chapter_title": "Les gens",
+      "topic": "Irregular adjectives",
+      "category": "adjectives",
+      "difficulty": 2,
+      "forms": [
+        {
+          "masc_sing": "beau (bel)",
+          "fem_sing": "belle",
+          "masc_pl": "beaux",
+          "fem_pl": "belles"
+        },
+        {
+          "masc_sing": "nouveau (nouvel)",
+          "fem_sing": "nouvelle",
+          "masc_pl": "nouveaux",
+          "fem_pl": "nouvelles"
+        },
+        {
+          "masc_sing": "vieux (vieil)",
+          "fem_sing": "vieille",
+          "masc_pl": "vieux",
+          "fem_pl": "vieilles"
+        },
+        {
+          "masc_sing": "gros",
+          "fem_sing": "grosse",
+          "masc_pl": "gros",
+          "fem_pl": "grosses"
+        },
+        {
+          "masc_sing": "bon",
+          "fem_sing": "bonne",
+          "masc_pl": "bons",
+          "fem_pl": "bonnes"
+        }
+      ],
+      "rules": [
+        "beau, nouveau, vieux have a special form before masculine singular nouns starting with a vowel or mute 'h': bel, nouvel, vieil.",
+        "These adjectives precede the noun (BANGS category)."
+      ],
+      "examples": [
+        {
+          "french": "un bel homme / un beau garçon",
+          "english": "a handsome man / a handsome boy"
+        },
+        {
+          "french": "un nouvel appartement / un nouveau livre",
+          "english": "a new apartment / a new book"
+        },
+        {
+          "french": "un vieil ami / un vieux château",
+          "english": "an old friend / an old castle"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "4.3",
+      "chapter": 4,
+      "chapter_title": "Les gens",
+      "topic": "Adjectives that precede the noun (BANGS)",
+      "category": "adjectives",
+      "difficulty": 2,
+      "forms": [
+        {
+          "adjective": "autre",
+          "meaning": "other"
+        },
+        {
+          "adjective": "beau/belle",
+          "meaning": "beautiful"
+        },
+        {
+          "adjective": "bon/bonne",
+          "meaning": "good"
+        },
+        {
+          "adjective": "grand/grande",
+          "meaning": "great/big"
+        },
+        {
+          "adjective": "gros/grosse",
+          "meaning": "fat/big"
+        },
+        {
+          "adjective": "jeune",
+          "meaning": "young"
+        },
+        {
+          "adjective": "joli/jolie",
+          "meaning": "pretty"
+        },
+        {
+          "adjective": "mauvais/mauvaise",
+          "meaning": "bad"
+        },
+        {
+          "adjective": "nouveau/nouvelle",
+          "meaning": "new"
+        },
+        {
+          "adjective": "petit/petite",
+          "meaning": "small/little"
+        },
+        {
+          "adjective": "vieux/vieille",
+          "meaning": "old"
+        }
+      ],
+      "rules": [
+        "Most French adjectives follow the noun, but certain adjectives precede it.",
+        "Use the mnemonic 'BANGS': Beauty, Age, Numbers, Goodness & Size.",
+        "When one of these adjectives precedes a plural noun, 'des' becomes 'de'."
+      ],
+      "examples": [
+        {
+          "french": "un tatou intelligent (after)",
+          "english": "a smart armadillo"
+        },
+        {
+          "french": "un petit tatou (before)",
+          "english": "a small armadillo"
+        },
+        {
+          "french": "de beaux tableaux (des → de before preceding adjective)",
+          "english": "beautiful paintings"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "4.4",
+      "chapter": 4,
+      "chapter_title": "Les gens",
+      "topic": "c'est vs. il/elle est",
+      "category": "expressions",
+      "difficulty": 2,
+      "forms": [
+        {
+          "form": "C'est / Ce sont",
+          "used_with": "noun, proper noun, disjunctive pronoun, dates"
+        },
+        {
+          "form": "Il est / Elle est",
+          "used_with": "adjective (alone), nationality/profession without article"
+        }
+      ],
+      "rules": [
+        "Use 'c'est' before a noun (with article), a proper noun, or a disjunctive pronoun.",
+        "Use 'il est / elle est' before a lone adjective or a nationality/profession (no article).",
+        "With a modified noun (adjective + noun), use 'c'est': C'est un bon professeur."
+      ],
+      "examples": [
+        {
+          "french": "Ce sont des tatous.",
+          "english": "They are armadillos."
+        },
+        {
+          "french": "C'est Bette.",
+          "english": "It's Bette."
+        },
+        {
+          "french": "C'est moi!",
+          "english": "It's me!"
+        },
+        {
+          "french": "Il est professeur.",
+          "english": "He is a teacher. (profession, no article)"
+        },
+        {
+          "french": "C'est un bon professeur.",
+          "english": "He is a good teacher. (modified noun)"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "4.5",
+      "chapter": 4,
+      "chapter_title": "Les gens",
+      "topic": "Pronominal (reflexive) verbs",
+      "category": "verb conjugation",
+      "difficulty": 2,
+      "conjugation_table": {
+        "je": "me rase",
+        "tu": "te rases",
+        "il/elle/on": "se rase",
+        "nous": "nous rasons",
+        "vous": "vous rasez",
+        "ils/elles": "se rasent"
+      },
+      "rules": [
+        "Pronominal verbs are used with reflexive pronouns: me, te, se, nous, vous, se.",
+        "The reflexive pronoun agrees with the subject.",
+        "Before a vowel, me→m', te→t', se→s'."
+      ],
+      "examples": [
+        {
+          "french": "Je me lève à 7h.",
+          "english": "I get up at 7 o'clock."
+        },
+        {
+          "french": "Elle se couche tard.",
+          "english": "She goes to bed late."
+        },
+        {
+          "french": "Nous nous habillons vite.",
+          "english": "We get dressed quickly."
+        }
+      ],
+      "notes": "Common pronominal verbs: se lever (to get up), se coucher (to go to bed), se laver (to wash), s'appeler (to be named), s'habiller (to get dressed)."
+    },
+    {
+      "id": "4.6",
+      "chapter": 4,
+      "chapter_title": "Les gens",
+      "topic": "Comparisons with adjectives",
+      "category": "adjectives",
+      "difficulty": 2,
+      "forms": [
+        {
+          "form": "plus ... que",
+          "meaning": "more ... than"
+        },
+        {
+          "form": "moins ... que",
+          "meaning": "less ... than"
+        },
+        {
+          "form": "aussi ... que",
+          "meaning": "as ... as"
+        }
+      ],
+      "rules": [
+        "Place the comparative expression around the adjective.",
+        "The adjective still agrees in gender and number with the noun it modifies.",
+        "Exception: bon → meilleur (better), not 'plus bon'."
+      ],
+      "examples": [
+        {
+          "french": "Le sport est plus intéressant que la musique.",
+          "english": "Sports are more interesting than music."
+        },
+        {
+          "french": "Elle est moins grande que lui.",
+          "english": "She is less tall than him."
+        },
+        {
+          "french": "Il est aussi intelligent qu'elle.",
+          "english": "He is as smart as she is."
+        }
+      ],
+      "notes": "See 12.5 for bon/meilleur vs. bien/mieux."
+    },
+    {
+      "id": "5.1",
+      "chapter": 5,
+      "chapter_title": "Bon appétit!",
+      "topic": "Determiners: partitive articles",
+      "category": "articles",
+      "difficulty": 2,
+      "forms": [
+        {
+          "form": "du",
+          "use": "masculine singular (de + le)"
+        },
+        {
+          "form": "de la",
+          "use": "feminine singular"
+        },
+        {
+          "form": "de l'",
+          "use": "before vowel or mute 'h' (m. or f. singular)"
+        },
+        {
+          "form": "des",
+          "use": "plural (though this form = indefinite article)"
+        }
+      ],
+      "rules": [
+        "Use the partitive article to express 'some' or 'any' of an uncountable noun.",
+        "After negation, all partitive articles become 'de' (or 'd'').",
+        "After expressions of quantity, use 'de/d'' directly: beaucoup de pain, une bouteille d'eau."
+      ],
+      "examples": [
+        {
+          "french": "Je mange du pain.",
+          "english": "I eat (some) bread."
+        },
+        {
+          "french": "Il boit de la bière.",
+          "english": "He drinks (some) beer."
+        },
+        {
+          "french": "Nous mangeons de l'agneau.",
+          "english": "We eat (some) lamb."
+        },
+        {
+          "french": "Je ne mange pas de pain.",
+          "english": "I don't eat (any) bread."
+        }
+      ],
+      "notes": "Partitive articles are used for things you can't count individually (food, liquids, abstract concepts)."
+    },
+    {
+      "id": "5.2",
+      "chapter": 5,
+      "chapter_title": "Bon appétit!",
+      "topic": "Determiners: expressions of quantity",
+      "category": "articles",
+      "difficulty": 2,
+      "rules": [
+        "Expressions of quantity are always followed by 'de'.",
+        "Before a noun starting with a vowel sound, 'de' becomes 'd'': une bouteille d'eau.",
+        "The article is omitted after these expressions."
+      ],
+      "forms": [
+        {
+          "expression": "beaucoup de",
+          "meaning": "a lot of"
+        },
+        {
+          "expression": "un peu de",
+          "meaning": "a little"
+        },
+        {
+          "expression": "assez de",
+          "meaning": "enough"
+        },
+        {
+          "expression": "trop de",
+          "meaning": "too much/many"
+        },
+        {
+          "expression": "une bouteille de",
+          "meaning": "a bottle of"
+        },
+        {
+          "expression": "un kilo de",
+          "meaning": "a kilo of"
+        },
+        {
+          "expression": "une tranche de",
+          "meaning": "a slice of"
+        }
+      ],
+      "examples": [
+        {
+          "french": "beaucoup de pain",
+          "english": "a lot of bread"
+        },
+        {
+          "french": "une bouteille d'eau",
+          "english": "a bottle of water"
+        },
+        {
+          "french": "trop de sucre",
+          "english": "too much sugar"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "5.3",
+      "chapter": 5,
+      "chapter_title": "Bon appétit!",
+      "topic": "-ir verbs (regular)",
+      "category": "verb conjugation",
+      "difficulty": 2,
+      "conjugation_table": {
+        "je": "finis",
+        "tu": "finis",
+        "il/elle/on": "finit",
+        "nous": "finissons",
+        "vous": "finissez",
+        "ils/elles": "finissent"
+      },
+      "rules": [
+        "Remove -ir from the infinitive to get the stem.",
+        "Add endings: -is, -is, -it, -issons, -issez, -issent.",
+        "Note the -iss- infix in the plural forms."
+      ],
+      "examples": [
+        {
+          "french": "Je finis mes devoirs.",
+          "english": "I finish my homework."
+        },
+        {
+          "french": "Nous choisissons un restaurant.",
+          "english": "We choose a restaurant."
+        },
+        {
+          "french": "Ils remplissent les verres.",
+          "english": "They fill the glasses."
+        }
+      ],
+      "notes": "Common regular -ir verbs: finir (to finish), choisir (to choose), remplir (to fill), réussir (to succeed), obéir (to obey)."
+    },
+    {
+      "id": "5.4",
+      "chapter": 5,
+      "chapter_title": "Bon appétit!",
+      "topic": "-re verbs (irregular): prendre and similar",
+      "category": "verb conjugation",
+      "difficulty": 2,
+      "conjugation_table": {
+        "je": "prends",
+        "tu": "prends",
+        "il/elle/on": "prend",
+        "nous": "prenons",
+        "vous": "prenez",
+        "ils/elles": "prennent"
+      },
+      "rules": [
+        "prendre is irregular; the ils/elles form doubles the 'n': prennent.",
+        "Verbs conjugated like prendre: apprendre (to learn), comprendre (to understand), surprendre (to surprise)."
+      ],
+      "examples": [
+        {
+          "french": "Je prends un café.",
+          "english": "I'm having a coffee."
+        },
+        {
+          "french": "Qu'est-ce que tu prends?",
+          "english": "What are you having?"
+        },
+        {
+          "french": "Ils apprennent le français.",
+          "english": "They are learning French."
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "5.5",
+      "chapter": 5,
+      "chapter_title": "Bon appétit!",
+      "topic": "boire, croire, voir",
+      "category": "verb conjugation",
+      "difficulty": 2,
+      "conjugation_table": {
+        "je": "bois / crois / vois",
+        "tu": "bois / crois / vois",
+        "il/elle/on": "boit / croit / voit",
+        "nous": "buvons / croyons / voyons",
+        "vous": "buvez / croyez / voyez",
+        "ils/elles": "boivent / croient / voient"
+      },
+      "rules": [
+        "All three verbs are irregular.",
+        "The stem changes between singular and plural forms.",
+        "boire: boi- (singular) / buv- (plural); croire & voir: stem changes in nous/vous."
+      ],
+      "examples": [
+        {
+          "french": "Il boit de l'eau.",
+          "english": "He drinks water."
+        },
+        {
+          "french": "Je crois que tu as raison.",
+          "english": "I think you're right."
+        },
+        {
+          "french": "Vous voyez le château?",
+          "english": "Do you see the castle?"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "5.6",
+      "chapter": 5,
+      "chapter_title": "Bon appétit!",
+      "topic": "Interrogative words: où, quand, comment…",
+      "category": "questions",
+      "difficulty": 1,
+      "forms": [
+        {
+          "word": "où",
+          "meaning": "where"
+        },
+        {
+          "word": "quand",
+          "meaning": "when"
+        },
+        {
+          "word": "comment",
+          "meaning": "how"
+        },
+        {
+          "word": "pourquoi",
+          "meaning": "why"
+        },
+        {
+          "word": "combien",
+          "meaning": "how much"
+        },
+        {
+          "word": "combien de",
+          "meaning": "how many"
+        },
+        {
+          "word": "qui",
+          "meaning": "who"
+        },
+        {
+          "word": "que / qu'est-ce que",
+          "meaning": "what (object)"
+        },
+        {
+          "word": "qu'est-ce qui",
+          "meaning": "what (subject)"
+        }
+      ],
+      "rules": [
+        "Interrogative words (où, quand, comment, etc.) are used with either intonation, est-ce que, or inversion.",
+        "Most common: interrogative word + est-ce que + subject + verb."
+      ],
+      "examples": [
+        {
+          "french": "Où est-ce que tu habites?",
+          "english": "Where do you live?"
+        },
+        {
+          "french": "Quand est-ce que tu étudies?",
+          "english": "When do you study?"
+        },
+        {
+          "french": "Pourquoi est-ce qu'il ne vient pas?",
+          "english": "Why isn't he coming?"
+        },
+        {
+          "french": "Combien de frères as-tu?",
+          "english": "How many brothers do you have?"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "6.1",
+      "chapter": 6,
+      "chapter_title": "La ville",
+      "topic": "-re verbs (regular)",
+      "category": "verb conjugation",
+      "difficulty": 2,
+      "conjugation_table": {
+        "je": "vends",
+        "tu": "vends",
+        "il/elle/on": "vend",
+        "nous": "vendons",
+        "vous": "vendez",
+        "ils/elles": "vendent"
+      },
+      "rules": [
+        "Remove -re from the infinitive to get the stem.",
+        "Add endings: -s, -s, -(nothing), -ons, -ez, -ent.",
+        "The il/elle/on form has no ending added."
+      ],
+      "examples": [
+        {
+          "french": "Je vends ma voiture.",
+          "english": "I'm selling my car."
+        },
+        {
+          "french": "Il attend le bus.",
+          "english": "He is waiting for the bus."
+        },
+        {
+          "french": "Nous entendons de la musique.",
+          "english": "We hear music."
+        }
+      ],
+      "notes": "Common regular -re verbs: vendre (to sell), attendre (to wait for), entendre (to hear), répondre (to answer), perdre (to lose), rendre (to return/give back)."
+    },
+    {
+      "id": "6.2",
+      "chapter": 6,
+      "chapter_title": "La ville",
+      "topic": "Contractions with à and de",
+      "category": "prepositions",
+      "difficulty": 1,
+      "forms": [
+        {
+          "preposition": "à + le",
+          "result": "au"
+        },
+        {
+          "preposition": "à + les",
+          "result": "aux"
+        },
+        {
+          "preposition": "à + la",
+          "result": "à la (no change)"
+        },
+        {
+          "preposition": "à + l'",
+          "result": "à l' (no change)"
+        },
+        {
+          "preposition": "de + le",
+          "result": "du"
+        },
+        {
+          "preposition": "de + les",
+          "result": "des"
+        },
+        {
+          "preposition": "de + la",
+          "result": "de la (no change)"
+        },
+        {
+          "preposition": "de + l'",
+          "result": "de l' (no change)"
+        }
+      ],
+      "rules": [
+        "à + le contracts to 'au'; à + les contracts to 'aux'.",
+        "de + le contracts to 'du'; de + les contracts to 'des'.",
+        "No contraction occurs with la or l'."
+      ],
+      "examples": [
+        {
+          "french": "Je vais au marché.",
+          "english": "I'm going to the market."
+        },
+        {
+          "french": "Elle parle aux étudiants.",
+          "english": "She speaks to the students."
+        },
+        {
+          "french": "Il vient du cinéma.",
+          "english": "He's coming from the cinema."
+        },
+        {
+          "french": "Le livre des étudiants.",
+          "english": "The students' book."
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "6.3",
+      "chapter": 6,
+      "chapter_title": "La ville",
+      "topic": "Demonstrative determiners",
+      "category": "determiners",
+      "difficulty": 1,
+      "forms": [
+        {
+          "form": "ce",
+          "use": "masculine singular (before consonant)"
+        },
+        {
+          "form": "cet",
+          "use": "masculine singular (before vowel or mute 'h')"
+        },
+        {
+          "form": "cette",
+          "use": "feminine singular"
+        },
+        {
+          "form": "ces",
+          "use": "all plural"
+        }
+      ],
+      "rules": [
+        "Demonstrative determiners replace the article; they mean 'this', 'that', 'these', 'those'.",
+        "Use 'cet' before masculine singular nouns beginning with a vowel or mute 'h'."
+      ],
+      "examples": [
+        {
+          "french": "ce musée",
+          "english": "this/that museum"
+        },
+        {
+          "french": "cet homme",
+          "english": "this/that man"
+        },
+        {
+          "french": "cette université",
+          "english": "this/that university"
+        },
+        {
+          "french": "ces étudiants",
+          "english": "these/those students"
+        }
+      ],
+      "notes": "To distinguish 'this' from 'that', add -ci (here) or -là (there) after the noun: ce livre-ci (this book), ce livre-là (that book)."
+    },
+    {
+      "id": "6.4",
+      "chapter": 6,
+      "chapter_title": "La ville",
+      "topic": "Passé composé with avoir",
+      "category": "tenses",
+      "difficulty": 2,
+      "conjugation_table": {
+        "je": "ai mangé",
+        "tu": "as mangé",
+        "il/elle/on": "a mangé",
+        "nous": "avons mangé",
+        "vous": "avez mangé",
+        "ils/elles": "ont mangé"
+      },
+      "rules": [
+        "Form: present tense of avoir + past participle.",
+        "Past participle of -er verbs: remove -er, add -é (e.g., manger → mangé).",
+        "Past participle of -ir verbs: remove -ir, add -i (e.g., finir → fini).",
+        "Past participle of -re verbs: remove -re, add -u (e.g., vendre → vendu).",
+        "With avoir, the past participle does NOT agree with the subject."
+      ],
+      "examples": [
+        {
+          "french": "J'ai mangé une pizza.",
+          "english": "I ate a pizza."
+        },
+        {
+          "french": "Nous avons fini les devoirs.",
+          "english": "We finished the homework."
+        },
+        {
+          "french": "Ils ont vendu leur maison.",
+          "english": "They sold their house."
+        }
+      ],
+      "notes": "Many verbs have irregular past participles: être→été, avoir→eu, faire→fait, voir→vu, boire→bu, venir→venu."
+    },
+    {
+      "id": "6.5",
+      "chapter": 6,
+      "chapter_title": "La ville",
+      "topic": "Passé composé with être",
+      "category": "tenses",
+      "difficulty": 2,
+      "conjugation_table": {
+        "je (m)": "suis allé",
+        "je (f)": "suis allée",
+        "tu (m)": "es allé",
+        "tu (f)": "es allée",
+        "il/on": "est allé",
+        "elle": "est allée",
+        "nous (m)": "sommes allés",
+        "nous (f)": "sommes allées",
+        "vous (m)": "êtes allé(s)",
+        "ils": "sont allés",
+        "elles": "sont allées"
+      },
+      "rules": [
+        "Form: present tense of être + past participle.",
+        "With être, the past participle agrees in gender and number with the subject.",
+        "Most verbs conjugated with être are verbs of motion or change of state (DR & MRS VANDERTRAMP).",
+        "All pronominal (reflexive) verbs also use être."
+      ],
+      "examples": [
+        {
+          "french": "Je suis allé(e) à Paris.",
+          "english": "I went to Paris."
+        },
+        {
+          "french": "Elle est née en France.",
+          "english": "She was born in France."
+        },
+        {
+          "french": "Ils sont partis hier.",
+          "english": "They left yesterday."
+        }
+      ],
+      "notes": "DR & MRS VANDERTRAMP: Devenir, Revenir, Monter, Rester, Sortir, Venir, Aller, Naître, Descendre, Entrer, Rentrer, Tomber, Retourner, Arriver, Mourir, Partir."
+    },
+    {
+      "id": "7.1",
+      "chapter": 7,
+      "chapter_title": "Les fêtes",
+      "topic": "-ir verbs (irregular): ouvrir and similar",
+      "category": "verb conjugation",
+      "difficulty": 2,
+      "conjugation_table": {
+        "je": "ouvre",
+        "tu": "ouvres",
+        "il/elle/on": "ouvre",
+        "nous": "ouvrons",
+        "vous": "ouvrez",
+        "ils/elles": "ouvrent"
+      },
+      "rules": [
+        "These -ir verbs are conjugated like -er verbs in the present tense.",
+        "Verbs like ouvrir: couvrir (to cover), découvrir (to discover), offrir (to offer), souffrir (to suffer)."
+      ],
+      "examples": [
+        {
+          "french": "J'ouvre la fenêtre.",
+          "english": "I open the window."
+        },
+        {
+          "french": "Il offre un cadeau.",
+          "english": "He offers a gift."
+        },
+        {
+          "french": "Nous découvrons Paris.",
+          "english": "We are discovering Paris."
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "7.2",
+      "chapter": 7,
+      "chapter_title": "Les fêtes",
+      "topic": "Direct object pronouns",
+      "category": "pronouns",
+      "difficulty": 2,
+      "forms": [
+        {
+          "pronoun": "me / m'",
+          "meaning": "me"
+        },
+        {
+          "pronoun": "te / t'",
+          "meaning": "you"
+        },
+        {
+          "pronoun": "le / l'",
+          "meaning": "him, it (m)"
+        },
+        {
+          "pronoun": "la / l'",
+          "meaning": "her, it (f)"
+        },
+        {
+          "pronoun": "nous",
+          "meaning": "us"
+        },
+        {
+          "pronoun": "vous",
+          "meaning": "you (pl/formal)"
+        },
+        {
+          "pronoun": "les",
+          "meaning": "them"
+        }
+      ],
+      "rules": [
+        "Direct object pronouns replace a direct object noun.",
+        "They are placed directly before the conjugated verb.",
+        "In the passé composé, they go before the auxiliary verb (avoir/être).",
+        "The past participle agrees in gender/number with the preceding direct object."
+      ],
+      "examples": [
+        {
+          "french": "Tu regardes le film? → Tu le regardes.",
+          "english": "You're watching the film → You're watching it."
+        },
+        {
+          "french": "Il m'appelle.",
+          "english": "He calls me."
+        },
+        {
+          "french": "Je l'ai vu hier.",
+          "english": "I saw it/him yesterday."
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "7.3",
+      "chapter": 7,
+      "chapter_title": "Les fêtes",
+      "topic": "Indirect object pronouns",
+      "category": "pronouns",
+      "difficulty": 2,
+      "forms": [
+        {
+          "pronoun": "me / m'",
+          "meaning": "to me"
+        },
+        {
+          "pronoun": "te / t'",
+          "meaning": "to you"
+        },
+        {
+          "pronoun": "lui",
+          "meaning": "to him/her"
+        },
+        {
+          "pronoun": "nous",
+          "meaning": "to us"
+        },
+        {
+          "pronoun": "vous",
+          "meaning": "to you (pl/formal)"
+        },
+        {
+          "pronoun": "leur",
+          "meaning": "to them"
+        }
+      ],
+      "rules": [
+        "Indirect object pronouns replace 'à + person'.",
+        "They are placed directly before the conjugated verb.",
+        "lui replaces both 'à lui' and 'à elle' (to him/to her).",
+        "leur replaces 'à eux' and 'à elles' (to them)."
+      ],
+      "examples": [
+        {
+          "french": "Je téléphone à Marie. → Je lui téléphone.",
+          "english": "I call Marie. → I call her."
+        },
+        {
+          "french": "Il nous parle.",
+          "english": "He speaks to us."
+        },
+        {
+          "french": "Elle leur écrit.",
+          "english": "She writes to them."
+        }
+      ],
+      "notes": "Common verbs taking indirect objects: parler à, téléphoner à, écrire à, donner à, dire à, répondre à."
+    },
+    {
+      "id": "7.4",
+      "chapter": 7,
+      "chapter_title": "Les fêtes",
+      "topic": "Imparfait: formation",
+      "category": "tenses",
+      "difficulty": 2,
+      "conjugation_table": {
+        "je": "-ais",
+        "tu": "-ais",
+        "il/elle/on": "-ait",
+        "nous": "-ions",
+        "vous": "-iez",
+        "ils/elles": "-aient"
+      },
+      "rules": [
+        "To form the imparfait, take the nous form of the present tense, remove -ons, and add the imparfait endings.",
+        "Exception: être → stem is ét-: j'étais, tu étais, il était, nous étions, vous étiez, ils étaient.",
+        "Verbs ending in -cer: add a cedilla (ç) before -ais, -ait, -aient: nous commençons → je commençais.",
+        "Verbs ending in -ger: keep the 'e' before -ais, -ait, -aient: nous mangeons → je mangeais."
+      ],
+      "examples": [
+        {
+          "french": "je dansais (danser)",
+          "english": "I was dancing / I used to dance"
+        },
+        {
+          "french": "nous finissions (finir)",
+          "english": "we were finishing / we used to finish"
+        },
+        {
+          "french": "ils attendaient (attendre)",
+          "english": "they were waiting / they used to wait"
+        }
+      ],
+      "notes": "The imparfait endings are the same for all verbs (-ais, -ais, -ait, -ions, -iez, -aient)."
+    },
+    {
+      "id": "7.5",
+      "chapter": 7,
+      "chapter_title": "Les fêtes",
+      "topic": "Imparfait: states of being and habitual actions",
+      "category": "tenses",
+      "difficulty": 2,
+      "rules": [
+        "The imparfait has two primary uses:",
+        "1. To describe ongoing actions and states of being in the past (background description).",
+        "2. To state habitual or repeated actions in the past (used to, would)."
+      ],
+      "examples": [
+        {
+          "french": "Quand j'étais jeune, j'habitais à Paris.",
+          "english": "When I was young, I lived in Paris."
+        },
+        {
+          "french": "Il achetait des cadeaux tous les ans.",
+          "english": "He used to buy gifts every year."
+        },
+        {
+          "french": "Elle organisait beaucoup de soirées.",
+          "english": "She would organize many parties."
+        }
+      ],
+      "notes": "Contrast with passé composé (9.6): imparfait = ongoing/habitual/background; passé composé = completed/one-time events."
+    },
+    {
+      "id": "8.1",
+      "chapter": 8,
+      "chapter_title": "La maison",
+      "topic": "Passé composé of pronominal verbs",
+      "category": "tenses",
+      "difficulty": 3,
+      "rules": [
+        "Form: reflexive pronoun + present of être + past participle.",
+        "All pronominal verbs use être as the auxiliary in the passé composé.",
+        "The past participle agrees in gender and number with the subject (in most cases).",
+        "Exception: no agreement when the pronominal verb is followed by a direct object."
+      ],
+      "examples": [
+        {
+          "french": "Je me suis amusé(e).",
+          "english": "I had fun."
+        },
+        {
+          "french": "Elle s'est levée tôt.",
+          "english": "She got up early."
+        },
+        {
+          "french": "Ils se sont parlé. (no agreement — indirect object)",
+          "english": "They spoke to each other."
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "8.2",
+      "chapter": 8,
+      "chapter_title": "La maison",
+      "topic": "Le pronom y",
+      "category": "pronouns",
+      "difficulty": 2,
+      "rules": [
+        "y replaces a prepositional phrase of location (à, chez, en, dans, sur, etc. + noun).",
+        "y is placed before the conjugated verb.",
+        "y means 'there' or 'to it/there'."
+      ],
+      "examples": [
+        {
+          "french": "Tu vas à la bibliothèque? Oui, j'y vais.",
+          "english": "Are you going to the library? Yes, I'm going there."
+        },
+        {
+          "french": "Il habite à Paris. → Il y habite.",
+          "english": "He lives in Paris. → He lives there."
+        },
+        {
+          "french": "On y prend un café.",
+          "english": "One has a coffee there."
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "8.3",
+      "chapter": 8,
+      "chapter_title": "La maison",
+      "topic": "Le pronom en",
+      "category": "pronouns",
+      "difficulty": 2,
+      "rules": [
+        "en replaces 'de + noun', including nouns preceded by partitive or indefinite articles.",
+        "en is placed before the conjugated verb.",
+        "When replacing a quantity expression, the number or quantity word remains: J'en ai deux."
+      ],
+      "examples": [
+        {
+          "french": "Tu bois du lait? Oui, j'en bois.",
+          "english": "Do you drink milk? Yes, I drink some (of it)."
+        },
+        {
+          "french": "Il mange des éclairs. → Il en mange.",
+          "english": "He eats eclairs. → He eats some (of them)."
+        },
+        {
+          "french": "J'ai beaucoup de lait. → J'en ai beaucoup.",
+          "english": "I have a lot of milk. → I have a lot of it."
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "8.4",
+      "chapter": 8,
+      "chapter_title": "La maison",
+      "topic": "Imperative mood",
+      "category": "verb conjugation",
+      "difficulty": 2,
+      "forms": [
+        {
+          "verb_type": "-er verbs (tu)",
+          "form": "Regarde! (drop -s)"
+        },
+        {
+          "verb_type": "-er verbs (nous)",
+          "form": "Regardons!"
+        },
+        {
+          "verb_type": "-er verbs (vous)",
+          "form": "Regardez!"
+        },
+        {
+          "verb_type": "-ir verbs (tu)",
+          "form": "Finis!"
+        },
+        {
+          "verb_type": "-ir verbs (nous)",
+          "form": "Finissons!"
+        },
+        {
+          "verb_type": "-ir verbs (vous)",
+          "form": "Finissez!"
+        },
+        {
+          "verb_type": "être (tu/nous/vous)",
+          "form": "Sois! / Soyons! / Soyez!"
+        },
+        {
+          "verb_type": "avoir (tu/nous/vous)",
+          "form": "Aie! / Ayons! / Ayez!"
+        }
+      ],
+      "rules": [
+        "The imperative has only three forms: tu, nous, and vous.",
+        "For -er verbs and aller, drop the -s in the tu form.",
+        "The subject pronoun is not used in the imperative."
+      ],
+      "examples": [
+        {
+          "french": "Mange tes légumes!",
+          "english": "Eat your vegetables!"
+        },
+        {
+          "french": "Finissons les devoirs.",
+          "english": "Let's finish the homework."
+        },
+        {
+          "french": "N'oubliez pas!",
+          "english": "Don't forget!"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "8.5",
+      "chapter": 8,
+      "chapter_title": "La maison",
+      "topic": "venir 'to come' and similar verbs",
+      "category": "verb conjugation",
+      "difficulty": 2,
+      "conjugation_table": {
+        "je": "viens",
+        "tu": "viens",
+        "il/elle/on": "vient",
+        "nous": "venons",
+        "vous": "venez",
+        "ils/elles": "viennent"
+      },
+      "rules": [
+        "venir is irregular; the ils/elles form has -iennent.",
+        "Verbs conjugated like venir: devenir (to become), revenir (to come back), tenir (to hold), obtenir (to obtain)."
+      ],
+      "examples": [
+        {
+          "french": "Je viens de Lyon.",
+          "english": "I come from Lyon."
+        },
+        {
+          "french": "Ils viennent ce soir.",
+          "english": "They're coming tonight."
+        },
+        {
+          "french": "Elle devient médecin.",
+          "english": "She is becoming a doctor."
+        }
+      ],
+      "notes": "venir de + infinitive = to have just (recently) done something: Je viens de manger. = I just ate."
+    },
+    {
+      "id": "9.1",
+      "chapter": 9,
+      "chapter_title": "Médias et communications",
+      "topic": "Relative pronouns: qui and que",
+      "category": "pronouns",
+      "difficulty": 2,
+      "forms": [
+        {
+          "pronoun": "qui",
+          "function": "subject of the relative clause",
+          "follows": "+ verb"
+        },
+        {
+          "pronoun": "que / qu'",
+          "function": "direct object of the relative clause",
+          "follows": "+ subject + verb"
+        }
+      ],
+      "rules": [
+        "qui replaces the subject of the relative clause; it is always followed directly by a verb.",
+        "que replaces the direct object; it is followed by a subject + verb.",
+        "que contracts to qu' before a vowel or mute 'h'."
+      ],
+      "examples": [
+        {
+          "french": "C'est un film qui est très intéressant.",
+          "english": "It's a film that is very interesting. (qui = subject)"
+        },
+        {
+          "french": "C'est un film que j'aime beaucoup.",
+          "english": "It's a film that I like a lot. (que = object)"
+        },
+        {
+          "french": "La personne qu'il a invitée est arrivée.",
+          "english": "The person (that) he invited has arrived."
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "9.2",
+      "chapter": 9,
+      "chapter_title": "Médias et communications",
+      "topic": "Negation: alternate forms",
+      "category": "negation",
+      "difficulty": 2,
+      "forms": [
+        {
+          "form": "ne ... jamais",
+          "meaning": "never, not ever"
+        },
+        {
+          "form": "ne ... pas encore",
+          "meaning": "not yet"
+        },
+        {
+          "form": "ne ... plus",
+          "meaning": "no longer, not anymore"
+        },
+        {
+          "form": "ne ... rien",
+          "meaning": "nothing, not anything"
+        },
+        {
+          "form": "ne ... personne",
+          "meaning": "no one, nobody"
+        },
+        {
+          "form": "ne ... que",
+          "meaning": "only"
+        }
+      ],
+      "rules": [
+        "ne is placed before the conjugated verb; the second element follows the verb.",
+        "rien and personne can also be used as subjects: Rien ne se passe. Personne n'est venu.",
+        "In the passé composé, rien and jamais go between the auxiliary and the past participle."
+      ],
+      "examples": [
+        {
+          "french": "Il ne mange jamais de viande.",
+          "english": "He never eats meat."
+        },
+        {
+          "french": "Je n'ai rien fait.",
+          "english": "I didn't do anything."
+        },
+        {
+          "french": "Elle ne travaille plus ici.",
+          "english": "She no longer works here."
+        },
+        {
+          "french": "Il ne mange que des légumes.",
+          "english": "He eats only vegetables."
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "9.3",
+      "chapter": 9,
+      "chapter_title": "Médias et communications",
+      "topic": "One-word negative sentences: si, jamais…",
+      "category": "negation",
+      "difficulty": 2,
+      "rules": [
+        "Use 'si' (not 'oui') to contradict a negative question or statement.",
+        "jamais, rien, and personne can stand alone as answers without 'ne'.",
+        "'si' is used when someone asserts something negative and you want to disagree."
+      ],
+      "examples": [
+        {
+          "french": "Tu ne viens pas? — Si, je viens!",
+          "english": "You're not coming? — Yes (I am), I'm coming!"
+        },
+        {
+          "french": "Qu'est-ce que tu fais? — Rien.",
+          "english": "What are you doing? — Nothing."
+        },
+        {
+          "french": "Qui est là? — Personne.",
+          "english": "Who is there? — Nobody."
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "9.4",
+      "chapter": 9,
+      "chapter_title": "Médias et communications",
+      "topic": "lire, dire, écrire (and conduire, décrire)",
+      "category": "verb conjugation",
+      "difficulty": 2,
+      "conjugation_table": {
+        "je": "lis / dis / écris",
+        "tu": "lis / dis / écris",
+        "il/elle/on": "lit / dit / écrit",
+        "nous": "lisons / disons / écrivons",
+        "vous": "lisez / dites / écrivez",
+        "ils/elles": "lisent / disent / écrivent"
+      },
+      "rules": [
+        "dire is irregular: vous dites (not 'disez').",
+        "écrire and décrire are conjugated the same way.",
+        "conduire (to drive) follows a similar pattern."
+      ],
+      "examples": [
+        {
+          "french": "Je lis le journal.",
+          "english": "I read the newspaper."
+        },
+        {
+          "french": "Qu'est-ce qu'on dit en français?",
+          "english": "What do we say in French?"
+        },
+        {
+          "french": "Elle écrit une lettre.",
+          "english": "She is writing a letter."
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "9.5",
+      "chapter": 9,
+      "chapter_title": "Médias et communications",
+      "topic": "Modal verbs: vouloir, pouvoir, devoir",
+      "category": "verb conjugation",
+      "difficulty": 2,
+      "conjugation_table": {
+        "je": "veux / peux / dois",
+        "tu": "veux / peux / dois",
+        "il/elle/on": "veut / peut / doit",
+        "nous": "voulons / pouvons / devons",
+        "vous": "voulez / pouvez / devez",
+        "ils/elles": "veulent / peuvent / doivent"
+      },
+      "rules": [
+        "vouloir, pouvoir, and devoir act as auxiliary verbs when followed by an infinitive.",
+        "vouloir = to want; pouvoir = to be able to / can; devoir = to have to / must / to owe.",
+        "All three are irregular and must be memorized."
+      ],
+      "examples": [
+        {
+          "french": "Je veux voyager.",
+          "english": "I want to travel."
+        },
+        {
+          "french": "Pouvez-vous m'aider?",
+          "english": "Can you help me?"
+        },
+        {
+          "french": "Tu dois étudier.",
+          "english": "You must study."
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "9.6",
+      "chapter": 9,
+      "chapter_title": "Médias et communications",
+      "topic": "Narration: passé composé vs. imparfait",
+      "category": "tenses",
+      "difficulty": 3,
+      "rules": [
+        "Use the passé composé for: completed actions, one-time events, a sequence of events, changes of state or feeling.",
+        "Use the imparfait for: background description, ongoing states of being, habitual past actions, settings (time, weather, people's appearance).",
+        "In a narrative, the passé composé advances the plot while the imparfait provides the backdrop."
+      ],
+      "examples": [
+        {
+          "french": "Il faisait beau quand nous sommes arrivés.",
+          "english": "The weather was nice when we arrived. (imp. background / PC event)"
+        },
+        {
+          "french": "Pendant qu'il lisait, le téléphone a sonné.",
+          "english": "While he was reading, the phone rang. (imp. ongoing / PC interrupting event)"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "10.1",
+      "chapter": 10,
+      "chapter_title": "Mode, forme et santé",
+      "topic": "mettre and similar verbs",
+      "category": "verb conjugation",
+      "difficulty": 2,
+      "conjugation_table": {
+        "je": "mets",
+        "tu": "mets",
+        "il/elle/on": "met",
+        "nous": "mettons",
+        "vous": "mettez",
+        "ils/elles": "mettent"
+      },
+      "rules": [
+        "mettre is irregular; the plural stem doubles the 't'.",
+        "Verbs like mettre: remettre (to put back/postpone), promettre (to promise), admettre (to admit), permettre (to allow)."
+      ],
+      "examples": [
+        {
+          "french": "Je mets mon manteau.",
+          "english": "I put on my coat."
+        },
+        {
+          "french": "Il promet de venir.",
+          "english": "He promises to come."
+        },
+        {
+          "french": "Vous permettez?",
+          "english": "May I? / Do you allow it?"
+        }
+      ],
+      "notes": "mettre has many meanings: to put, to put on (clothing), to take (time): Ça met combien de temps?"
+    },
+    {
+      "id": "10.2",
+      "chapter": 10,
+      "chapter_title": "Mode, forme et santé",
+      "topic": "Interrogative pronouns",
+      "category": "questions",
+      "difficulty": 2,
+      "forms": [
+        {
+          "pronoun": "qui",
+          "use": "who (asking about people — subject or object)"
+        },
+        {
+          "pronoun": "qu'est-ce qui",
+          "use": "what (subject of the verb)"
+        },
+        {
+          "pronoun": "qu'est-ce que / que",
+          "use": "what (object of the verb)"
+        },
+        {
+          "pronoun": "quoi",
+          "use": "what (after a preposition)"
+        }
+      ],
+      "rules": [
+        "For questions about people: use 'qui' (subject or object).",
+        "For questions about things as subject: use 'qu'est-ce qui' + verb.",
+        "For questions about things as object: use 'qu'est-ce que' + subject + verb."
+      ],
+      "examples": [
+        {
+          "french": "Qu'est-ce qui est rouge et liquide?",
+          "english": "What is red and liquid?"
+        },
+        {
+          "french": "Qu'est-ce que tu fais?",
+          "english": "What are you doing?"
+        },
+        {
+          "french": "Qui est-ce que tu appelles?",
+          "english": "Who are you calling?"
+        },
+        {
+          "french": "À quoi tu penses?",
+          "english": "What are you thinking about?"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "10.3",
+      "chapter": 10,
+      "chapter_title": "Mode, forme et santé",
+      "topic": "Impersonal verbs and expressions: il faut, il est important…",
+      "category": "expressions",
+      "difficulty": 2,
+      "forms": [
+        {
+          "expression": "Il faut + infinitive",
+          "meaning": "It is necessary to / One must"
+        },
+        {
+          "expression": "Il est important de + infinitive",
+          "meaning": "It is important to"
+        },
+        {
+          "expression": "Il est nécessaire de + infinitive",
+          "meaning": "It is necessary to"
+        },
+        {
+          "expression": "Il est essentiel de + infinitive",
+          "meaning": "It is essential to"
+        },
+        {
+          "expression": "Il vaut mieux + infinitive",
+          "meaning": "It is better to / One had better"
+        }
+      ],
+      "rules": [
+        "Impersonal expressions use 'il' as a dummy subject (not referring to any specific person).",
+        "These expressions are followed by either an infinitive or a subjunctive clause (see 11.6)."
+      ],
+      "examples": [
+        {
+          "french": "Il faut manger des légumes.",
+          "english": "One must eat vegetables."
+        },
+        {
+          "french": "Il est important de dormir suffisamment.",
+          "english": "It is important to sleep enough."
+        },
+        {
+          "french": "Il vaut mieux prendre le train.",
+          "english": "It is better to take the train."
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "10.4",
+      "chapter": 10,
+      "chapter_title": "Mode, forme et santé",
+      "topic": "Disjunctive (stress) pronouns",
+      "category": "pronouns",
+      "difficulty": 2,
+      "forms": [
+        {
+          "pronoun": "moi",
+          "meaning": "me, I"
+        },
+        {
+          "pronoun": "toi",
+          "meaning": "you"
+        },
+        {
+          "pronoun": "lui",
+          "meaning": "him"
+        },
+        {
+          "pronoun": "elle",
+          "meaning": "her"
+        },
+        {
+          "pronoun": "soi",
+          "meaning": "oneself"
+        },
+        {
+          "pronoun": "nous",
+          "meaning": "us"
+        },
+        {
+          "pronoun": "vous",
+          "meaning": "you (pl/formal)"
+        },
+        {
+          "pronoun": "eux",
+          "meaning": "them (m)"
+        },
+        {
+          "pronoun": "elles",
+          "meaning": "them (f)"
+        }
+      ],
+      "rules": [
+        "Used after prepositions: chez moi, pour elle, avec eux.",
+        "Used for emphasis: Moi, je parle français.",
+        "Used in comparisons: Il est plus grand que moi.",
+        "Used after c'est: C'est moi! C'est lui."
+      ],
+      "examples": [
+        {
+          "french": "Viens chez moi!",
+          "english": "Come to my place!"
+        },
+        {
+          "french": "C'est pour toi.",
+          "english": "It's for you."
+        },
+        {
+          "french": "Lui, il adore le sport.",
+          "english": "Him, he loves sports. (emphasis)"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "11.1",
+      "chapter": 11,
+      "chapter_title": "Les études",
+      "topic": "savoir vs. connaître",
+      "category": "verb conjugation",
+      "difficulty": 2,
+      "conjugation_table": {
+        "je": "sais / connais",
+        "tu": "sais / connais",
+        "il/elle/on": "sait / connaît",
+        "nous": "savons / connaissons",
+        "vous": "savez / connaissez",
+        "ils/elles": "savent / connaissent"
+      },
+      "rules": [
+        "savoir = to know a fact, to know how to do something (+ infinitive or que-clause).",
+        "connaître = to know, to be acquainted or familiar with (a person, place, or thing).",
+        "savoir is used before infinitives, clauses, and question words.",
+        "connaître is always followed directly by a noun."
+      ],
+      "examples": [
+        {
+          "french": "Je sais parler français.",
+          "english": "I know how to speak French."
+        },
+        {
+          "french": "Sais-tu où il habite?",
+          "english": "Do you know where he lives?"
+        },
+        {
+          "french": "Je connais Paris.",
+          "english": "I know Paris (am familiar with it)."
+        },
+        {
+          "french": "Il connaît bien Marie.",
+          "english": "He knows Marie well."
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "11.2",
+      "chapter": 11,
+      "chapter_title": "Les études",
+      "topic": "-re verbs (irregular): suivre, vivre and similar",
+      "category": "verb conjugation",
+      "difficulty": 2,
+      "conjugation_table": {
+        "je": "suis / vis",
+        "tu": "suis / vis",
+        "il/elle/on": "suit / vit",
+        "nous": "suivons / vivons",
+        "vous": "suivez / vivez",
+        "ils/elles": "suivent / vivent"
+      },
+      "rules": [
+        "suivre (to follow) and vivre (to live) are irregular -re verbs.",
+        "They are conjugated similarly to each other."
+      ],
+      "examples": [
+        {
+          "french": "Je suis un cours de français.",
+          "english": "I'm taking a French class."
+        },
+        {
+          "french": "Einstein a vécu au 19ème siècle.",
+          "english": "Einstein lived in the 19th century."
+        },
+        {
+          "french": "Ils suivent les actualités.",
+          "english": "They follow the news."
+        }
+      ],
+      "notes": "Note: je suis can mean 'I am' (être) or 'I follow' (suivre) — context determines meaning."
+    },
+    {
+      "id": "11.3",
+      "chapter": 11,
+      "chapter_title": "Les études",
+      "topic": "il y a + time expression",
+      "category": "expressions",
+      "difficulty": 2,
+      "rules": [
+        "When 'il y a' is followed by a time expression, it means 'ago'.",
+        "It is used with the passé composé to indicate how long ago something happened."
+      ],
+      "examples": [
+        {
+          "french": "Il est parti il y a deux jours.",
+          "english": "He left two days ago."
+        },
+        {
+          "french": "Nous nous sommes rencontrés il y a un an.",
+          "english": "We met a year ago."
+        },
+        {
+          "french": "Elle est arrivée il y a une heure.",
+          "english": "She arrived an hour ago."
+        }
+      ],
+      "notes": "Contrast with depuis (see 12.2): il y a = ago (completed action), depuis = since/for (ongoing)."
+    },
+    {
+      "id": "11.4",
+      "chapter": 11,
+      "chapter_title": "Les études",
+      "topic": "Regular subjunctive",
+      "category": "subjunctive",
+      "difficulty": 3,
+      "conjugation_table": {
+        "que je": "parle / finisse / attende",
+        "que tu": "parles / finisses / attendes",
+        "qu'il/elle": "parle / finisse / attende",
+        "que nous": "parlions / finissions / attendions",
+        "que vous": "parliez / finissiez / attendiez",
+        "qu'ils/elles": "parlent / finissent / attendent"
+      },
+      "rules": [
+        "To form the regular subjunctive: take the ils/elles present tense form, remove -ent, add subjunctive endings.",
+        "Subjunctive endings: -e, -es, -e, -ions, -iez, -ent.",
+        "The subjunctive is always used in a subordinate clause introduced by 'que'.",
+        "The subjects of the main clause and subordinate clause must be different."
+      ],
+      "examples": [
+        {
+          "french": "Il faut que tu parles français.",
+          "english": "It is necessary that you speak French."
+        },
+        {
+          "french": "Je veux qu'elle finisse ses devoirs.",
+          "english": "I want her to finish her homework."
+        }
+      ],
+      "notes": "The subjunctive is used after certain expressions of necessity, will, doubt, and emotion. See 11.6, 12.1, 13.2."
+    },
+    {
+      "id": "11.5",
+      "chapter": 11,
+      "chapter_title": "Les études",
+      "topic": "Irregular subjunctive",
+      "category": "subjunctive",
+      "difficulty": 3,
+      "conjugation_table": {
+        "que je": "aie / sois",
+        "que tu": "aies / sois",
+        "qu'il/elle": "ait / soit",
+        "que nous": "ayons / soyons",
+        "que vous": "ayez / soyez",
+        "qu'ils/elles": "aient / soient"
+      },
+      "rules": [
+        "avoir and être have completely irregular subjunctive forms.",
+        "Other irregular subjunctive stems: aller (aill-/all-), vouloir (veuill-/voul-), pouvoir (puiss-), savoir (sach-), faire (fass-)."
+      ],
+      "examples": [
+        {
+          "french": "Il faut qu'il soit à l'heure.",
+          "english": "He must be on time."
+        },
+        {
+          "french": "Je veux que tu aies de bonnes notes.",
+          "english": "I want you to have good grades."
+        },
+        {
+          "french": "Il faut que vous fassiez attention.",
+          "english": "You must pay attention."
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "11.6",
+      "chapter": 11,
+      "chapter_title": "Les études",
+      "topic": "Subjunctive usage: obligation",
+      "category": "subjunctive",
+      "difficulty": 3,
+      "forms": [
+        {
+          "expression": "Il faut que",
+          "meaning": "It is necessary that"
+        },
+        {
+          "expression": "Il est important que",
+          "meaning": "It is important that"
+        },
+        {
+          "expression": "Il est nécessaire que",
+          "meaning": "It is necessary that"
+        },
+        {
+          "expression": "Il est essentiel que",
+          "meaning": "It is essential that"
+        },
+        {
+          "expression": "Il est inévitable que",
+          "meaning": "It is inevitable that"
+        },
+        {
+          "expression": "Il vaut mieux que",
+          "meaning": "It is better that"
+        },
+        {
+          "expression": "Il est préférable que",
+          "meaning": "It is preferable that"
+        },
+        {
+          "expression": "Il est indispensable que",
+          "meaning": "It is indispensable that"
+        }
+      ],
+      "rules": [
+        "These impersonal expressions of obligation require the subjunctive in the subordinate clause.",
+        "Structure: il faut que + subject + subjunctive verb."
+      ],
+      "examples": [
+        {
+          "french": "Il faut que tu estudies davantage.",
+          "english": "You need to study more."
+        },
+        {
+          "french": "Il est essentiel qu'il soit ponctuel.",
+          "english": "It is essential that he be punctual."
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "12.1",
+      "chapter": 12,
+      "chapter_title": "La vie professionnelle",
+      "topic": "Subjunctive usage: doubt",
+      "category": "subjunctive",
+      "difficulty": 3,
+      "forms": [
+        {
+          "expression": "il est possible que",
+          "meaning": "it is possible that"
+        },
+        {
+          "expression": "il est impossible que",
+          "meaning": "it is impossible that"
+        },
+        {
+          "expression": "il est incroyable que",
+          "meaning": "it is incredible that"
+        },
+        {
+          "expression": "douter que",
+          "meaning": "to doubt that"
+        },
+        {
+          "expression": "ne pas penser que",
+          "meaning": "not to think that"
+        },
+        {
+          "expression": "ne pas croire que",
+          "meaning": "not to believe that"
+        }
+      ],
+      "rules": [
+        "Expressions of doubt and improbability trigger the subjunctive.",
+        "Conversely, penser que and croire que (affirmative) take the indicative."
+      ],
+      "examples": [
+        {
+          "french": "Il est possible qu'elle vienne demain.",
+          "english": "It's possible that she might come tomorrow."
+        },
+        {
+          "french": "Je doute qu'il soit honnête.",
+          "english": "I doubt that he is honest."
+        },
+        {
+          "french": "Je ne pense pas qu'il ait raison.",
+          "english": "I don't think he is right."
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "12.2",
+      "chapter": 12,
+      "chapter_title": "La vie professionnelle",
+      "topic": "depuis, pendant",
+      "category": "expressions",
+      "difficulty": 2,
+      "forms": [
+        {
+          "word": "depuis",
+          "meaning": "since / for (ongoing action)",
+          "tense": "present tense (or imparfait for past ongoing)"
+        },
+        {
+          "word": "pendant",
+          "meaning": "for / during (completed or general duration)",
+          "tense": "all tenses"
+        }
+      ],
+      "rules": [
+        "depuis + present tense: action began in the past and is still ongoing.",
+        "depuis + imparfait: action was ongoing up to a point in the past.",
+        "pendant: expresses a duration that is completed or refers to a general period."
+      ],
+      "examples": [
+        {
+          "french": "J'étudie le français depuis deux ans.",
+          "english": "I've been studying French for two years. (still studying)"
+        },
+        {
+          "french": "Il habitait à Paris depuis cinq ans quand il a déménagé.",
+          "english": "He had been living in Paris for 5 years when he moved."
+        },
+        {
+          "french": "J'ai étudié pendant deux heures.",
+          "english": "I studied for two hours. (completed)"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "12.3",
+      "chapter": 12,
+      "chapter_title": "La vie professionnelle",
+      "topic": "Adverbs: formation and placement",
+      "category": "adverbs",
+      "difficulty": 2,
+      "rules": [
+        "To form an adverb from an adjective: add -ment to the feminine singular form.",
+        "If the masculine adjective ends in a vowel, add -ment directly to the masculine form.",
+        "Adjectives ending in -ant or -ent form adverbs in -amment or -emment respectively.",
+        "Placement: adverbs of manner usually follow the verb they modify; in the passé composé, short common adverbs go between auxiliary and past participle."
+      ],
+      "examples": [
+        {
+          "french": "heureux → heureuse → heureusement",
+          "english": "happy → happily"
+        },
+        {
+          "french": "logique → logiquement",
+          "english": "logical → logically"
+        },
+        {
+          "french": "constant → constamment",
+          "english": "constant → constantly"
+        },
+        {
+          "french": "Il parle lentement.",
+          "english": "He speaks slowly."
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "12.4",
+      "chapter": 12,
+      "chapter_title": "La vie professionnelle",
+      "topic": "Comparative and superlative of adverbs",
+      "category": "adverbs",
+      "difficulty": 2,
+      "forms": [
+        {
+          "type": "comparative",
+          "more": "plus ... que",
+          "less": "moins ... que",
+          "equal": "aussi ... que"
+        },
+        {
+          "type": "superlative",
+          "most": "le plus + adverb",
+          "least": "le moins + adverb"
+        }
+      ],
+      "rules": [
+        "The comparative of adverbs works the same as adjectives: plus/moins/aussi + adverb + que.",
+        "The superlative uses 'le plus' or 'le moins' + adverb (always masculine 'le', regardless of gender).",
+        "Exception: bien → mieux (better); le mieux (the best)."
+      ],
+      "examples": [
+        {
+          "french": "Il parle plus vite que moi.",
+          "english": "He speaks faster than me."
+        },
+        {
+          "french": "Elle chante le mieux de tous.",
+          "english": "She sings the best of all."
+        },
+        {
+          "french": "Bette sort le plus souvent des trois.",
+          "english": "Bette goes out most often of the three."
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "12.5",
+      "chapter": 12,
+      "chapter_title": "La vie professionnelle",
+      "topic": "bon/meilleur vs. bien/mieux",
+      "category": "adjectives",
+      "difficulty": 2,
+      "forms": [
+        {
+          "adjective": "bon (good)",
+          "comparative": "meilleur (better)",
+          "superlative": "le meilleur (the best)"
+        },
+        {
+          "adjective": "mauvais (bad)",
+          "comparative": "plus mauvais / pire (worse)",
+          "superlative": "le plus mauvais / le pire (the worst)"
+        },
+        {
+          "adverb": "bien (well)",
+          "comparative": "mieux (better)",
+          "superlative": "le mieux (the best)"
+        },
+        {
+          "adverb": "mal (badly)",
+          "comparative": "plus mal / pis (worse)",
+          "superlative": "le plus mal / le pis (the worst)"
+        }
+      ],
+      "rules": [
+        "bon is an adjective (modifies nouns); bien is an adverb (modifies verbs/adjectives).",
+        "Their comparatives are irregular: bon → meilleur; bien → mieux.",
+        "Never say 'plus bon' or 'plus bien'."
+      ],
+      "examples": [
+        {
+          "french": "Ce restaurant est meilleur que l'autre.",
+          "english": "This restaurant is better than the other."
+        },
+        {
+          "french": "Il chante mieux que moi.",
+          "english": "He sings better than I do."
+        },
+        {
+          "french": "C'est le meilleur film de l'année.",
+          "english": "It's the best film of the year."
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "12.6",
+      "chapter": 12,
+      "chapter_title": "La vie professionnelle",
+      "topic": "Simple future: regular verbs",
+      "category": "tenses",
+      "difficulty": 3,
+      "conjugation_table": {
+        "je": "-ai",
+        "tu": "-as",
+        "il/elle/on": "-a",
+        "nous": "-ons",
+        "vous": "-ez",
+        "ils/elles": "-ont"
+      },
+      "rules": [
+        "For regular -er and -ir verbs, the future stem is the full infinitive.",
+        "For regular -re verbs, drop the final -e before adding endings.",
+        "Future endings: -ai, -as, -a, -ons, -ez, -ont (same for all verbs)."
+      ],
+      "examples": [
+        {
+          "french": "Je voyagerai en France l'été prochain.",
+          "english": "I will travel to France next summer."
+        },
+        {
+          "french": "Nous choisirons un bon restaurant.",
+          "english": "We will choose a good restaurant."
+        },
+        {
+          "french": "Il répondra à tes questions.",
+          "english": "He will answer your questions."
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "12.7",
+      "chapter": 12,
+      "chapter_title": "La vie professionnelle",
+      "topic": "Simple future: irregular verbs",
+      "category": "tenses",
+      "difficulty": 3,
+      "forms": [
+        {
+          "infinitive": "être",
+          "future_stem": "ser-"
+        },
+        {
+          "infinitive": "avoir",
+          "future_stem": "aur-"
+        },
+        {
+          "infinitive": "aller",
+          "future_stem": "ir-"
+        },
+        {
+          "infinitive": "courir",
+          "future_stem": "courr-"
+        },
+        {
+          "infinitive": "devoir",
+          "future_stem": "devr-"
+        },
+        {
+          "infinitive": "envoyer",
+          "future_stem": "enverr-"
+        },
+        {
+          "infinitive": "faire",
+          "future_stem": "fer-"
+        },
+        {
+          "infinitive": "falloir",
+          "future_stem": "faudr-"
+        },
+        {
+          "infinitive": "mourir",
+          "future_stem": "mourr-"
+        },
+        {
+          "infinitive": "pleuvoir",
+          "future_stem": "pleuvr-"
+        },
+        {
+          "infinitive": "pouvoir",
+          "future_stem": "pourr-"
+        },
+        {
+          "infinitive": "recevoir",
+          "future_stem": "recevr-"
+        },
+        {
+          "infinitive": "savoir",
+          "future_stem": "saur-"
+        },
+        {
+          "infinitive": "venir",
+          "future_stem": "viendr-"
+        },
+        {
+          "infinitive": "voir",
+          "future_stem": "verr-"
+        },
+        {
+          "infinitive": "vouloir",
+          "future_stem": "voudr-"
+        }
+      ],
+      "rules": [
+        "Irregular future stems must be memorized.",
+        "The future endings (-ai, -as, -a, -ons, -ez, -ont) are the same as for regular verbs.",
+        "Add the endings to the irregular stem."
+      ],
+      "examples": [
+        {
+          "french": "Je serai à Paris demain.",
+          "english": "I will be in Paris tomorrow."
+        },
+        {
+          "french": "Il fera beau ce week-end.",
+          "english": "The weather will be nice this weekend."
+        },
+        {
+          "french": "Nous irons au cinéma.",
+          "english": "We will go to the movies."
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "13.1",
+      "chapter": 13,
+      "chapter_title": "L'amour et l'argent",
+      "topic": "Future: usage",
+      "category": "tenses",
+      "difficulty": 3,
+      "rules": [
+        "The simple future is used for actions that will happen in the future.",
+        "It is required (not futur proche) after certain conjunctions: dès que, aussitôt que, lorsque, quand.",
+        "When these conjunctions refer to a future event, both clauses use the future tense."
+      ],
+      "examples": [
+        {
+          "french": "Quand tu arriveras, nous mangerons.",
+          "english": "When you arrive, we will eat. (both future)"
+        },
+        {
+          "french": "Dès qu'il aura son diplôme, il cherchera un emploi.",
+          "english": "As soon as he gets his diploma, he will look for a job."
+        }
+      ],
+      "notes": "In English, 'when' clauses use the present tense; in French, they require the future."
+    },
+    {
+      "id": "13.2",
+      "chapter": 13,
+      "chapter_title": "L'amour et l'argent",
+      "topic": "Subjunctive usage: will, emotion, desire",
+      "category": "subjunctive",
+      "difficulty": 3,
+      "forms": [
+        {
+          "category": "will/desire",
+          "examples": [
+            "vouloir que",
+            "désirer que",
+            "souhaiter que",
+            "préférer que"
+          ]
+        },
+        {
+          "category": "emotion",
+          "examples": [
+            "être content(e) que",
+            "être triste que",
+            "être surpris(e) que",
+            "regretter que",
+            "avoir peur que"
+          ]
+        },
+        {
+          "category": "prohibition",
+          "examples": [
+            "interdire que",
+            "défendre que"
+          ]
+        }
+      ],
+      "rules": [
+        "Verbs and expressions of will, desire, and emotion require the subjunctive in the subordinate clause.",
+        "Both clauses must have different subjects."
+      ],
+      "examples": [
+        {
+          "french": "Je veux qu'il vienne.",
+          "english": "I want him to come."
+        },
+        {
+          "french": "Elle est contente que tu sois là.",
+          "english": "She is happy that you are here."
+        },
+        {
+          "french": "Nous regrettons qu'il parte si tôt.",
+          "english": "We regret that he is leaving so soon."
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "13.3",
+      "chapter": 13,
+      "chapter_title": "L'amour et l'argent",
+      "topic": "Conditional",
+      "category": "tenses",
+      "difficulty": 3,
+      "rules": [
+        "The conditional stem is the same as the future stem (usually the infinitive; irregular stems from 12.7 apply).",
+        "Conditional endings: -ais, -ais, -ait, -ions, -iez, -aient (same as imparfait endings).",
+        "Used to express what would happen, to make polite requests, or in si-clause constructions."
+      ],
+      "examples": [
+        {
+          "french": "Je voyagerais en France si j'avais de l'argent.",
+          "english": "I would travel to France if I had money."
+        },
+        {
+          "french": "Pourriez-vous m'aider?",
+          "english": "Could you help me? (polite)"
+        },
+        {
+          "french": "Il serait content de te voir.",
+          "english": "He would be happy to see you."
+        }
+      ],
+      "notes": "The conditional is also used for reported speech: Il a dit qu'il viendrait. (He said he would come.)"
+    },
+    {
+      "id": "13.4",
+      "chapter": 13,
+      "chapter_title": "L'amour et l'argent",
+      "topic": "Si clauses",
+      "category": "tenses",
+      "difficulty": 3,
+      "forms": [
+        {
+          "si_clause": "present",
+          "result_clause": "future (or present/imperative)",
+          "meaning": "real/likely conditions"
+        },
+        {
+          "si_clause": "imparfait",
+          "result_clause": "conditional",
+          "meaning": "hypothetical/contrary-to-fact conditions"
+        }
+      ],
+      "rules": [
+        "For real/possible conditions (si + present → future): Si tu étudies, tu réussiras.",
+        "For hypothetical/contrary-to-fact conditions (si + imparfait → conditional): Si j'avais de l'argent, je voyagerais.",
+        "Never use the future or conditional in the si-clause itself."
+      ],
+      "examples": [
+        {
+          "french": "Si tu travailles bien, tu auras de bonnes notes.",
+          "english": "If you work hard, you will get good grades."
+        },
+        {
+          "french": "Si j'étais riche, j'achèterais une villa.",
+          "english": "If I were rich, I would buy a villa."
+        },
+        {
+          "french": "S'il fait beau demain, nous irons à la plage.",
+          "english": "If the weather is nice tomorrow, we will go to the beach."
+        }
+      ],
+      "notes": ""
+    }
+  ]
+}

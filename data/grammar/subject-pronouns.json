@@ -1,0 +1,86 @@
+{
+  "id": "subject-pronouns",
+  "level": "A0",
+  "order": 1,
+  "titlePl": "Zaimki osobowe w funkcji podmiotu",
+  "titleFr": "Les pronoms personnels sujets",
+  "descriptionPl": "W języku francuskim przed czasownikiem zwykle trzeba postawić osobę, czyli zaimek.",
+  "learningGoals": [
+    "Rozpoznaję je, tu, il, elle, nous, vous, ils, elles, on.",
+    "Wiem, że vous może znaczyć wy albo Pan/Pani.",
+    "Wiem, że on może znaczyć my potocznie albo formę bezosobową się.",
+    "Wiem, że je skraca się do j' przed samogłoską lub h niemym.",
+    "Wiem, że je/tu/il/elle/nous/vous/ils/elles nie są samodzielnymi odpowiedziami typu Ja!"
+  ],
+  "lesson": {
+    "sections": [
+      {
+        "titlePl": "Dlaczego zaimek jest ważny",
+        "contentPl": "W języku francuskim przed czasownikiem zwykle trzeba postawić osobę, czyli zaimek. Po polsku często sama końcówka czasownika mówi nam, kto coś robi: mówię, mówisz, mówi. Po francusku wiele form brzmi podobnie, dlatego zaimek jest bardzo ważny."
+      },
+      {
+        "titlePl": "Tabela",
+        "contentPl": "je = ja\ntu = ty\nil = on\nelle = ona\nnous = my\nvous = wy / Pan / Pani / Państwo\nils = oni\nelles = one\non = my potocznie / forma bezosobowa „się”"
+      },
+      {
+        "titlePl": "Najważniejsze reguły",
+        "contentPl": "1. Zaimek stoi przed czasownikiem: Je parle. Tu parles.\n2. Vous może znaczyć wy albo grzecznościowo Pan/Pani/Państwo.\n3. On bardzo często znaczy my w języku potocznym, ale gramatycznie zachowuje się jak il/elle.\n4. Je skraca się do j' przed samogłoską lub h niemym: j'aime, j'ai, j'habite.\n5. Zaimków je/tu/il/elle/nous/vous/ils/elles nie używamy samodzielnie jako odpowiedzi Ja!. Do tego służą zaimki akcentowane, np. moi."
+      }
+    ],
+    "examples": [
+      {
+        "fr": "Je parle français.",
+        "pl": "Mówię po francusku.",
+        "notePl": "Po francusku trzeba użyć zaimka je."
+      },
+      {
+        "fr": "Tu parles français.",
+        "pl": "Ty mówisz po francusku.",
+        "notePl": "Tu = ty."
+      },
+      {
+        "fr": "Il parle français.",
+        "pl": "On mówi po francusku.",
+        "notePl": "Il = on."
+      },
+      {
+        "fr": "Elle parle français.",
+        "pl": "Ona mówi po francusku.",
+        "notePl": "Elle = ona."
+      },
+      {
+        "fr": "On parle français.",
+        "pl": "Mówimy po francusku. / Mówi się po francusku.",
+        "notePl": "On może znaczyć my potocznie albo się."
+      },
+      {
+        "fr": "J'aime la France.",
+        "pl": "Lubię Francję.",
+        "notePl": "Je skraca się do j' przed samogłoską."
+      }
+    ],
+    "warnings": [
+      {
+        "id": "je-elision",
+        "textPl": "Je przed samogłoską lub h niemym skraca się do j', np. j'aime, j'ai, j'habite."
+      }
+    ]
+  },
+  "rules": [
+    {
+      "id": "subject-pronoun-before-verb",
+      "titlePl": "Zaimek przed czasownikiem",
+      "explanationPl": "W języku francuskim zaimek osobowy zwykle stoi przed czasownikiem."
+    },
+    {
+      "id": "je-elision",
+      "titlePl": "Elizja je",
+      "explanationPl": "Je skraca się do j' przed samogłoską lub h niemym."
+    }
+  ],
+  "mastery": {
+    "requiredCorrectRate": 0.85,
+    "requiredCheckpointRate": 0.8,
+    "requiredDifferentDays": 2
+  }
+}

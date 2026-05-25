@@ -1,0 +1,160 @@
+[
+  {
+    "id": "simple-sentence-rec-001", "moduleId": "simple-sentence", "phase": "recognition", "type": "multiple_choice", "difficulty": 1, "generated": false,
+    "promptPl": "Które zdanie ma poprawny szyk?", "instructionPl": "Wybierz zwykłe zdanie twierdzące.",
+    "targetGrammar": ["simple-sentence"], "grammarTargets": ["sentence_order"], "requires": [],
+    "options": ["Je suis étudiant.", "Suis je étudiant.", "Étudiant je suis."],
+    "expectedAnswer": "Je suis étudiant.", "correctAnswer": "Je suis étudiant.", "acceptedAnswers": ["Je suis étudiant."],
+    "feedbackCorrectPl": "Dobrze. W zdaniu twierdzącym osoba stoi przed czasownikiem.", "feedbackWrongPl": "Nie. Poprawnie: Je suis étudiant.",
+    "preAttemptHintPl": "Przypomnij sobie, gdzie w prostym zdaniu stoi osoba i czasownik.",
+    "postAttemptExplanationPl": "Poprawny szyk to: Je suis étudiant. Najpierw osoba, potem czasownik i reszta.",
+    "teachingNotePl": "Proste zdanie twierdzące zaczyna się od osoby.", "errorTags": ["sentence_order"], "errorFocus": ["sentence_order"]
+  },
+  {
+    "id": "simple-sentence-rec-002", "moduleId": "simple-sentence", "phase": "recognition", "type": "multiple_choice", "difficulty": 1, "generated": false,
+    "promptPl": "Które zdanie ma poprawny szyk dla czasownika avoir?", "instructionPl": "Wybierz zwykłe zdanie twierdzące.",
+    "targetGrammar": ["simple-sentence", "avoir"], "grammarTargets": ["sentence_order"], "requires": [],
+    "options": ["J’ai un café.", "Un café j’ai.", "Ai j’ un café."],
+    "expectedAnswer": "J’ai un café.", "correctAnswer": "J’ai un café.", "acceptedAnswers": ["J’ai un café."],
+    "feedbackCorrectPl": "Dobrze. J’ai un café ma poprawny szyk.", "feedbackWrongPl": "Nie. Poprawnie: J’ai un café.",
+    "preAttemptHintPl": "Znajdź zdanie, które zaczyna się od osoby i czasownika.",
+    "postAttemptExplanationPl": "J’ai un café ma szyk: osoba + czasownik + uzupełnienie.",
+    "teachingNotePl": "W j’ai zaimek je jest skrócony przed ai.", "errorTags": ["sentence_order"], "errorFocus": ["sentence_order"]
+  },
+  {
+    "id": "simple-sentence-rec-003", "moduleId": "simple-sentence", "phase": "recognition", "type": "multiple_choice", "difficulty": 1, "generated": false,
+    "promptPl": "Które zdanie z être ma poprawny szyk?", "instructionPl": "Wybierz poprawne pełne zdanie.",
+    "targetGrammar": ["simple-sentence", "etre"], "grammarTargets": ["etre_sentence"], "requires": [],
+    "options": ["Elle est contente.", "Elle a contente.", "Est elle contente."],
+    "expectedAnswer": "Elle est contente.", "correctAnswer": "Elle est contente.", "acceptedAnswers": ["Elle est contente."],
+    "feedbackCorrectPl": "Dobrze. Elle est contente.", "feedbackWrongPl": "Nie. Poprawnie: Elle est contente.",
+    "preAttemptHintPl": "Rozpoznaj zdanie z poznanym czasownikiem być i poprawnym szykiem.",
+    "postAttemptExplanationPl": "Elle est contente znaczy: Ona jest zadowolona.",
+    "teachingNotePl": "Dla elle używamy formy être est.", "errorTags": ["wrong_etre_form", "sentence_order"], "errorFocus": ["etre_sentence"]
+  },
+  {
+    "id": "simple-sentence-guided-001", "moduleId": "simple-sentence", "phase": "guided", "type": "short_answer", "difficulty": 2, "generated": false,
+    "promptPl": "Uzupełnij: Je ___ étudiant.", "instructionPl": "Wpisz tylko brakującą formę czasownika.",
+    "targetGrammar": ["simple-sentence", "etre"], "grammarTargets": ["suis"], "requires": [],
+    "expectedAnswer": "suis", "correctAnswer": "suis", "acceptedAnswers": ["suis"],
+    "feedbackCorrectPl": "Dobrze. Je suis étudiant.", "feedbackWrongPl": "Nie. W luce potrzebna jest forma suis.",
+    "preAttemptHintPl": "Dobierz poznaną formę czasownika do osoby.", "postAttemptExplanationPl": "Pełne zdanie to: Je suis étudiant.",
+    "teachingNotePl": "Forma être dla je to suis.", "errorTags": ["wrong_etre_form"], "errorFocus": ["etre_je_suis"]
+  },
+  {
+    "id": "simple-sentence-guided-002", "moduleId": "simple-sentence", "phase": "guided", "type": "short_answer", "difficulty": 2, "generated": false,
+    "promptPl": "Uzupełnij: Tu ___ content.", "instructionPl": "Wpisz tylko brakującą formę czasownika.",
+    "targetGrammar": ["simple-sentence", "etre"], "grammarTargets": ["es"], "requires": [],
+    "expectedAnswer": "es", "correctAnswer": "es", "acceptedAnswers": ["es"],
+    "feedbackCorrectPl": "Dobrze. Tu es content.", "feedbackWrongPl": "Nie. W luce potrzebna jest forma es.",
+    "preAttemptHintPl": "Dobierz poznaną formę czasownika do osoby.", "postAttemptExplanationPl": "Pełne zdanie to: Tu es content.",
+    "teachingNotePl": "Forma être dla tu to es.", "errorTags": ["wrong_etre_form"], "errorFocus": ["etre_tu_es"]
+  },
+  {
+    "id": "simple-sentence-guided-003", "moduleId": "simple-sentence", "phase": "guided", "type": "short_answer", "difficulty": 2, "generated": false,
+    "promptPl": "Uzupełnij: J’___ un café.", "instructionPl": "Wpisz tylko brakującą formę czasownika.",
+    "targetGrammar": ["simple-sentence", "avoir"], "grammarTargets": ["ai"], "requires": [],
+    "expectedAnswer": "ai", "correctAnswer": "ai", "acceptedAnswers": ["ai"],
+    "feedbackCorrectPl": "Dobrze. J’ai un café.", "feedbackWrongPl": "Nie. W luce potrzebna jest forma ai.",
+    "preAttemptHintPl": "Dobierz poznaną formę czasownika do osoby.", "postAttemptExplanationPl": "Pełne zdanie to: J’ai un café.",
+    "teachingNotePl": "Po elizji je + ai zapisujemy j’ai.", "errorTags": ["avoir_wrong_form"], "errorFocus": ["avoir_j_ai"]
+  },
+  {
+    "id": "simple-sentence-guided-004", "moduleId": "simple-sentence", "phase": "guided", "type": "short_answer", "difficulty": 2, "generated": false,
+    "promptPl": "Uzupełnij: Nous ___ une voiture.", "instructionPl": "Wpisz tylko brakującą formę czasownika.",
+    "targetGrammar": ["simple-sentence", "avoir"], "grammarTargets": ["avons"], "requires": [],
+    "expectedAnswer": "avons", "correctAnswer": "avons", "acceptedAnswers": ["avons"],
+    "feedbackCorrectPl": "Dobrze. Nous avons une voiture.", "feedbackWrongPl": "Nie. W luce potrzebna jest forma avons.",
+    "preAttemptHintPl": "Dobierz poznaną formę czasownika do osoby.", "postAttemptExplanationPl": "Pełne zdanie to: Nous avons une voiture.",
+    "teachingNotePl": "Forma avoir dla nous to avons.", "errorTags": ["avoir_wrong_form"], "errorFocus": ["avoir_nous_avons"]
+  },
+  {
+    "id": "simple-sentence-prod-001", "moduleId": "simple-sentence", "phase": "production", "type": "short_answer", "difficulty": 3, "generated": false,
+    "promptPl": "Napisz po francusku: Jestem studentem.", "instructionPl": "Napisz całe zdanie.",
+    "targetGrammar": ["simple-sentence", "etre"], "grammarTargets": ["je suis"],
+    "lexicalItems": [{ "plText": "studentem", "lexiconId": "student-etudiant", "requiredForm": "étudiant", "role": "support_vocab" }],
+    "requires": [], "expectedAnswer": "Je suis étudiant.", "correctAnswer": "Je suis étudiant.", "acceptedAnswers": ["Je suis étudiant.", "Je suis étudiant"],
+    "feedbackCorrectPl": "Dobrze. Je suis étudiant.", "feedbackWrongPl": "Nie. Poprawnie: Je suis étudiant.",
+    "preAttemptHintPl": "Zbuduj całe zdanie: osoba + czasownik + reszta.", "postAttemptExplanationPl": "Poprawnie: Je suis étudiant.",
+    "teachingNotePl": "Je suis oznacza: jestem.", "errorTags": ["sentence_order", "wrong_etre_form"], "errorFocus": ["etre_sentence", "sentence_order"]
+  },
+  {
+    "id": "simple-sentence-prod-002", "moduleId": "simple-sentence", "phase": "production", "type": "short_answer", "difficulty": 3, "generated": false,
+    "promptPl": "Napisz po francusku: Ty jesteś zadowolony.", "instructionPl": "Napisz całe zdanie.",
+    "targetGrammar": ["simple-sentence", "etre"], "grammarTargets": ["tu es"],
+    "lexicalItems": [{ "plText": "zadowolony", "lexiconId": "content", "requiredForm": "content", "role": "support_vocab" }],
+    "requires": [], "expectedAnswer": "Tu es content.", "correctAnswer": "Tu es content.", "acceptedAnswers": ["Tu es content.", "Tu es content"],
+    "feedbackCorrectPl": "Dobrze. Tu es content.", "feedbackWrongPl": "Nie. Poprawnie: Tu es content.",
+    "preAttemptHintPl": "Zbuduj całe zdanie: osoba + czasownik + reszta.", "postAttemptExplanationPl": "Poprawnie: Tu es content.",
+    "teachingNotePl": "Tu es oznacza: ty jesteś.", "errorTags": ["sentence_order", "wrong_etre_form"], "errorFocus": ["etre_sentence", "sentence_order"]
+  },
+  {
+    "id": "simple-sentence-prod-003", "moduleId": "simple-sentence", "phase": "production", "type": "short_answer", "difficulty": 3, "generated": false,
+    "promptPl": "Napisz po francusku: Mam kawę.", "instructionPl": "Napisz całe zdanie.",
+    "targetGrammar": ["simple-sentence", "avoir"], "grammarTargets": ["j’ai"],
+    "lexicalItems": [{ "plText": "kawę", "lexiconId": "coffee", "requiredForm": "un café", "role": "support_vocab" }],
+    "requires": [], "expectedAnswer": "J’ai un café.", "correctAnswer": "J’ai un café.", "acceptedAnswers": ["J’ai un café.", "J’ai un café", "J'ai un café.", "J'ai un café"],
+    "feedbackCorrectPl": "Dobrze. J’ai un café.", "feedbackWrongPl": "Nie. Poprawnie: J’ai un café.",
+    "preAttemptHintPl": "Zbuduj całe zdanie: osoba + czasownik + reszta.", "postAttemptExplanationPl": "Poprawnie: J’ai un café.",
+    "teachingNotePl": "J’ai oznacza: mam.", "errorTags": ["sentence_order", "avoir_wrong_form"], "errorFocus": ["avoir_sentence", "sentence_order"]
+  },
+  {
+    "id": "simple-sentence-prod-004", "moduleId": "simple-sentence", "phase": "production", "type": "short_answer", "difficulty": 3, "generated": false,
+    "promptPl": "Napisz po francusku: Mamy samochód.", "instructionPl": "Napisz całe zdanie.",
+    "targetGrammar": ["simple-sentence", "avoir"], "grammarTargets": ["nous avons"],
+    "lexicalItems": [{ "plText": "samochód", "lexiconId": "car", "requiredForm": "une voiture", "role": "support_vocab" }],
+    "requires": [], "expectedAnswer": "Nous avons une voiture.", "correctAnswer": "Nous avons une voiture.", "acceptedAnswers": ["Nous avons une voiture.", "Nous avons une voiture"],
+    "feedbackCorrectPl": "Dobrze. Nous avons une voiture.", "feedbackWrongPl": "Nie. Poprawnie: Nous avons une voiture.",
+    "preAttemptHintPl": "Zbuduj całe zdanie: osoba + czasownik + reszta.", "postAttemptExplanationPl": "Poprawnie: Nous avons une voiture.",
+    "teachingNotePl": "Nous avons oznacza: mamy.", "errorTags": ["sentence_order", "avoir_wrong_form"], "errorFocus": ["avoir_sentence", "sentence_order"]
+  },
+  {
+    "id": "simple-sentence-check-001", "moduleId": "simple-sentence", "phase": "checkpoint", "type": "multiple_choice", "difficulty": 5, "generated": false,
+    "promptPl": "Checkpoint: które zdanie ma poprawny szyk?", "instructionPl": "Wybierz jedno zdanie.",
+    "targetGrammar": ["simple-sentence", "etre"], "grammarTargets": ["sentence_order"], "requires": [],
+    "options": ["Vous êtes professeur.", "Êtes vous professeur.", "Professeur vous êtes."],
+    "expectedAnswer": "Vous êtes professeur.", "correctAnswer": "Vous êtes professeur.", "acceptedAnswers": ["Vous êtes professeur."],
+    "feedbackCorrectPl": "Dobrze. Vous êtes professeur.", "feedbackWrongPl": "Nie. Poprawnie: Vous êtes professeur.",
+    "preAttemptHintPl": "Spróbuj odpowiedzieć bez podpowiedzi.", "postAttemptExplanationPl": "Poprawny szyk to: Vous êtes professeur.",
+    "teachingNotePl": "W zdaniu twierdzącym osoba stoi przed czasownikiem.", "errorTags": ["sentence_order"], "errorFocus": ["sentence_order"]
+  },
+  {
+    "id": "simple-sentence-check-002", "moduleId": "simple-sentence", "phase": "checkpoint", "type": "short_answer", "difficulty": 5, "generated": false,
+    "promptPl": "Uzupełnij: Elle ___ contente.", "instructionPl": "Wpisz tylko brakującą formę.",
+    "targetGrammar": ["simple-sentence", "etre"], "grammarTargets": ["est"], "requires": [],
+    "expectedAnswer": "est", "correctAnswer": "est", "acceptedAnswers": ["est"],
+    "feedbackCorrectPl": "Dobrze. Elle est contente.", "feedbackWrongPl": "Nie. W luce potrzebna jest forma est.",
+    "preAttemptHintPl": "Spróbuj odpowiedzieć bez podpowiedzi.", "postAttemptExplanationPl": "Pełne zdanie to: Elle est contente.",
+    "teachingNotePl": "Forma être dla elle to est.", "errorTags": ["wrong_etre_form"], "errorFocus": ["etre_elle_est"]
+  },
+  {
+    "id": "simple-sentence-check-003", "moduleId": "simple-sentence", "phase": "checkpoint", "type": "short_answer", "difficulty": 5, "generated": false,
+    "promptPl": "Napisz po francusku: Mam książkę.", "instructionPl": "Napisz całe zdanie.",
+    "targetGrammar": ["simple-sentence", "avoir"], "grammarTargets": ["j’ai"],
+    "lexicalItems": [{ "plText": "książkę", "lexiconId": "book", "requiredForm": "un livre", "role": "support_vocab" }],
+    "requires": [], "expectedAnswer": "J’ai un livre.", "correctAnswer": "J’ai un livre.", "acceptedAnswers": ["J’ai un livre.", "J’ai un livre", "J'ai un livre.", "J'ai un livre"],
+    "feedbackCorrectPl": "Dobrze. J’ai un livre.", "feedbackWrongPl": "Nie. Poprawnie: J’ai un livre.",
+    "preAttemptHintPl": "Spróbuj odpowiedzieć bez podpowiedzi.", "postAttemptExplanationPl": "Poprawnie: J’ai un livre.",
+    "teachingNotePl": "J’ai oznacza: mam.", "errorTags": ["sentence_order", "avoir_wrong_form"], "errorFocus": ["avoir_sentence", "sentence_order"]
+  },
+  {
+    "id": "simple-sentence-check-004", "moduleId": "simple-sentence", "phase": "checkpoint", "type": "short_answer", "difficulty": 5, "generated": false,
+    "promptPl": "Napisz po francusku: Jesteśmy w domu.", "instructionPl": "Napisz całe zdanie.",
+    "targetGrammar": ["simple-sentence", "etre"], "grammarTargets": ["nous sommes"],
+    "lexicalItems": [{ "plText": "w domu", "lexiconId": "a-la-maison", "requiredForm": "à la maison", "role": "support_vocab" }],
+    "requires": [], "expectedAnswer": "Nous sommes à la maison.", "correctAnswer": "Nous sommes à la maison.", "acceptedAnswers": ["Nous sommes à la maison.", "Nous sommes à la maison"],
+    "feedbackCorrectPl": "Dobrze. Nous sommes à la maison.", "feedbackWrongPl": "Nie. Poprawnie: Nous sommes à la maison.",
+    "preAttemptHintPl": "Spróbuj odpowiedzieć bez podpowiedzi.", "postAttemptExplanationPl": "Poprawnie: Nous sommes à la maison.",
+    "teachingNotePl": "Nous sommes oznacza: jesteśmy.", "errorTags": ["sentence_order", "wrong_etre_form"], "errorFocus": ["etre_sentence", "sentence_order"]
+  },
+  {
+    "id": "simple-sentence-check-005", "moduleId": "simple-sentence", "phase": "checkpoint", "type": "multiple_choice", "difficulty": 5, "generated": false,
+    "promptPl": "Checkpoint: wybierz poprawne zdanie z avoir.", "instructionPl": "Wybierz jedno zdanie.",
+    "targetGrammar": ["simple-sentence", "avoir"], "grammarTargets": ["sentence_order"], "requires": [],
+    "options": ["Ils ont un livre.", "Ont ils un livre.", "Un livre ils ont."],
+    "expectedAnswer": "Ils ont un livre.", "correctAnswer": "Ils ont un livre.", "acceptedAnswers": ["Ils ont un livre."],
+    "feedbackCorrectPl": "Dobrze. Ils ont un livre.", "feedbackWrongPl": "Nie. Poprawnie: Ils ont un livre.",
+    "preAttemptHintPl": "Spróbuj odpowiedzieć bez podpowiedzi.", "postAttemptExplanationPl": "Poprawny szyk to: Ils ont un livre.",
+    "teachingNotePl": "W zdaniu twierdzącym osoba stoi przed czasownikiem.", "errorTags": ["sentence_order"], "errorFocus": ["sentence_order"]
+  }
+]

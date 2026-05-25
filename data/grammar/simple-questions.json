@@ -1,0 +1,102 @@
+{
+  "id": "simple-questions",
+  "level": "A0",
+  "order": 7,
+  "status": "active",
+  "prerequisites": ["subject-pronouns", "etre", "avoir", "er-verbs-present", "simple-sentence", "negation-ne-pas"],
+  "titlePl": "Pytania proste",
+  "titleFr": "Les questions simples",
+  "shortDescription": "Trzy sposoby na zadawanie pytań w języku francuskim.",
+  "descriptionPl": "Naucz się tworzyć pytania za pomocą intonacji rosnącej, zwrotu Est-ce que oraz prostej inwersji czasownika z zaimkiem.",
+  "learningGoals": [
+    "Zadaję pytania tak/nie za pomocą intonacji rosnącej.",
+    "Formułuję pytania za pomocą zwrotu Est-ce que na początku zdania.",
+    "Stosuję elizję est-ce qu' przed samogłoskami.",
+    "Tworzę pytania przez prostą inwersję z myślnikiem (np. Parles-tu ?, Êtes-vous ?).",
+    "Używam łącznika -t- w inwersji po samogłosce (np. Aime-t-il ?)."
+  ],
+  "lessonSteps": ["lesson"],
+  "exerciseFlow": ["lesson", "recognition", "guided", "production", "checkpoint", "summary"],
+  "masteryCriteria": {
+    "requiredCorrectRate": 0.85,
+    "priorityWeakTagThreshold": 3
+  },
+  "lesson": {
+    "sections": [
+      {
+        "titlePl": "1. Intonacja (intonation)",
+        "contentPl": "W języku mówionym najprostszą metodą jest zachowanie szyku zdania twierdzącego i podniesienie głosu na końcu zdania. W piśmie dodajemy po prostu znak zapytania.\nPrzykład:\n- Tu parles français ? (Mówisz po francusku?)\n- Il est content ? (On jest zadowolony?)\n- Vous travaillez ? (Pracujecie?)"
+      },
+      {
+        "titlePl": "2. Zwrot „Est-ce que”",
+        "contentPl": "To powszechny, bezpieczny sposób na zadanie pytania typu „czy”. Stawiamy „Est-ce que” na początku zdania twierdzącego, zachowując normalny szyk wyrazów.\nPrzykład:\n- Est-ce que tu parles français ? (Czy mówisz po francusku?)\n- Est-ce que vous travaillez ? (Czy pracujecie?)"
+      },
+      {
+        "titlePl": "3. Elizja przed samogłoską (est-ce qu’)",
+        "contentPl": "Gdy po „est-ce que” następuje słowo zaczynające się od samogłoski (a, e, i, o, u, y) lub niemego h (np. il, elle, on, aime, habite), „que” skraca się do „qu’”.\nPrzykład:\n- Est-ce qu’il aime le café ? (Czy on lubi kawę?)\n- Est-ce qu’elle habite en Pologne ? (Czy ona mieszka w Polsce?)"
+      },
+      {
+        "titlePl": "4. Prosta inwersja (inversion)",
+        "contentPl": "Bardziej formalnym sposobem jest zamiana miejscami odmienionego czasownika i zaimka osobowego. Łączymy je obowiązkowo myślnikiem.\nPrzykład:\n- Parles-tu français ? (Mówisz po francusku?)\n- Êtes-vous contents ? (Jesteście zadowoleni?)\n- Avez-vous une voiture ? (Macie samochód?)"
+      },
+      {
+        "titlePl": "5. Łącznik „-t-” w inwersji",
+        "contentPl": "Jeśli czasownik kończy się na samogłoskę (np. aime, habite, a), a zaimek zaczyna się od samogłoski (il, elle, on), dla ułatwienia wymowy wstawiamy literę „t” otoczoną myślnikami: „-t-”.\nPrzykład:\n- Aime-t-il le café ? (Czy on lubi kawę?)\n- Habite-t-elle en Pologne ? (Czy ona mieszka w Polsce?)"
+      },
+      {
+        "titlePl": "6. Typowe błędy do unikania",
+        "contentPl": "- Zły szyk z est-ce que (np. Est tu parles français ? — po est-ce que musi być pełne zdanie: Est-ce que tu parles...)\n- Misplaced est-ce que (np. Tu est-ce que parles français ?)\n- Brak elizji przed samogłoską (np. Est-ce que il aime... zamiast Est-ce qu’il aime...)\n- Brak myślnika w inwersji (np. Parles tu... zamiast Parles-tu...)\n- Błędna odmiana czasownika (np. Tu parle français ? lub Est-ce que tu parle... — końcówka dla tu to -es: parles)"
+      }
+    ],
+    "examples": [
+      { "fr": "Tu parles français ?", "pl": "Mówisz po francusku?", "notePl": "Intonacja rosnąca." },
+      { "fr": "Est-ce que tu parles français ?", "pl": "Czy mówisz po francusku?", "notePl": "Standardowa konstrukcja z Est-ce que." },
+      { "fr": "Est-ce qu’il aime le café ?", "pl": "Czy on lubi kawę?", "notePl": "Elizja przed samogłoską il." },
+      { "fr": "Parles-tu français ?", "pl": "Mówisz po francusku?", "notePl": "Inwersja z myślnikiem." },
+      { "fr": "Aime-t-il le café ?", "pl": "Czy on lubi kawę?", "notePl": "Inwersja z łącznikiem -t- po samogłosce." },
+      { "fr": "Êtes-vous contents ?", "pl": "Jesteście zadowoleni?", "notePl": "Inwersja z czasownikiem być." }
+    ],
+    "warnings": [
+      {
+        "id": "question-hyphen-warn",
+        "textPl": "W inwersji czasownik i zaimek podmiotowy zawsze łączymy myślnikiem (np. Parles-tu ?, a nie Parles tu ?)."
+      },
+      {
+        "id": "question-elision-warn",
+        "textPl": "Zawsze skracaj est-ce que do est-ce qu’ przed il, elle, on oraz czasownikami na samogłoskę (np. aime, habite)."
+      }
+    ]
+  },
+  "rules": [
+    {
+      "id": "question-intonation",
+      "titlePl": "Intonacja",
+      "explanationPl": "Wypowiadamy normalne zdanie twierdzące z rosnącą intonacją, dodając na końcu znak zapytania. Przykład: Tu parles français ?"
+    },
+    {
+      "id": "question-est-ce-que",
+      "titlePl": "Est-ce que",
+      "explanationPl": "Wstawiamy „Est-ce que” przed zdaniem oznajmującym, aby utworzyć pytanie „czy”. Przykład: Est-ce que tu parles français ?"
+    },
+    {
+      "id": "question-est-ce-qu",
+      "titlePl": "Est-ce qu’ (Elizja)",
+      "explanationPl": "Przed samogłoską (np. il, elle, on, aime, habite) „est-ce que” skraca się do „est-ce qu’”. Przykład: Est-ce qu’il aime le café ?"
+    },
+    {
+      "id": "question-inversion",
+      "titlePl": "Inwersja",
+      "explanationPl": "Przestawiamy czasownik przed zaimek podmiotowy i łączymy je myślnikiem. Przykład: Parles-tu français ?"
+    },
+    {
+      "id": "question-inversion-t",
+      "titlePl": "Łącznik -t-",
+      "explanationPl": "W inwersji przed zaimkami il/elle/on dodajemy „-t-”, jeśli czasownik kończy się samogłoską. Przykład: Aime-t-il le café ?"
+    }
+  ],
+  "mastery": {
+    "requiredCorrectRate": 0.85,
+    "requiredCheckpointRate": 0.8,
+    "requiredDifferentDays": 2
+  }
+}

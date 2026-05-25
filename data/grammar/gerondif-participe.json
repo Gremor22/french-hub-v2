@@ -1,0 +1,53 @@
+{
+  "id": "gerondif-participe",
+  "level": "B1",
+  "order": 408,
+  "status": "planned",
+  "prerequisites": ["subject-pronouns"],
+  "titlePl": "Gérondif / participe présent",
+  "titleFr": "Le gérondif et le participe présent",
+  "shortDescription": "Formy imiesłowowe.",
+  "descriptionPl": "Forma gérondif (imiesłów przysłówkowy) służy do wyrażania jednoczesności dwóch czynności (robiąc coś) lub sposobu wykonania jakiejś czynności (poprzez robienie czegoś).",
+  "learningGoals": [
+    "Umiem utworzyć formę gérondif na podstawie tematu formy nous i przyimka en.",
+    "Rozumiem i stosuję gérondif do opisywania czynności jednoczesnych wykonywanych przez ten sam podmiot.",
+    "Znam formy nieregularne gérondif dla czasowników être, avoir i savoir."
+  ],
+  "lessonSteps": ["lesson"],
+  "exerciseFlow": ["lesson", "recognition", "guided", "production", "checkpoint", "summary"],
+  "masteryCriteria": {
+    "requiredCorrectRate": 0.85,
+    "priorityWeakTagThreshold": 3
+  },
+  "lesson": {
+    "sections": [
+      {
+        "titlePl": "Budowa gérondif",
+        "contentPl": "Gérondif tworzymy bardzo prostym schematem:\n\n**en** + **temat 1. os. l. mnogiej (nous) czasu teraźniejszego** + **końcówka -ant**\n\nPrzykłady:\n- parler (nous parlons) -> temat parl- -> **en parlant** (mówiąc / rozmawiając)\n- finir (nous finissons) -> temat finiss- -> **en finissant** (kończąc)\n- lire (nous lisons) -> temat lis- -> **en lisant** (czytając)\n\nFormy nieregularne (identyczne z tematami subjonctif/participe):\n- **être** -> **en étant** (będąc)\n- **avoir** -> **en ayant** (mając)\n- **savoir** -> **en sachant** (wiedząc)"
+      },
+      {
+        "titlePl": "Zastosowanie w zdaniu",
+        "contentPl": "Gérondif odnosi się zawsze do **tego samego podmiotu** co orzeczenie główne. Wyraża:\n1. **Jednoczesność** (często ze słowem *tout* wzmacniającym ten sens): *Il écoute de la musique en travaillant.* (On słucha muzyki, pracując).\n2. **Sposób / Środek**: *Tu parles français en pratiquant.* (Mówisz po francusku poprzez ćwiczenie)."
+      }
+    ],
+    "examples": [
+      { "fr": "Il travaille tout en écoutant de la musique.", "pl": "Pracuje, zarazem słuchając muzyki.", "notePl": "tout en wyraża silną jednoczesność." },
+      { "fr": "En lisant, tu apprends beaucoup.", "pl": "Czytając, dużo się uczysz.", "notePl": "en lisant." },
+      { "fr": "Il est tombé en courant.", "pl": "Upadł podczas biegu / biegając.", "notePl": "en courant." },
+      { "fr": "En ayant du temps, je voyagerai.", "pl": "Mając czas, będę podróżować.", "notePl": "en ayant (nieregularne)." }
+    ],
+    "warnings": [
+      {
+        "id": "gerondif-subject-clash",
+        "textPl": "Gérondif może odnosić się wyłącznie do podmiotu zdania nadrzędnego! Zdanie: „En entrant, le téléphone a sonné” jest błędem logicznym, ponieważ to nie telefon wchodził."
+      }
+    ]
+  },
+  "rules": [
+    {
+      "id": "gerondif-formation",
+      "titlePl": "Budowa gérondif",
+      "explanationPl": "en + temat nous czasu teraźniejszego + -ant (wyjątki: en étant, en ayant, en sachant)."
+    }
+  ]
+}

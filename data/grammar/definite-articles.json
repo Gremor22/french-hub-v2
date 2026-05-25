@@ -1,0 +1,93 @@
+{
+  "id": "definite-articles",
+  "level": "A0/A1",
+  "order": 9,
+  "status": "active",
+  "prerequisites": [
+    "subject-pronouns",
+    "etre",
+    "avoir",
+    "simple-sentence",
+    "er-verbs-present",
+    "negation-ne-pas",
+    "simple-questions",
+    "indefinite-articles"
+  ],
+  "titlePl": "Rodzajniki określone: le / la / l’ / les",
+  "titleFr": "Les articles définis : le / la / l’ / les",
+  "shortDescription": "Dobieranie le, la, l’ i les do znanego rzeczownika.",
+  "descriptionPl": "Uczysz się wskazywać znaną rzecz lub mówić ogólnie o kategorii za pomocą rodzajników określonych.",
+  "learningGoals": [
+    "Rozpoznaję le, la, l’ i les.",
+    "Dobieram le lub la do rodzaju rzeczownika w liczbie pojedynczej.",
+    "Używam l’ przed rzeczownikiem zaczynającym się od samogłoski.",
+    "Używam les przed rzeczownikiem w liczbie mnogiej."
+  ],
+  "lessonSteps": ["lesson"],
+  "exerciseFlow": ["lesson", "recognition", "guided", "production", "checkpoint", "summary"],
+  "masteryCriteria": {
+    "requiredCorrectRate": 0.85,
+    "requiredCheckpointRate": 0.8,
+    "priorityWeakTagThreshold": 3,
+    "maximumSeriousErrorCounts": {
+      "definite_article_wrong_gender": 2,
+      "definite_article_wrong_number": 2,
+      "definite_article_elision_missing": 2
+    }
+  },
+  "lesson": {
+    "sections": [
+      {
+        "titlePl": "Co oznacza rodzajnik określony?",
+        "contentPl": "Rodzajnik określony stawiamy przed rzeczownikiem, gdy chodzi o rzecz znaną, konkretną albo o całą kategorię. Po polsku czasem odpowiada mu ten, ta lub te, a czasem nie tłumaczymy go osobnym słowem."
+      },
+      {
+        "titlePl": "Cztery podstawowe formy",
+        "contentPl": "le + jeden rzeczownik męski; la + jeden rzeczownik żeński; l’ + jeden rzeczownik zaczynający się od samogłoski lub h niemego; les + rzeczownik w liczbie mnogiej."
+      },
+      {
+        "titlePl": "Przykłady form",
+        "contentPl": "le café, le livre, la voiture, la maison, l’étudiant, l’école, les cafés, les voitures."
+      },
+      {
+        "titlePl": "Porównanie z un / une / des",
+        "contentPl": "un café to jedna, nieokreślona kawa; le café to znana kawa albo kawa jako temat. Une voiture oznacza jakiś samochód, a la voiture - konkretny samochód. Des voitures to jakieś samochody, a les voitures - znane samochody albo samochody ogólnie."
+      },
+      {
+        "titlePl": "Najczęstsze błędy",
+        "contentPl": "Nie zamieniaj le i la, nie używaj le ani la przed liczbą mnogą, nie pomijaj rodzajnika i pamiętaj o l’ przed samogłoską, np. l’école."
+      }
+    ],
+    "examples": [
+      { "fr": "le café", "pl": "kawa / ta kawa", "notePl": "Café jest rodzaju męskiego." },
+      { "fr": "la voiture", "pl": "samochód / ten samochód", "notePl": "Voiture jest rodzaju żeńskiego." },
+      { "fr": "l’étudiant", "pl": "student / ten student", "notePl": "Przed samogłoską używamy l’." },
+      { "fr": "l’école", "pl": "szkoła / ta szkoła", "notePl": "Przed samogłoską używamy l’." },
+      { "fr": "les cafés", "pl": "kawy / te kawy", "notePl": "Les jest dla liczby mnogiej." },
+      { "fr": "les voitures", "pl": "samochody / te samochody", "notePl": "Les działa dla obu rodzajów w liczbie mnogiej." }
+    ],
+    "warnings": [
+      {
+        "id": "definite-contractions-later",
+        "textPl": "Połączenia typu au, aux, du i des jako formy ściągnięte należą do osobnego późniejszego modułu i nie są tutaj ćwiczone."
+      }
+    ]
+  },
+  "rules": [
+    {
+      "id": "definite-basic-forms",
+      "titlePl": "le / la / l’ / les",
+      "explanationPl": "Le jest przed pojedynczym rzeczownikiem męskim, la przed pojedynczym żeńskim, l’ przed samogłoską lub h niemym, a les przed liczbą mnogą."
+    },
+    {
+      "id": "definite-elision",
+      "titlePl": "Elizja przed samogłoską",
+      "explanationPl": "Przed rzeczownikiem zaczynającym się od samogłoski le lub la przyjmuje formę l’, np. l’école."
+    }
+  ],
+  "mastery": {
+    "requiredCorrectRate": 0.85,
+    "requiredCheckpointRate": 0.8,
+    "requiredDifferentDays": 2
+  }
+}

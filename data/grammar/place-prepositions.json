@@ -1,0 +1,55 @@
+{
+  "id": "place-prepositions",
+  "level": "A1",
+  "order": 110,
+  "status": "planned",
+  "prerequisites": ["subject-pronouns", "etre", "avoir"],
+  "titlePl": "Przyimki miejsca",
+  "titleFr": "Les prépositions de lieu",
+  "shortDescription": "Stosowanie sur, sous, dans itp.",
+  "descriptionPl": "Przyimki miejsca służą do opisywania położenia przedmiotów lub osób względem siebie.",
+  "learningGoals": [
+    "Znam i rozumiem znaczenie podstawowych przyimków miejsca (sur, sous, dans, devant, derrière).",
+    "Potrafię określić położenie obiektów w przestrzeni.",
+    "Prawidłowo buduję zdania opisujące lokalizację."
+  ],
+  "lessonSteps": ["lesson"],
+  "exerciseFlow": ["lesson", "recognition", "guided", "production", "checkpoint", "summary"],
+  "masteryCriteria": {
+    "requiredCorrectRate": 0.85,
+    "priorityWeakTagThreshold": 3
+  },
+  "lesson": {
+    "sections": [
+      {
+        "titlePl": "Podstawowe przyimki miejsca",
+        "contentPl": "W języku francuskim najpopularniejsze przyimki miejsca to:\n- sur = na (np. sur la table - na stole)\n- sous = pod (np. sous la table - pod stołem)\n- dans = w, wewnątrz (np. dans le sac - w torbie)\n- devant = przed (np. devant la maison - przed domem)\n- derrière = za (np. derrière la maison - za domem)"
+      }
+    ],
+    "examples": [
+      { "fr": "Le livre est sur la table.", "pl": "Książka jest na stole.", "notePl": "sur = na." },
+      { "fr": "Le chat est sous la chaise.", "pl": "Kot jest pod krzesłem.", "notePl": "sous = pod." },
+      { "fr": "Le stylo est dans le sac.", "pl": "Długopis jest w plecaku.", "notePl": "dans = w." },
+      { "fr": "Le chien est devant la maison.", "pl": "Pies jest przed domem.", "notePl": "devant = przed." },
+      { "fr": "Elle est derrière la porte.", "pl": "Ona jest za drzwiami.", "notePl": "derrière = za." }
+    ],
+    "warnings": [
+      {
+        "id": "prepositions-place-warn",
+        "textPl": "Nie myl devant (przed - przestrzennie) z avant (przed - czasowo)."
+      }
+    ]
+  },
+  "rules": [
+    {
+      "id": "preposition-place-meaning",
+      "titlePl": "Znaczenie przyimków",
+      "explanationPl": "sur (na), sous (pod), dans (w), devant (przed), derrière (za)."
+    }
+  ],
+  "mastery": {
+    "requiredCorrectRate": 0.85,
+    "requiredCheckpointRate": 0.8,
+    "requiredDifferentDays": 2
+  }
+}

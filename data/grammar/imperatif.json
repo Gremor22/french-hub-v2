@@ -1,0 +1,67 @@
+{
+  "id": "imperatif",
+  "level": "A1",
+  "order": 208,
+  "status": "planned",
+  "prerequisites": ["subject-pronouns", "er-verbs-present", "etre", "avoir"],
+  "titlePl": "Impératif",
+  "titleFr": "L'impératif",
+  "shortDescription": "Polecenia, rozkazy i zakazy.",
+  "descriptionPl": "Tryb rozkazujący (l'impératif) służy do wydawania poleceń, dawania rad lub wyrażania zakazów. Występuje tylko w trzech osobach i nie używa się w nim zaimków osobowych.",
+  "learningGoals": [
+    "Znam formy trybu rozkazującego dla tu, nous i vous.",
+    "Pamiętam o usunięciu litery -s w formie tu dla czasowników zakończonych na -er oraz czasownika aller.",
+    "Znam formy nieregularne czasowników être (sois, soyons, soyez) i avoir (aie, ayons, ayez)."
+  ],
+  "lessonSteps": ["lesson"],
+  "exerciseFlow": ["lesson", "recognition", "guided", "production", "checkpoint", "summary"],
+  "masteryCriteria": {
+    "requiredCorrectRate": 0.85,
+    "priorityWeakTagThreshold": 3
+  },
+  "lesson": {
+    "sections": [
+      {
+        "titlePl": "Budowa trybu rozkazującego",
+        "contentPl": "Impératif ma tylko trzy formy:\n- **tu** (ty)\n- **nous** (my - zróbmy coś)\n- **vous** (wy / forma grzecznościowa)\n\nNie stosuje się zaimków podmiotu (np. Regarde! zamiast Tu regarde)."
+      },
+      {
+        "titlePl": "Zasada drop -s i czasowniki regularne",
+        "contentPl": "Dla czasowników regularnych na **-er** (oraz czasownika **aller**) usuwamy literę **-s** w formie *tu*:\n- chanter: Chante! (Śpiewaj!), Chantons! (Śpiewajmy!), Chantez! (Śpiewajcie!)\n- aller: Va! (Idź!), Allons! (Idźmy!), Allez! (Idźcie!)\n\nDla innych czasowników (np. kończących się na -ir lub -re) końcówka zostaje bez zmian:\n- finir: Finis! (Skończ!), Finissons! (Skończmy!), Finissez! (Skończcie!)"
+      },
+      {
+        "titlePl": "Formy nieregularne",
+        "contentPl": "- **être**: Sois! (Bądź!), Soyons! (Bądźmy!), Soyez! (Bądźcie!)\n- **avoir**: Aie! (Miej!), Ayons! (Miejmy!), Ayez! (Miejcie!)"
+      }
+    ],
+    "examples": [
+      { "fr": "Mange tes devoirs!", "pl": "Zjedz swoje zadania domowe!", "notePl": "Drop -s w mange." },
+      { "fr": "Finissons le travail.", "pl": "Skończmy pracę.", "notePl": "Forma dla nous." },
+      { "fr": "N'oubliez pas!", "pl": "Nie zapominajcie! / Proszę nie zapomnieć!", "notePl": "Przeczenie w trybie rozkazującym." },
+      { "fr": "Sois calme!", "pl": "Bądź spokojny!", "notePl": "Nieregularny czasownik être." }
+    ],
+    "warnings": [
+      {
+        "id": "imperatif-drop-s",
+        "textPl": "Nie pisz „Vas-y” z -s w standardowym rozkazie „Va!” (Idź!). Litera -s w formie tu odpada dla aller i wszystkich czasowników na -er."
+      }
+    ]
+  },
+  "rules": [
+    {
+      "id": "imperatif-forms",
+      "titlePl": "Trzy formy rozkazujące",
+      "explanationPl": "Użycie form tu, nous, vous bez zaimka osobowego."
+    },
+    {
+      "id": "imperatif-drop-s-rule",
+      "titlePl": "Usuwanie końcowego -s",
+      "explanationPl": "Usunięcie -s w formie tu dla czasowników -er i aller."
+    },
+    {
+      "id": "imperatif-irregulars",
+      "titlePl": "Nieregularny impératif",
+      "explanationPl": "sois/soyons/soyez (être) oraz aie/ayons/ayez (avoir)."
+    }
+  ]
+}

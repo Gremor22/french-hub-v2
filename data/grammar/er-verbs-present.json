@@ -1,0 +1,79 @@
+{
+  "id": "er-verbs-present",
+  "level": "A0/A1",
+  "order": 5,
+  "status": "active",
+  "prerequisites": ["subject-pronouns", "etre", "avoir", "simple-sentence"],
+  "titlePl": "Czasowniki -er w présent",
+  "titleFr": "Les verbes réguliers en -er au présent",
+  "shortDescription": "Regularna odmiana podstawowych czasowników zakończonych na -er.",
+  "descriptionPl": "Uczysz się budować proste zdania w czasie teraźniejszym z regularnymi czasownikami -er.",
+  "learningGoals": [
+    "Rozpoznaję końcówki: -e, -es, -e, -ons, -ez, -ent.",
+    "Odmieniam parler dla poznanych osób.",
+    "Używam prostych zdań z aimer, habiter i étudier.",
+    "Pamiętam o elizji w formach j’aime i j’habite."
+  ],
+  "lessonSteps": ["lesson"],
+  "exerciseFlow": ["lesson", "recognition", "guided", "production", "checkpoint", "summary"],
+  "masteryCriteria": {
+    "requiredCorrectRate": 0.85,
+    "requiredCheckpointRate": 0.8,
+    "maximumSeriousErrorCounts": {
+      "er_wrong_ending": 2
+    },
+    "priorityWeakTagThreshold": 3
+  },
+  "lesson": {
+    "sections": [
+      {
+        "titlePl": "Jak działa regularny czasownik -er?",
+        "contentPl": "W bezokoliczniku widzisz końcówkę -er, np. parler. Odetnij -er, aby otrzymać temat parl-, a potem dodaj końcówkę pasującą do osoby."
+      },
+      {
+        "titlePl": "Końcówki w présent",
+        "contentPl": "je: -e, tu: -es, il/elle/on: -e, nous: -ons, vous: -ez, ils/elles: -ent."
+      },
+      {
+        "titlePl": "Tabela: parler",
+        "contentPl": "je parle = mówię\ntu parles = mówisz\nil/elle/on parle = mówi / mówimy potocznie\nnous parlons = mówimy\nvous parlez = mówicie / mówi Pan/Pani\nils/elles parlent = mówią"
+      },
+      {
+        "titlePl": "Elizja je",
+        "contentPl": "Przed samogłoską lub h niemym je skraca się do j’: j’aime, j’habite."
+      }
+    ],
+    "examples": [
+      { "fr": "Je parle français.", "pl": "Mówię po francusku.", "notePl": "Dla je końcówka to -e." },
+      { "fr": "Tu parles français.", "pl": "Mówisz po francusku.", "notePl": "Dla tu końcówka to -es." },
+      { "fr": "Nous parlons français.", "pl": "Mówimy po francusku.", "notePl": "Dla nous końcówka to -ons." },
+      { "fr": "Vous parlez français.", "pl": "Mówicie po francusku.", "notePl": "Dla vous końcówka to -ez." },
+      { "fr": "Ils parlent français.", "pl": "Oni mówią po francusku.", "notePl": "Dla ils końcówka to -ent." },
+      { "fr": "J’aime le café.", "pl": "Lubię kawę.", "notePl": "Przed aime piszemy j’." },
+      { "fr": "J’habite en Pologne.", "pl": "Mieszkam w Polsce.", "notePl": "Przed habite piszemy j’." }
+    ],
+    "warnings": [
+      {
+        "id": "er-silent-ends",
+        "textPl": "Końcówki -es i -ent często nie są słyszalne, ale w piśmie pozostają ważne."
+      }
+    ]
+  },
+  "rules": [
+    {
+      "id": "er-regular-endings",
+      "titlePl": "Końcówki regularne -er",
+      "explanationPl": "W présent regularny czasownik -er otrzymuje końcówki: -e, -es, -e, -ons, -ez, -ent."
+    },
+    {
+      "id": "je-elision-er",
+      "titlePl": "Elizja przed samogłoską",
+      "explanationPl": "Je skraca się do j’ przed czasownikiem zaczynającym się samogłoską lub h niemym: j’aime, j’habite."
+    }
+  ],
+  "mastery": {
+    "requiredCorrectRate": 0.85,
+    "requiredCheckpointRate": 0.8,
+    "requiredDifferentDays": 2
+  }
+}

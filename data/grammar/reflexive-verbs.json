@@ -1,0 +1,58 @@
+{
+  "id": "reflexive-verbs",
+  "level": "A1",
+  "order": 204,
+  "status": "planned",
+  "prerequisites": ["subject-pronouns", "er-verbs-present"],
+  "titlePl": "Czasowniki zwrotne",
+  "titleFr": "Les verbes pronominaux",
+  "shortDescription": "se lever, s'appeler i zaimek zwrotny.",
+  "descriptionPl": "Czasowniki zwrotne (les verbes pronominaux) to takie, które określają czynności wykonywane na samym sobie (np. czesać się, nazywać się). Wymagają użycia zaimka zwrotnego pasującego do podmiotu.",
+  "learningGoals": [
+    "Znam zaimki zwrotne dla wszystkich osób (me, te, se, nous, vous, se).",
+    "Umiem odmieniać czasowniki zwrotne w czasie teraźniejszym (np. se lever).",
+    "Pamiętam o elizji zaimka zwrotnego przed samogłoską (np. m'appelle)."
+  ],
+  "lessonSteps": ["lesson"],
+  "exerciseFlow": ["lesson", "recognition", "guided", "production", "checkpoint", "summary"],
+  "masteryCriteria": {
+    "requiredCorrectRate": 0.85,
+    "priorityWeakTagThreshold": 3
+  },
+  "lesson": {
+    "sections": [
+      {
+        "titlePl": "Zaimki zwrotne (Les pronoms réfléchis)",
+        "contentPl": "Każda osoba ma przypisany swój zaimek zwrotny:\n- je **me** / **m'** (się / siebie)\n- tu **te** / **t'**\n- il/elle/on **se** / **s'**\n- nous **nous** (nas / się)\n- vous **vous** (was / się)\n- ils/elles **se** / **s'**\n\nPrzed samogłoską lub niemym h zaimki me, te, se skracają się do m', t', s'."
+      },
+      {
+        "titlePl": "Odmiana na przykładach",
+        "contentPl": "**se lever** (wstawać):\n- je me lève (ja wstaję)\n- tu te lèves\n- il se lève\n- nous nous levons\n- vous vous levez\n- ils se lèvent\n\n**s'appeler** (nazywać się):\n- je m'appelle\n- tu t'appelles\n- il s'appelle\n- nous nous appelons\n- vous vous appelez\n- ils s'appellent"
+      }
+    ],
+    "examples": [
+      { "fr": "Je me lève à sept heures.", "pl": "Wstaję o siódmej godzinie.", "notePl": "Zaimek me przed czasownikiem." },
+      { "fr": "Comment tu t'appelles?", "pl": "Jak się nazywasz?", "notePl": "t' przed samogłoską." },
+      { "fr": "Nous nous habillons.", "pl": "Ubieramy się.", "notePl": "Pierwsze nous to podmiot, drugie nous to zaimek zwrotny." },
+      { "fr": "Ils se lavent.", "pl": "Oni się myją.", "notePl": "se przed czasownikiem." }
+    ],
+    "warnings": [
+      {
+        "id": "reflexive-double-pronoun",
+        "textPl": "Dla nous i vous zaimki podmiotu i zwrotne brzmią tak samo (nous nous ..., vous vous ...). Nie pomijaj żadnego z nich!"
+      }
+    ]
+  },
+  "rules": [
+    {
+      "id": "reflexive-pronouns",
+      "titlePl": "Zaimki zwrotne",
+      "explanationPl": "Dopasowanie zaimka: me, te, se, nous, vous, se."
+    },
+    {
+      "id": "reflexive-elision",
+      "titlePl": "Elizja zaimków zwrotnych",
+      "explanationPl": "Skrócenie me/te/se do m'/t'/s' przed samogłoską."
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "id": "reported-speech",
+  "level": "B1",
+  "order": 407,
+  "status": "planned",
+  "prerequisites": ["subject-pronouns"],
+  "titlePl": "Mowa zależna",
+  "titleFr": "Le discours indirect",
+  "shortDescription": "Relacjonowanie cudzych słów.",
+  "descriptionPl": "Mowa zależna (le discours indirect) służy do przekazywania wypowiedzi innych osób bez dosłownego ich cytowania. Wymaga odpowiednich zmian zaimków oraz spójników wprowadzających.",
+  "learningGoals": [
+    "Umiem przekształcać zdania oznajmujące ze strony bezpośredniej na pośrednią (używając spójnika que).",
+    "Umiem przekształcać pytania typu 'tak/nie' na mowę zależną (używając spójnika si).",
+    "Rozumiem konieczność dostosowania zaimków osobowych i dzierżawczych do perspektywy mówiącego."
+  ],
+  "lessonSteps": ["lesson"],
+  "exerciseFlow": ["lesson", "recognition", "guided", "production", "checkpoint", "summary"],
+  "masteryCriteria": {
+    "requiredCorrectRate": 0.85,
+    "priorityWeakTagThreshold": 3
+  },
+  "lesson": {
+    "sections": [
+      {
+        "titlePl": "Zdania oznajmujące",
+        "contentPl": "Wypowiedzi oznajmujące wprowadzamy czasownikiem mówienia (np. *dire*) oraz spójnikiem **que** (że). Pamiętaj o elizji (*qu'*) przed samogłoską:\n- Mowa bezpośrednia: Il dit : « Je suis fatigué. » (Mówi: „Jestem zmęczony”).\n- Mowa zależna: Il dit **qu'**il est fatigué. (Mówi, że jest zmęczony).\n\nZauważ zmianę zaimka: *je* (ja) zamienia się na *il* (on), a forma czasownika dostosowuje się do nowej osoby."
+      },
+      {
+        "titlePl": "Pytania o rozstrzygnięcie (tak/nie)",
+        "contentPl": "Pytania, na które odpowiadamy tak lub nie, wprowadzamy czasownikiem *demander* (pytać) oraz spójnikiem **si** (czy). Przed zaimkiem *il/ils* spójnik *si* skraca się do *s'*:\n- Mowa bezpośrednia: Il demande : « Est-ce que tu es prêt ? » (On pyta: „Czy jesteś gotowy?”).\n- Mowa zależna: Il demande **si** tu es prêt. (On pyta, czy jesteś gotowy).\n- Mowa bezpośrednia: Il demande : « Est-ce qu'il vient ? »\n- Mowa zależna: Il demande **s'**il vient. (On pyta, czy on przyjdzie)."
+      }
+    ],
+    "examples": [
+      { "fr": "Il dit qu'il est fatigué.", "pl": "Mówi, że jest zmęczony.", "notePl": "que + il = qu'il." },
+      { "fr": "Elle dit qu'elle va bien.", "pl": "Ona mówi, że ma się dobrze.", "notePl": "que + elle = qu'elle." },
+      { "fr": "Je demande si tu viens ce soir.", "pl": "Pytam, czy przyjdziesz dziś wieczorem.", "notePl": "si tu viens." },
+      { "fr": "Il demande s'ils sont contents.", "pl": "On pyta, czy oni są zadowoleni.", "notePl": "si + ils = s'ils." }
+    ],
+    "warnings": [
+      {
+        "id": "rs-no-est-ce-que",
+        "textPl": "W mowie zależnej nigdy nie używamy konstrukcji 'est-ce que'! Pytania bezpośrednie zaczynające się od 'est-ce que' zamieniają się na zdania ze spójnikiem 'si' (np. Il demande si...)."
+      }
+    ]
+  },
+  "rules": [
+    {
+      "id": "rs-declarative",
+      "titlePl": "Zdania oznajmujące",
+      "explanationPl": "Wprowadzane przez: podmiot + czasownik mówienia (np. dire) + que/qu' + zdanie podrzędne."
+    },
+    {
+      "id": "rs-interrogative",
+      "titlePl": "Pytania tak/nie",
+      "explanationPl": "Wprowadzane przez: podmiot + czasownik pytania (np. demander) + si/s' + zdanie podrzędne."
+    }
+  ]
+}

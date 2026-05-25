@@ -1,0 +1,62 @@
+{
+  "id": "subjonctif-present",
+  "level": "B1",
+  "order": 404,
+  "status": "planned",
+  "prerequisites": ["subject-pronouns"],
+  "titlePl": "Subjonctif présent",
+  "titleFr": "Le subjonctif présent",
+  "shortDescription": "Tryb łączący podstawowy.",
+  "descriptionPl": "Tryb subjonctif jest jednym z najważniejszych elementów gramatyki francuskiej. Wyraża on subiektywność: konieczność, wolę, życzenie, emocje, wątpliwości lub możliwość. Występuje zazwyczaj w zdaniach podrzędnych wprowadzanych przez spójnik „que” (że/aby).",
+  "learningGoals": [
+    "Umiem tworzyć formy regularnego subjonctif na podstawie tematu formy 3. os. l. mnogiej czasu teraźniejszego.",
+    "Znam formy nieregularnych czasowników w subjonctif (être, avoir, aller, faire, vouloir, pouvoir, savoir).",
+    "Znam najczęstsze wyrażenia wymagające użycia subjonctif (il faut que, je veux que, je doute que, je suis content que)."
+  ],
+  "lessonSteps": ["lesson"],
+  "exerciseFlow": ["lesson", "recognition", "guided", "production", "checkpoint", "summary"],
+  "masteryCriteria": {
+    "requiredCorrectRate": 0.85,
+    "priorityWeakTagThreshold": 3
+  },
+  "lesson": {
+    "sections": [
+      {
+        "titlePl": "Formy regularne",
+        "contentPl": "Aby utworzyć regularną formę subjonctif:\n1. Weź formę czasu teraźniejszego dla **ils/elles** (np. *ils parlent*, *ils finissent*, *ils attendent*).\n2. Odetnij końcówkę **-ent** (tematy: *parl-*, *finiss-*, *attend-*).\n3. Dodaj końcówki subjonctif:\n- que je **-e** (np. *que je parle*)\n- que tu **-es** (np. *que tu parles*)\n- qu'il/elle **-e** (np. *qu'elle finisse*)\n- que nous **-ions** (np. *que nous parlions*)\n- que vous **-iez** (np. *que vous finissiez*)\n- qu'ils/elles **-ent** (np. *qu'ils attendent*)\n\nZauważ, że dla form *nous* i *vous* końcówki są identyczne z czasem imparfait!"
+      },
+      {
+        "titlePl": "Formy nieregularne",
+        "contentPl": "Niektóre czasowniki mają całkowicie nieregularne odmiany. Oto najważniejsze z nich:\n- **être**: *que je sois, que tu sois, qu'il soit, que nous soyons, que vous soyez, qu'ils soient*\n- **avoir**: *que j'aie, que tu aies, qu'il ait, que nous ayons, que vous ayez, qu'ils aient*\n- **aller**: *que j'aille, que tu ailles, qu'il aille, que nous allions, que vous alliez, qu'ils aillent*\n- **faire**: *que je fasse, que tu fasses, qu'il fasse, que nous fassions, que vous fassiez, qu'ils fassent*\n- **vouloir**: *que je veuille, que tu veuilles, qu'il veuille, que nous voulions, que vous vouliez, qu'ils veuillent*\n- **pouvoir**: *que je puisse, que tu puisses, qu'il puisse, que nous puissions, que vous puissiez, qu'ils puissent*\n- **savoir**: *que je sache, que tu saches, qu'il sache, que nous sachions, que vous sachiez, qu'ils sachent*"
+      },
+      {
+        "titlePl": "Kiedy używamy subjonctif?",
+        "contentPl": "Subjonctif jest wyzwalany przez określone zwroty w zdaniu nadrzędnym, jeśli podmioty w obu częściach zdania są **różne**:\n1. **Konieczność/Obligacja**: *Il faut que...* (Trzeba, żeby...), *Il jest ważny que...* (Ważne jest, aby...)\n2. **Wola/Życzenie**: *Je veux que...* (Chcę, żeby...), *Je souhaite que...* (Życzę sobie, aby...)\n3. **Emocje**: *Je suis content que...* (Cieszę się, że...), *Je regrette que...* (Żałuję, że...)\n4. **Wątpliwość/Możliwość**: *Il est possible que...* (Jest możliwe, że...), *Je doute que...* (Wątpię, czy...)"
+      }
+    ],
+    "examples": [
+      { "fr": "Il faut que tu parles français.", "pl": "Trzeba, żebyś mówił po francusku / Musisz mówić po francusku.", "notePl": "Wyrażenie konieczności (il faut que)." },
+      { "fr": "Je veux que tu fasses tes devoirs.", "pl": "Chcę, żebyś zrobił swoje zadania.", "notePl": "Wyrażenie woli (je veux que) + faire (fasses)." },
+      { "fr": "Elle est contente que tu sois là.", "pl": "Ona cieszy się, że tu jesteś.", "notePl": "Wyrażenie emocji + être (sois)." },
+      { "fr": "Il est possible qu'il vienne demain.", "pl": "Jest możliwe, że on przyjdzie jutro.", "notePl": "Możliwość (il est possible que) + venir (vienne)." }
+    ],
+    "warnings": [
+      {
+        "id": "subjonctif-penser-exception",
+        "textPl": "Czasowniki wyrażające opinię (penser, croire, trouver) w formie twierdzącej łączą się z czasem oznajmującym (np. Je pense qu'il est honnête). Subjonctif pojawia się dopiero w przeczeniu lub pytaniu (np. Je ne pense pas qu'il soit honnête)."
+      }
+    ]
+  },
+  "rules": [
+    {
+      "id": "subj-formation",
+      "titlePl": "Odmiana subjonctif",
+      "explanationPl": "regularny temat (od formy ils/elles minus -ent) + końcówki -e, -es, -e, -ions, -iez, -ent."
+    },
+    {
+      "id": "subj-triggers",
+      "titlePl": "Użycie subjonctif",
+      "explanationPl": "Używamy po wyrażeniach konieczności, woli, emocji, wątpliwości (gdy podmioty są różne)."
+    }
+  ]
+}

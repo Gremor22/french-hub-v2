@@ -1,0 +1,61 @@
+{
+  "id": "countries-cities-prepositions",
+  "level": "A1",
+  "order": 111,
+  "status": "planned",
+  "prerequisites": ["subject-pronouns", "etre", "avoir", "contracted-forms"],
+  "titlePl": "Przyimki przed krajami i miastami",
+  "titleFr": "Les prépositions de lieu devant les pays et les villes",
+  "shortDescription": "Stosowanie à, en, au, aux z nazwami miejsc.",
+  "descriptionPl": "W języku francuskim przyimki określające bycie w danym miejscu lub kierunek ruchu zależą od rodzaju geograficznego (miasto, kraj męski/żeński/liczba mnoga).",
+  "learningGoals": [
+    "Stosuję à przed miastami.",
+    "Stosuję en przed krajami rodzaju żeńskiego i zaczynającymi się na samogłoskę.",
+    "Stosuję au przed krajami rodzaju męskiego i aux przed liczbą mnogą.",
+    "Rozróżniam rodzaje krajów (końcówka -e zazwyczaj żeńska)."
+  ],
+  "lessonSteps": ["lesson"],
+  "exerciseFlow": ["lesson", "recognition", "guided", "production", "checkpoint", "summary"],
+  "masteryCriteria": {
+    "requiredCorrectRate": 0.85,
+    "priorityWeakTagThreshold": 3
+  },
+  "lesson": {
+    "sections": [
+      {
+        "titlePl": "Zasady ogólne",
+        "contentPl": "Zasady doboru przyimków dla wyrażenia 'w' / 'do':\n1. Miasta: zawsze używamy przyimka à, np. à Paris (w Paryżu / do Paryża), à Lyon.\n2. Kraje rodzaju żeńskiego (zazwyczaj kończą się na -e) oraz kraje męskie na samogłoskę: używamy en, np. en France, en Iran.\n3. Kraje rodzaju męskiego (kończą się na spółgłoskę lub inną samogłoskę niż -e): używamy au, np. au Canada.\n4. Kraje w liczbie mnogiej: używamy aux, np. aux États-Unis."
+      }
+    ],
+    "examples": [
+      { "fr": "Je vais à Paris.", "pl": "Jadę do Paryża.", "notePl": "à przed miastem." },
+      { "fr": "Elle est en France.", "pl": "Ona jest we Francji.", "notePl": "en przed krajem żeńskim." },
+      { "fr": "Il est en Iran.", "pl": "On jest w Iranie.", "notePl": "en przed krajem męskim zaczynającym się od samogłoski." },
+      { "fr": "Nous allons au Canada.", "pl": "Jedziemy do Kanady.", "notePl": "au przed krajem męskim." },
+      { "fr": "Vous allez aux États-Unis.", "pl": "Jedziecie do Stanów Zjednoczonych.", "notePl": "aux przed liczbą mnogą." }
+    ],
+    "warnings": [
+      {
+        "id": "countries-preposition-warn",
+        "textPl": "Uważaj na kraje kończące się na -e: la France, la Suisse są żeńskie. Wyjątkiem jest np. le Mexique (rodzaj męski)."
+      }
+    ]
+  },
+  "rules": [
+    {
+      "id": "prep-city",
+      "titlePl": "Przyimki przed miastami",
+      "explanationPl": "Użyj à przed nazwami miast."
+    },
+    {
+      "id": "prep-country",
+      "titlePl": "Przyimki przed krajami",
+      "explanationPl": "en przed krajami żeńskimi i na samogłoskę, au przed męskimi w l. poj., aux przed l. mnogą."
+    }
+  ],
+  "mastery": {
+    "requiredCorrectRate": 0.85,
+    "requiredCheckpointRate": 0.8,
+    "requiredDifferentDays": 2
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "id": "subjonctif-passe",
+  "level": "B1",
+  "order": 405,
+  "status": "planned",
+  "prerequisites": ["subject-pronouns", "subjonctif-present", "passe-compose"],
+  "titlePl": "Subjonctif passé",
+  "titleFr": "Le subjonctif passé",
+  "shortDescription": "Tryb łączący w przeszłości.",
+  "descriptionPl": "Tryb subjonctif passé służy do wyrażania tych samych odczuć co subjonctif présent (konieczność, wola, emocje, wątpliwości), lecz w odniesieniu do czynności, które już się zakończyły w przeszłości.",
+  "learningGoals": [
+    "Rozumiem, kiedy stosować subjonctif passé do wyrażania czynności przeszłych.",
+    "Potrafię odmieniać czasowniki posiłkowe avoir i être w trybie subjonctif présent.",
+    "Stosuję właściwe formy uzgodnienia imiesłowu czasu przeszłego (participe passé)."
+  ],
+  "lessonSteps": ["lesson"],
+  "exerciseFlow": ["lesson", "recognition", "guided", "production", "checkpoint", "summary"],
+  "masteryCriteria": {
+    "requiredCorrectRate": 0.85,
+    "priorityWeakTagThreshold": 3
+  },
+  "lesson": {
+    "sections": [
+      {
+        "titlePl": "Budowa subjonctif passé",
+        "contentPl": "Czas subjonctif passé jest czasem złożonym. Tworzymy go za pomocą:\n\n**czasownik posiłkowy (avoir lub être) w subjonctif présent** + **imiesłów przeszły (participe passé)**\n\nPrzypomnienie odmiany posiłkowych w subjonctif présent:\n- **avoir**: que j'aie, que tu aies, qu'il ait, que nous ayons, que vous ayez, qu'ils aient\n- **être**: que je sois, que tu sois, qu'il soit, que nous soyons, que vous soyez, qu'ils soient\n\nZasady wyboru posiłkowego (avoir/être) oraz uzgodnienia końcówek są identyczne jak w passé composé."
+      },
+      {
+        "titlePl": "Zastosowanie w zdaniu",
+        "contentPl": "Czas ten stosujemy po tych samych zwrotach co subjonctif présent (np. *être content que*, *regretter que*), gdy czynność w zdaniu podrzędnym jest wcześniejsza od czynności w zdaniu nadrzędnym:\n- Je suis content que tu sois venu. (Cieszę się, że przyszedłeś [w przeszłości]).\n- Je regrette qu'il ait perdu ses clés. (Żałuję, że zgubił swoje klucze)."
+      }
+    ],
+    "examples": [
+      { "fr": "Je suis content que tu aies fini.", "pl": "Cieszę się, że skończyłeś.", "notePl": "finir z avoir (tu aies fini)." },
+      { "fr": "Il est triste qu'elle soit partie.", "pl": "Smutno mu, że ona wyjechała.", "notePl": "partir z être (soit partie)." },
+      { "fr": "Je regrette que nous ayons perdu le match.", "pl": "Żałuję, że przegraliśmy mecz.", "notePl": "ayons perdu." },
+      { "fr": "Il faut que vous soyez arrivés avant midi.", "pl": "Trzeba, żebyście przybyli przed południem.", "notePl": "arriver z être (soyez arrivés)." }
+    ],
+    "warnings": [
+      {
+        "id": "sp-double-past",
+        "textPl": "Upewnij się, że używasz formy subjonctif posiłkowego (np. tu sois, tu aies), a nie formy czasu teraźniejszego (tu es, tu as)!"
+      }
+    ]
+  },
+  "rules": [
+    {
+      "id": "sp-formation",
+      "titlePl": "Budowa subjonctif passé",
+      "explanationPl": "podmiot + avoir/être w subjonctif présent + participe passé."
+    }
+  ]
+}

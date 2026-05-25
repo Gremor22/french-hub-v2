@@ -1,0 +1,70 @@
+{
+  "id": "simple-sentence",
+  "level": "A0",
+  "order": 4,
+  "status": "active",
+  "prerequisites": ["subject-pronouns", "etre", "avoir"],
+  "titlePl": "Zdanie proste: osoba + czasownik + dopełnienie",
+  "titleFr": "La phrase simple : sujet + verbe + complément",
+  "shortDescription": "Budowanie prostych zdań twierdzących z être i avoir.",
+  "descriptionPl": "Połącz poznany zaimek z odmienioną formą être lub avoir i prostym uzupełnieniem.",
+  "learningGoals": [
+    "Rozpoznaję szyk: osoba + czasownik + uzupełnienie.",
+    "Buduję proste zdania twierdzące z être i avoir.",
+    "Nie przestawiam osoby za czasownik w zwykłym zdaniu twierdzącym."
+  ],
+  "lessonSteps": ["lesson"],
+  "exerciseFlow": ["lesson", "recognition", "guided", "production", "checkpoint", "summary"],
+  "masteryCriteria": {
+    "requiredCorrectRate": 0.85,
+    "priorityWeakTagThreshold": 3,
+    "requiredCheckpointRate": 0.8,
+    "maxSeriousSentenceOrderErrors": 2
+  },
+  "lesson": {
+    "sections": [
+      {
+        "titlePl": "Podstawowy szyk zdania",
+        "contentPl": "W prostym zdaniu twierdzącym po francusku zwykle mówimy: osoba + odmieniony czasownik + reszta zdania. Na przykład: Je suis étudiant. J’ai un café."
+      },
+      {
+        "titlePl": "Zdania z être",
+        "contentPl": "Użyj poznanej formy être, gdy mówisz, kim ktoś jest albo jaki jest: Je suis étudiant. Tu es content."
+      },
+      {
+        "titlePl": "Zdania z avoir",
+        "contentPl": "Użyj poznanej formy avoir, gdy mówisz, co ktoś ma: J’ai un café. Nous avons une voiture."
+      }
+    ],
+    "examples": [
+      { "fr": "Je suis étudiant.", "pl": "Jestem studentem.", "notePl": "Je + suis + étudiant." },
+      { "fr": "Tu es content.", "pl": "Jesteś zadowolony.", "notePl": "Tu + es + content." },
+      { "fr": "J’ai un café.", "pl": "Mam kawę.", "notePl": "J’ + ai + un café." },
+      { "fr": "Nous avons une voiture.", "pl": "Mamy samochód.", "notePl": "Nous + avons + une voiture." }
+    ],
+    "warnings": [
+      {
+        "id": "simple-sentence-order-warn",
+        "textPl": "W zwykłym zdaniu twierdzącym nie przestawiaj czasownika przed osobę: Je suis étudiant, nie Suis je étudiant."
+      }
+    ]
+  },
+  "rules": [
+    {
+      "id": "simple-sentence-order",
+      "titlePl": "Osoba + czasownik + reszta",
+      "explanationPl": "W prostym zdaniu twierdzącym najpierw stoi osoba, następnie odmieniony czasownik i proste uzupełnienie."
+    },
+    {
+      "id": "simple-sentence-known-verbs",
+      "titlePl": "Używamy poznanych czasowników",
+      "explanationPl": "W tej lekcji budujemy zdania tylko z poznanymi formami être i avoir."
+    }
+  ],
+  "mastery": {
+    "requiredCorrectRate": 0.85,
+    "requiredCheckpointRate": 0.8,
+    "requiredDifferentDays": 2,
+    "maxSeriousSentenceOrderErrors": 2
+  }
+}

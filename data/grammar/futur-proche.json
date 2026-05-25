@@ -1,0 +1,58 @@
+{
+  "id": "futur-proche",
+  "level": "A1",
+  "order": 206,
+  "status": "planned",
+  "prerequisites": ["aller"],
+  "titlePl": "Futur proche",
+  "titleFr": "Le futur proche",
+  "shortDescription": "aller + infinitif i bliska przyszłość.",
+  "descriptionPl": "Czas przyszły bliski (le futur proche) wyraża czynność, która wydarzy się w najbliższym czasie lub co do której mamy pewność, że nastąpi. Tworzy się go za pomocą odmienionego czasownika aller i bezokolicznika.",
+  "learningGoals": [
+    "Rozumiem budowę czasu futur proche.",
+    "Potrafię odmienić czasownik aller i połączyć go z bezokolicznikiem.",
+    "Umiem tworzyć przeczenia w czasie futur proche (np. Je ne vais pas voyager)."
+  ],
+  "lessonSteps": ["lesson"],
+  "exerciseFlow": ["lesson", "recognition", "guided", "production", "checkpoint", "summary"],
+  "masteryCriteria": {
+    "requiredCorrectRate": 0.85,
+    "priorityWeakTagThreshold": 3
+  },
+  "lesson": {
+    "sections": [
+      {
+        "titlePl": "Budowa czasu futur proche",
+        "contentPl": "Konstrukcja czasu futur proche to:\n\n**[Podmiot] + [odmieniony czasownik aller] + [bezokolicznik]**\n\nPrzykłady:\n- Je vais voyager. (Będę podróżować / Zamierzam podróżować).\n- Nous allons manger. (Będziemy jeść / Zaraz zjemy)."
+      },
+      {
+        "titlePl": "Przeczenie w futur proche",
+        "contentPl": "W przeczeniu ne...pas otacza odmienioną formę czasownika aller, a bezokolicznik stoi za nimi:\n\n**[Podmiot] + ne + [aller] + pas + [bezokolicznik]**\n\nPrzykład:\n- Je ne vais pas voyager. (Nie będę podróżować / Nie zamierzam podróżować)."
+      }
+    ],
+    "examples": [
+      { "fr": "Je vais travailler demain.", "pl": "Będę jutro pracować.", "notePl": "aller + travailler." },
+      { "fr": "Tu vas chanter ce soir?", "pl": "Będziesz dziś wieczorem śpiewać?", "notePl": "Pytanie o plany." },
+      { "fr": "Elle ne va pas dormir.", "pl": "Ona nie będzie spać.", "notePl": "Przeczenie wokół va." },
+      { "fr": "Ils vont faire du sport.", "pl": "Oni będą uprawiać sport.", "notePl": "vont + faire." }
+    ],
+    "warnings": [
+      {
+        "id": "futur-proche-negation-order",
+        "textPl": "Pamiętaj, że pas stoi przed bezokolicznikiem, a nie po nim! Poprawnie: Je ne va pas dormir (nie: Je ne va dormir pas)."
+      }
+    ]
+  },
+  "rules": [
+    {
+      "id": "futur-proche-structure",
+      "titlePl": "Konstrukcja futur proche",
+      "explanationPl": "podmiot + aller (odmieniony) + bezokolicznik."
+    },
+    {
+      "id": "futur-proche-negation",
+      "titlePl": "Przeczenie w futur proche",
+      "explanationPl": "ne + aller + pas + bezokolicznik."
+    }
+  ]
+}

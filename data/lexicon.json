@@ -1,0 +1,1533 @@
+[
+  {
+    "id": "student-etudiant",
+    "pl": ["student", "studentem"],
+    "plForms": ["student", "studentem", "studentka", "studentką"],
+    "fr": "étudiant",
+    "frFeminine": "étudiante",
+    "frPlural": "étudiants",
+    "frFemininePlural": "étudiantes",
+    "frForms": ["étudiant", "étudiante", "étudiants", "étudiantes"],
+    "pos": "noun",
+    "gender": "m",
+    "moduleIntroduced": "etre",
+    "knownByDefault": false,
+    "notesPl": "Forma męska. Studentka to étudiante."
+  },
+  {
+    "id": "pronoun-tu",
+    "fr": "tu",
+    "frForms": ["tu", "Tu"],
+    "pl": ["ty"],
+    "plForms": ["ty"],
+    "pos": "pronoun",
+    "notesPl": "Zaimek osobowy 2. osoby liczby pojedynczej."
+  },
+  {
+    "id": "pronoun-je",
+    "fr": "je",
+    "frForms": ["je", "Je", "j’", "J’", "j'", "J'"],
+    "pl": ["ja"],
+    "plForms": ["ja"],
+    "pos": "pronoun",
+    "notesPl": "Przed samogłoską je skraca się do j’."
+  },
+  {
+    "id": "pronoun-il",
+    "fr": "il",
+    "frForms": ["il", "Il"],
+    "pl": ["on"],
+    "plForms": ["on"],
+    "pos": "pronoun",
+    "notesPl": "Zaimek osobowy 3. osoby liczby pojedynczej."
+  },
+  {
+    "id": "pronoun-elle",
+    "fr": "elle",
+    "frForms": ["elle", "Elle"],
+    "pl": ["ona"],
+    "plForms": ["ona"],
+    "pos": "pronoun",
+    "notesPl": "Zaimek osobowy 3. osoby liczby pojedynczej."
+  },
+  {
+    "id": "pronoun-on",
+    "fr": "on",
+    "frForms": ["on", "On"],
+    "pl": ["my potocznie", "się"],
+    "plForms": ["my", "się"],
+    "pos": "pronoun",
+    "notesPl": "On może znaczyć my potocznie albo formę bezosobową się."
+  },
+  {
+    "id": "pronoun-nous",
+    "fr": "nous",
+    "frForms": ["nous", "Nous"],
+    "pl": ["my"],
+    "plForms": ["my"],
+    "pos": "pronoun",
+    "notesPl": "Zaimek osobowy 1. osoby liczby mnogiej."
+  },
+  {
+    "id": "pronoun-vous",
+    "fr": "vous",
+    "frForms": ["vous", "Vous"],
+    "pl": ["wy", "Pan", "Pani", "Państwo"],
+    "plForms": ["wy", "Pan", "Pani", "Państwo"],
+    "pos": "pronoun",
+    "notesPl": "Może znaczyć „wy” albo być formą grzecznościową."
+  },
+  {
+    "id": "pronoun-ils",
+    "fr": "ils",
+    "frForms": ["ils", "Ils"],
+    "pl": ["oni"],
+    "plForms": ["oni"],
+    "pos": "pronoun",
+    "notesPl": "Forma męska lub mieszana w liczbie mnogiej."
+  },
+  {
+    "id": "pronoun-elles",
+    "fr": "elles",
+    "frForms": ["elles", "Elles"],
+    "pl": ["one"],
+    "plForms": ["one"],
+    "pos": "pronoun",
+    "notesPl": "Forma żeńska w liczbie mnogiej."
+  },
+  {
+    "id": "content",
+    "fr": "content",
+    "frFeminine": "contente",
+    "frForms": ["content", "contente", "contents", "contentes"],
+    "pl": ["zadowolony", "zadowolona", "zadowoleni", "zadowolone"],
+    "plForms": ["zadowolony", "zadowolona", "zadowoleni", "zadowolone"],
+    "pos": "adjective",
+    "notesPl": "Przymiotnik. Dla rodzaju żeńskiego: contente."
+  },
+  {
+    "id": "ready-pret",
+    "fr": "prêt",
+    "frFeminine": "prête",
+    "frPlural": "prêts",
+    "frFemininePlural": "prêtes",
+    "frForms": ["prêt", "prête", "prêts", "prêtes"],
+    "pl": ["gotowy"],
+    "plForms": ["gotowy", "gotowa", "gotowi", "gotowe"],
+    "pos": "adjective",
+    "notesPl": "Przymiotnik. Uzgadnia się z osobą: vous êtes prêts/prêtes."
+  },
+  {
+    "id": "maison",
+    "fr": "maison",
+    "pl": ["dom"],
+    "plForms": ["dom", "domu"],
+    "pos": "noun",
+    "gender": "f",
+    "notesPl": "à la maison = w domu / do domu zależnie od kontekstu."
+  },
+  {
+    "id": "a-la-maison",
+    "fr": "à la maison",
+    "expressionForms": ["à la maison"],
+    "pl": ["w domu", "do domu"],
+    "expressionFormsPl": ["w domu", "do domu"],
+    "pos": "expression",
+    "notesPl": "Stałe wyrażenie: à la maison."
+  },
+  {
+    "id": "professeur",
+    "fr": "professeur",
+    "frForms": ["professeur"],
+    "pl": ["nauczyciel", "profesor"],
+    "plForms": ["nauczyciel", "nauczycielem", "profesor", "profesorem"],
+    "pos": "noun",
+    "notesPl": "Może oznaczać nauczyciela albo profesora."
+  },
+  {
+    "id": "contents",
+    "fr": "contents",
+    "frForms": ["contents"],
+    "pl": ["zadowoleni"],
+    "plForms": ["zadowoleni"],
+    "pos": "adjective",
+    "notesPl": "Liczba mnoga męska lub mieszana od content."
+  },
+  {
+    "id": "contentes",
+    "fr": "contentes",
+    "frForms": ["contentes"],
+    "pl": ["zadowolone"],
+    "plForms": ["zadowolone"],
+    "pos": "adjective",
+    "notesPl": "Liczba mnoga żeńska od contente."
+  },
+  {
+    "id": "francais-language",
+    "pl": ["francuski", "po francusku"],
+    "plForms": ["francuski", "francusku", "po francusku"],
+    "fr": "français",
+    "frForms": ["français"],
+    "pos": "expression",
+    "moduleIntroduced": "subject-pronouns",
+    "knownByDefault": true
+  },
+  {
+    "id": "polish-female",
+    "pl": ["Polką"],
+    "plForms": ["Polką", "Polka", "polska", "polski"],
+    "fr": "polonaise",
+    "frForms": ["polonais", "polonaise"],
+    "pos": "adjective/nationality",
+    "moduleIntroduced": "etre",
+    "knownByDefault": false
+  },
+  {
+    "id": "coffee",
+    "pl": ["kawa", "kawę"],
+    "plForms": ["kawa", "kawę", "kawy"],
+    "fr": "café",
+    "frPlural": "cafés",
+    "frForms": ["café", "cafés", "un café", "des cafés", "le café"],
+    "pos": "noun",
+    "gender": "m",
+    "moduleIntroduced": "avoir",
+    "knownByDefault": false,
+    "notesPl": "Rzeczownik ćwiczony w module rodzajników."
+  },
+  {
+    "id": "book",
+    "pl": ["książka", "książkę"],
+    "plForms": ["książka", "książkę", "książki"],
+    "fr": "livre",
+    "frPlural": "livres",
+    "frForms": ["livre", "livres", "un livre", "des livres"],
+    "pos": "noun",
+    "gender": "m",
+    "moduleIntroduced": "avoir",
+    "knownByDefault": false,
+    "notesPl": "Rzeczownik ćwiczony w module rodzajników."
+  },
+  {
+    "id": "house",
+    "pl": ["dom"],
+    "plForms": ["dom", "domu"],
+    "fr": "maison",
+    "frPlural": "maisons",
+    "frForms": ["maison", "maisons", "une maison", "des maisons"],
+    "pos": "noun",
+    "gender": "f",
+    "moduleIntroduced": "avoir",
+    "knownByDefault": false,
+    "notesPl": "Rzeczownik ćwiczony w module rodzajników."
+  },
+  {
+    "id": "dog",
+    "pl": ["pies", "psa"],
+    "plForms": ["pies", "psa"],
+    "fr": "un chien",
+    "pos": "noun",
+    "gender": "m",
+    "moduleIntroduced": "avoir",
+    "knownByDefault": false
+  },
+  {
+    "id": "etre-nous-sommes",
+    "fr": "nous sommes",
+    "pl": ["jesteśmy", "my jesteśmy"],
+    "plForms": ["jesteśmy"],
+    "pos": "verb_phrase",
+    "notesPl": "Forma czasownika être dla nous."
+  },
+  {
+    "id": "etre-est",
+    "fr": "est",
+    "frForms": ["est"],
+    "pl": ["jest"],
+    "plForms": ["jest"],
+    "pos": "verb_form",
+    "notesPl": "Widoczna forma czasownika être: jest."
+  },
+  {
+    "id": "etre-vous-etes",
+    "fr": "vous êtes",
+    "pl": ["jesteście", "Pan jest", "Pani jest", "Państwo są"],
+    "plForms": ["jesteście"],
+    "pos": "verb_phrase",
+    "notesPl": "Forma czasownika être dla vous."
+  },
+  {
+    "id": "etre-ils-sont",
+    "fr": "ils sont",
+    "pl": ["oni są", "są"],
+    "plForms": ["oni są", "są"],
+    "pos": "verb_phrase",
+    "notesPl": "Forma czasownika être dla ils."
+  },
+  {
+    "id": "apple",
+    "pl": ["jabłko", "jabłka"],
+    "plForms": ["jabłko", "jabłka", "jabłkiem"],
+    "fr": "une pomme",
+    "frForms": ["une pomme", "pomme", "des pommes", "pommes"],
+    "pos": "noun",
+    "gender": "f",
+    "moduleIntroduced": "avoir",
+    "knownByDefault": false
+  },
+  {
+    "id": "car",
+    "pl": ["samochód", "samochodu"],
+    "plForms": ["samochód", "samochodu", "samochodem"],
+    "fr": "voiture",
+    "frPlural": "voitures",
+    "frForms": ["voiture", "voitures", "une voiture", "des voitures"],
+    "pos": "noun",
+    "gender": "f",
+    "moduleIntroduced": "avoir",
+    "knownByDefault": false,
+    "notesPl": "Rzeczownik ćwiczony w module rodzajników."
+  },
+  {
+    "id": "school-ecole",
+    "pl": ["szkoła", "szkołę"],
+    "plForms": ["szkoła", "szkołę", "szkoły"],
+    "fr": "école",
+    "frPlural": "écoles",
+    "frForms": ["école", "écoles"],
+    "pos": "noun",
+    "gender": "f",
+    "moduleIntroduced": "definite-articles",
+    "knownByDefault": false,
+    "notesPl": "Rzeczownik używany w ćwiczeniach rodzajnika."
+  },
+  {
+    "id": "sing-chanter",
+    "pl": ["śpiewać"],
+    "plForms": ["śpiewać", "śpiewam", "śpiewasz", "śpiewa", "śpiewamy", "śpiewacie", "śpiewają"],
+    "fr": "chanter",
+    "frForms": ["chanter", "chante", "chantes", "chantons", "chantez", "chantent"],
+    "pos": "verb",
+    "moduleIntroduced": "er-verbs-present",
+    "knownByDefault": false
+  },
+  {
+    "id": "speak-parler",
+    "pl": ["mówić", "rozmawiać"],
+    "plForms": ["mówić", "mówię", "mówisz", "mówi", "mówimy", "mówicie", "mówią", "rozmawiać", "rozmawiam", "rozmawiasz", "rozmawia", "rozmawiamy", "rozmawiacie", "rozmawiają"],
+    "fr": "parler",
+    "frForms": ["parler", "parle", "parles", "parlons", "parlez", "parlent"],
+    "pos": "verb",
+    "moduleIntroduced": "er-verbs-present",
+    "knownByDefault": false
+  },
+  {
+    "id": "dance-danser",
+    "pl": ["tańczyć"],
+    "plForms": ["tańczyć", "tańczę", "tańczysz", "tańczy", "tańczymy", "tańczycie", "tańczą"],
+    "fr": "danser",
+    "frForms": ["danser", "danse", "danses", "dansons", "dansez", "dansent"],
+    "pos": "verb",
+    "moduleIntroduced": "er-verbs-present",
+    "knownByDefault": false
+  },
+  {
+    "id": "watch-regarder",
+    "pl": ["oglądać"],
+    "plForms": ["oglądać", "oglądam", "oglądasz", "ogląda", "oglądamy", "oglądacie", "oglądają"],
+    "fr": "regarder",
+    "frForms": ["regarder", "regarde", "regardes", "regardons", "regardez", "regardent"],
+    "pos": "verb",
+    "moduleIntroduced": "er-verbs-present",
+    "knownByDefault": false
+  },
+  {
+    "id": "listen-ecouter",
+    "pl": ["słuchać"],
+    "plForms": ["słuchać", "słucham", "słuchasz", "słucha", "słuchamy", "słuchacie", "słuchają"],
+    "fr": "écouter",
+    "frForms": ["écouter", "écoute", "écoutes", "écoutons", "écoutez", "écoutent"],
+    "pos": "verb",
+    "moduleIntroduced": "er-verbs-present",
+    "knownByDefault": false
+  },
+  {
+    "id": "work-travailler",
+    "pl": ["pracować"],
+    "plForms": ["pracować", "pracuję", "pracujesz", "pracuje", "pracujemy", "pracujecie", "pracują"],
+    "fr": "travailler",
+    "frForms": ["travailler", "travaille", "travailles", "travaillons", "travaillez", "travaillent"],
+    "pos": "verb",
+    "moduleIntroduced": "er-verbs-present",
+    "knownByDefault": false
+  },
+  {
+    "id": "live-habiter",
+    "pl": ["mieszkać"],
+    "plForms": ["mieszkać", "mieszkam", "mieszkasz", "mieszka", "mieszkamy", "mieszkacie", "mieszkają"],
+    "fr": "habiter",
+    "frForms": ["habiter", "habite", "habites", "habitons", "habitez", "habitent"],
+    "pos": "verb",
+    "moduleIntroduced": "er-verbs-present",
+    "knownByDefault": false
+  },
+  {
+    "id": "love-aimer",
+    "pl": ["lubić", "kochać"],
+    "plForms": ["lubić", "kochać", "lubię", "lubisz", "lubi", "lubimy", "lubicie", "lubią", "kocham", "kochasz", "kocha", "kochamy", "kochacie", "kochają"],
+    "fr": "aimer",
+    "frForms": ["aimer", "aime", "aimes", "aimons", "aimez", "aiment"],
+    "pos": "verb",
+    "moduleIntroduced": "er-verbs-present",
+    "knownByDefault": false
+  },
+  {
+    "id": "study-etudier",
+    "pl": ["studiować"],
+    "plForms": ["studiować", "studiuję", "studiujesz", "studiuje", "studiujemy", "studiujecie", "studiują"],
+    "fr": "étudier",
+    "frForms": ["étudier", "étudie", "étudies", "étudions", "étudiez", "étudient"],
+    "pos": "verb",
+    "moduleIntroduced": "er-verbs-present",
+    "knownByDefault": false
+  },
+  {
+    "id": "poland-location",
+    "pl": ["w Polsce"],
+    "expressionFormsPl": ["w Polsce"],
+    "fr": "en Pologne",
+    "expressionForms": ["en Pologne"],
+    "pos": "expression",
+    "moduleIntroduced": "er-verbs-present",
+    "knownByDefault": false,
+    "notesPl": "Wyrażenie miejsca: en Pologne = w Polsce."
+  },
+  {
+    "id": "music",
+    "pl": ["muzyka", "muzykę"],
+    "plForms": ["muzyka", "muzykę", "muzyki"],
+    "fr": "la musique",
+    "frForms": ["la musique", "musique"],
+    "pos": "noun",
+    "gender": "f",
+    "moduleIntroduced": "er-verbs-present",
+    "knownByDefault": false
+  },
+  {
+    "id": "television",
+    "pl": ["telewizja", "telewizję"],
+    "plForms": ["telewizja", "telewizję", "telewizor"],
+    "fr": "la télévision",
+    "frForms": ["la télévision", "télévision", "la télé", "télé"],
+    "pos": "noun",
+    "gender": "f",
+    "moduleIntroduced": "er-verbs-present",
+    "knownByDefault": false
+  },
+  {
+    "id": "brother",
+    "pl": ["brat", "brata"],
+    "plForms": ["brat", "brata", "bratem"],
+    "fr": "un frère",
+    "frForms": ["un frère", "frère"],
+    "pos": "noun",
+    "gender": "m",
+    "moduleIntroduced": "avoir",
+    "knownByDefault": false
+  },
+  {
+    "id": "cat",
+    "pl": ["kot", "kota"],
+    "plForms": ["kot", "kota", "kotem"],
+    "fr": "un chat",
+    "frForms": ["un chat", "chat"],
+    "pos": "noun",
+    "gender": "m",
+    "moduleIntroduced": "avoir",
+    "knownByDefault": false
+  },
+  {
+    "id": "friend",
+    "pl": ["przyjaciel", "przyjaciela"],
+    "plForms": ["przyjaciel", "przyjaciela", "przyjacielem", "przyjaciółka", "przyjaciółkę", "przyjaciółką"],
+    "fr": "un ami",
+    "frFeminine": "une amie",
+    "frForms": ["un ami", "ami", "une amie", "amie"],
+    "pos": "noun",
+    "gender": "m",
+    "moduleIntroduced": "avoir",
+    "knownByDefault": false
+  },
+  {
+    "id": "particle-ne",
+    "fr": "ne",
+    "frForms": ["ne", "n'"],
+    "pl": ["nie"],
+    "plForms": ["nie"],
+    "pos": "particle",
+    "notesPl": "Partykuła przecząca, stawiana przed czasownikiem."
+  },
+  {
+    "id": "particle-pas",
+    "fr": "pas",
+    "frForms": ["pas"],
+    "pl": ["nie"],
+    "plForms": ["nie"],
+    "pos": "particle",
+    "notesPl": "Partykuła przecząca, stawiana po czasowniku."
+  },
+  {
+    "id": "preposition-de",
+    "fr": "de",
+    "frForms": ["de", "d'"],
+    "pl": ["z", "do", "od", "wcale"],
+    "plForms": ["z", "do", "od"],
+    "pos": "preposition/particle",
+    "notesPl": "W zdaniach przeczących zastępuje un, une, des."
+  },
+  {
+    "id": "question-est-ce-que",
+    "fr": "est-ce que",
+    "frForms": ["est-ce que", "est-ce qu'", "est-ce qu", "Est-ce que", "Est-ce qu'", "Est-ce qu"],
+    "pl": ["czy"],
+    "plForms": ["czy", "Czy"],
+    "pos": "expression",
+    "notesPl": "Zwrot pytający stawiający zdanie w formę pytania tak/nie."
+  },
+  {
+    "id": "question-nest-ce-pas",
+    "fr": "n'est-ce pas",
+    "frForms": ["n'est-ce pas", "n'est-ce pas ?", "n'est-ce pas?", "n'est-ce-pas"],
+    "pl": ["prawda", "nieprawdaż"],
+    "plForms": ["prawda", "nieprawdaż"],
+    "pos": "expression",
+    "notesPl": "Dodawane na końcu zdania, odpowiada polskiemu „prawda?”."
+  },
+  {
+    "id": "question-ou",
+    "fr": "où",
+    "frForms": ["où", "Où"],
+    "pl": ["gdzie"],
+    "plForms": ["gdzie", "Gdzie"],
+    "pos": "adverb",
+    "notesPl": "Zaimek pytajny: gdzie."
+  },
+  {
+    "id": "question-quand",
+    "fr": "quand",
+    "frForms": ["quand", "Quand"],
+    "pl": ["kiedy"],
+    "plForms": ["kiedy", "Kiedy"],
+    "pos": "adverb",
+    "notesPl": "Zaimek pytajny: kiedy."
+  },
+  {
+    "id": "question-comment",
+    "fr": "comment",
+    "frForms": ["comment", "Comment"],
+    "pl": ["jak"],
+    "plForms": ["jak", "Jak"],
+    "pos": "adverb",
+    "notesPl": "Zaimek pytajny: jak."
+  },
+  {
+    "id": "article-indefinite",
+    "fr": "un",
+    "frForms": ["un", "une", "des"],
+    "pl": ["jakiś", "jakaś", "jakieś"],
+    "plForms": ["jakiś", "jakaś", "jakieś"],
+    "pos": "article"
+  },
+  {
+    "id": "article-definite",
+    "fr": "le",
+    "frForms": ["le", "la", "l'", "les"],
+    "pl": ["ten", "ta", "to", "te"],
+    "plForms": ["ten", "ta", "to", "te"],
+    "pos": "article"
+  },
+  {
+    "id": "article-partitive",
+    "fr": "du",
+    "frForms": ["du", "de la", "de l'", "des"],
+    "pl": ["trochę", "część"],
+    "plForms": ["trochę", "część"],
+    "pos": "article"
+  },
+  {
+    "id": "article-contracted",
+    "fr": "au",
+    "frForms": ["au", "aux"],
+    "pl": ["w", "do", "dla"],
+    "plForms": ["w", "do", "dla"],
+    "pos": "preposition/article"
+  },
+  {
+    "id": "demonstrative",
+    "fr": "ce",
+    "frForms": ["ce", "cet", "cette", "ces"],
+    "pl": ["ten", "ta", "to", "ci", "te"],
+    "plForms": ["ten", "ta", "to", "ci", "te"],
+    "pos": "demonstrative"
+  },
+  {
+    "id": "possessives-my",
+    "fr": "mon",
+    "frForms": ["mon", "ma", "mes"],
+    "pl": ["mój", "moja", "moje", "moi"],
+    "plForms": ["mój", "moja", "moje", "moi"],
+    "pos": "possessive"
+  },
+  {
+    "id": "possessives-your",
+    "fr": "ton",
+    "frForms": ["ton", "ta", "tes"],
+    "pl": ["twój", "twoja", "twoje", "twoi"],
+    "plForms": ["twój", "twoja", "twoje", "twoi"],
+    "pos": "possessive"
+  },
+  {
+    "id": "possessives-his-her",
+    "fr": "son",
+    "frForms": ["son", "sa", "ses"],
+    "pl": ["jego", "jej", "swoje"],
+    "plForms": ["jego", "jej", "swoje"],
+    "pos": "possessive"
+  },
+  {
+    "id": "possessives-our",
+    "fr": "notre",
+    "frForms": ["notre", "nos"],
+    "pl": ["nasz", "nasza", "nasze", "nasi"],
+    "plForms": ["nasz", "nasza", "nasze", "nasi"],
+    "pos": "possessive"
+  },
+  {
+    "id": "possessives-votre",
+    "fr": "votre",
+    "frForms": ["votre", "vos"],
+    "pl": ["wasz", "Państwa", "wasze"],
+    "plForms": ["wasz", "Państwa", "wasze"],
+    "pos": "possessive"
+  },
+  {
+    "id": "possessives-their",
+    "fr": "leur",
+    "frForms": ["leur", "leurs"],
+    "pl": ["ich"],
+    "plForms": ["ich"],
+    "pos": "possessive"
+  },
+  {
+    "id": "prep-sur",
+    "fr": "sur",
+    "frForms": ["sur"],
+    "pl": ["na"],
+    "plForms": ["na"],
+    "pos": "preposition"
+  },
+  {
+    "id": "prep-sous",
+    "fr": "sous",
+    "frForms": ["sous"],
+    "pl": ["pod"],
+    "plForms": ["pod"],
+    "pos": "preposition"
+  },
+  {
+    "id": "prep-dans",
+    "fr": "dans",
+    "frForms": ["dans"],
+    "pl": ["w", "wewnątrz"],
+    "plForms": ["w", "wewnątrz"],
+    "pos": "preposition"
+  },
+  {
+    "id": "prep-devant",
+    "fr": "devant",
+    "frForms": ["devant"],
+    "pl": ["przed"],
+    "plForms": ["przed"],
+    "pos": "preposition"
+  },
+  {
+    "id": "prep-derriere",
+    "fr": "derrière",
+    "frForms": ["derrière"],
+    "pl": ["za"],
+    "plForms": ["za"],
+    "pos": "preposition"
+  },
+  {
+    "id": "city-paris",
+    "fr": "Paris",
+    "frForms": ["Paris"],
+    "pl": ["Paryż", "Paryżu", "Paryża"],
+    "plForms": ["Paryż", "Paryżu", "Paryża"],
+    "pos": "location"
+  },
+  {
+    "id": "city-lyon",
+    "fr": "Lyon",
+    "frForms": ["Lyon"],
+    "pl": ["Lyon", "Lyonie", "Lyona"],
+    "plForms": ["Lyon", "Lyonie", "Lyona"],
+    "pos": "location"
+  },
+  {
+    "id": "country-france",
+    "fr": "la France",
+    "frForms": ["France", "la France"],
+    "pl": ["Francja", "Francji", "Francją", "Francję"],
+    "plForms": ["Francja", "Francji", "Francją", "Francję"],
+    "pos": "location"
+  },
+  {
+    "id": "country-canada",
+    "fr": "le Canada",
+    "frForms": ["Canada", "le Canada"],
+    "pl": ["Kanada", "Kanadzie", "Kanady"],
+    "plForms": ["Kanada", "Kanadzie", "Kanady"],
+    "pos": "location"
+  },
+  {
+    "id": "country-usa",
+    "fr": "les États-Unis",
+    "frForms": ["États-Unis", "les États-Unis", "Etats-Unis"],
+    "pl": ["Stany Zjednoczone", "Stanach Zjednoczonych", "Stanów Zjednoczonych"],
+    "plForms": ["Stany Zjednoczone", "Stanach Zjednoczonych", "Stanów Zjednoczonych"],
+    "pos": "location"
+  },
+  {
+    "id": "country-iran",
+    "fr": "l'Iran",
+    "frForms": ["Iran", "l'Iran"],
+    "pl": ["Iran", "Iranie", "Iranu"],
+    "plForms": ["Iran", "Iranie", "Iranu"],
+    "pos": "location"
+  },
+  {
+    "id": "country-switzerland",
+    "fr": "la Suisse",
+    "frForms": ["Suisse", "la Suisse"],
+    "pl": ["Szwajcaria", "Szwajcarii", "Szwajcarią"],
+    "plForms": ["Szwajcaria", "Szwajcarii", "Szwajcarią"],
+    "pos": "location"
+  },
+  {
+    "id": "verb-manger",
+    "fr": "manger",
+    "frForms": ["manger", "mange", "manges", "mangeons", "mangez", "mangent"],
+    "pl": ["jeść"],
+    "plForms": ["jeść", "jem", "jesz", "je", "jemy", "jecie", "jedzą"],
+    "pos": "verb"
+  },
+  {
+    "id": "verb-boire",
+    "fr": "boire",
+    "frForms": ["boire", "bois", "boit", "buvons", "buvez", "boivent"],
+    "pl": ["pić"],
+    "plForms": ["pić", "piję", "pijesz", "pije", "pijemy", "pijecie", "piją"],
+    "pos": "verb"
+  },
+  {
+    "id": "verb-aller",
+    "fr": "aller",
+    "frForms": ["aller", "vais", "vas", "va", "allons", "allez", "vont"],
+    "pl": ["iść", "jechać"],
+    "plForms": ["iść", "jechać", "idę", "idziesz", "idzie", "idziemy", "idziecie", "idą", "jadę", "jedziesz", "jedzie", "jedziemy", "jedziecie", "jadą"],
+    "pos": "verb"
+  },
+  {
+    "id": "verb-venir",
+    "fr": "venir",
+    "frForms": ["venir", "viens"],
+    "pl": ["wracać", "przychodzić"],
+    "plForms": ["wracać", "wracam", "przychodzić", "przychodzę"],
+    "pos": "verb",
+    "moduleIntroduced": "contracted-forms",
+    "notesPl": "W tym module występuje jako gotowa rama Je viens."
+  },
+  {
+    "id": "noun-bureau",
+    "fr": "bureau",
+    "frForms": ["bureau", "bureaux"],
+    "pl": ["biurko", "biura", "biurka"],
+    "plForms": ["biurko", "biura", "biurka"],
+    "pos": "noun"
+  },
+  {
+    "id": "noun-affiche",
+    "fr": "affiche",
+    "frForms": ["affiche", "affiches"],
+    "pl": ["plakat", "plakaty"],
+    "plForms": ["plakat", "plakaty"],
+    "pos": "noun"
+  },
+  {
+    "id": "noun-ordinateur",
+    "fr": "ordinateur",
+    "frForms": ["ordinateur", "ordinateurs"],
+    "pl": ["komputer", "komputery"],
+    "plForms": ["komputer", "komputery"],
+    "pos": "noun"
+  },
+  {
+    "id": "noun-chaise",
+    "fr": "chaise",
+    "frForms": ["chaise", "chaises"],
+    "pl": ["krzesło", "krzesła"],
+    "plForms": ["krzesło", "krzesła"],
+    "pos": "noun"
+  },
+  {
+    "id": "noun-pain",
+    "fr": "pain",
+    "frForms": ["pain", "pains"],
+    "pl": ["chleb", "chleba"],
+    "plForms": ["chleb", "chleba"],
+    "pos": "noun"
+  },
+  {
+    "id": "noun-biere",
+    "fr": "bière",
+    "frForms": ["bière", "bières"],
+    "pl": ["piwo", "piwa"],
+    "plForms": ["piwo", "piwa"],
+    "pos": "noun"
+  },
+  {
+    "id": "noun-agneau",
+    "fr": "agneau",
+    "frForms": ["agneau"],
+    "pl": ["jagnięcina", "jagnięciny"],
+    "plForms": ["jagnięcina", "jagnięciny"],
+    "pos": "noun"
+  },
+  {
+    "id": "noun-eau",
+    "fr": "eau",
+    "frForms": ["eau"],
+    "pl": ["woda", "wodę"],
+    "plForms": ["woda", "wodę", "wody"],
+    "pos": "noun",
+    "gender": "f",
+    "notesPl": "Rzeczownik używany w ćwiczeniach rodzajnika."
+  },
+  {
+    "id": "noun-soupe",
+    "fr": "soupe",
+    "frForms": ["soupe"],
+    "pl": ["zupa", "zupę"],
+    "plForms": ["zupa", "zupę", "zupy"],
+    "pos": "noun",
+    "gender": "f",
+    "moduleIntroduced": "partitive-articles",
+    "notesPl": "Rzeczownik używany w ćwiczeniach rodzajnika."
+  },
+  {
+    "id": "noun-fruits",
+    "fr": "fruits",
+    "frForms": ["fruit", "fruits"],
+    "pl": ["owoc", "owoce"],
+    "plForms": ["owoc", "owocu", "owoce", "owoców"],
+    "pos": "noun",
+    "gender": "m",
+    "moduleIntroduced": "partitive-articles",
+    "notesPl": "W ćwiczeniu używana jest forma liczby mnogiej."
+  },
+  {
+    "id": "noun-legumes",
+    "fr": "légumes",
+    "frForms": ["légume", "légumes"],
+    "pl": ["warzywo", "warzywa"],
+    "plForms": ["warzywo", "warzywa", "warzyw"],
+    "pos": "noun",
+    "gender": "m",
+    "moduleIntroduced": "partitive-articles",
+    "notesPl": "W ćwiczeniu używana jest forma liczby mnogiej."
+  },
+  {
+    "id": "noun-marche",
+    "fr": "marché",
+    "frForms": ["marché", "marchés"],
+    "pl": ["targ", "rynek", "targu"],
+    "plForms": ["targ", "rynek", "targu"],
+    "pos": "noun"
+  },
+  {
+    "id": "noun-cinema",
+    "fr": "cinéma",
+    "frForms": ["cinéma", "cinémas"],
+    "pl": ["kino", "kina", "kinie"],
+    "plForms": ["kino", "kina", "kinie"],
+    "pos": "noun"
+  },
+  {
+    "id": "noun-toilettes",
+    "fr": "toilettes",
+    "frForms": ["toilettes"],
+    "pl": ["toaleta"],
+    "plForms": ["toaleta", "toalety"],
+    "pos": "noun",
+    "number": "plural",
+    "moduleIntroduced": "contracted-forms",
+    "notesPl": "W języku francuskim zwykle używane w liczbie mnogiej."
+  },
+  {
+    "id": "noun-tableau",
+    "fr": "tableau",
+    "frForms": ["tableau", "tableaux"],
+    "pl": ["obraz", "obrazy"],
+    "plForms": ["obraz", "obrazy"],
+    "pos": "noun"
+  },
+  {
+    "id": "noun-nom",
+    "fr": "nom",
+    "frForms": ["nom", "noms"],
+    "pl": ["nazwisko", "nazwiska", "nazwiskiem"],
+    "plForms": ["nazwisko", "nazwiska", "nazwiskiem"],
+    "pos": "noun"
+  },
+  {
+    "id": "noun-prenom",
+    "fr": "prénom",
+    "frForms": ["prénom", "prénoms"],
+    "pl": ["imię", "imiona", "imieniem"],
+    "plForms": ["imię", "imiona", "imieniem"],
+    "pos": "noun"
+  },
+  {
+    "id": "noun-musee",
+    "fr": "musée",
+    "frForms": ["musée", "musées"],
+    "pl": ["muzeum", "muzea"],
+    "plForms": ["muzeum", "muzea"],
+    "pos": "noun"
+  },
+  {
+    "id": "noun-homme",
+    "fr": "homme",
+    "frForms": ["homme", "hommes"],
+    "pl": ["mężczyzna", "mężczyźni", "mężczyznę"],
+    "plForms": ["mężczyzna", "mężczyźni", "mężczyznę"],
+    "pos": "noun"
+  },
+  {
+    "id": "noun-universite",
+    "fr": "université",
+    "frForms": ["université", "universités"],
+    "pl": ["uniwersytet", "uniwersytety"],
+    "plForms": ["uniwersytet", "uniwersytety"],
+    "pos": "noun"
+  },
+  {
+    "id": "noun-table",
+    "fr": "table",
+    "frForms": ["table", "tables"],
+    "pl": ["stół", "stołu", "stole"],
+    "plForms": ["stół", "stołu", "stole"],
+    "pos": "noun"
+  },
+  {
+    "id": "noun-sac",
+    "fr": "sac",
+    "frForms": ["sac", "sacs"],
+    "pl": ["torba", "plecak", "torbie", "plecaku"],
+    "plForms": ["torba", "plecak", "torbie", "plecaku"],
+    "pos": "noun"
+  },
+  {
+    "id": "adj-intelligent",
+    "fr": "intelligent",
+    "frFeminine": "intelligente",
+    "frForms": ["intelligent", "intelligente", "intelligents", "intelligentes"],
+    "pl": ["inteligentny", "inteligentna", "inteligentni"],
+    "plForms": ["inteligentny", "inteligentna", "inteligentni"],
+    "pos": "adjective"
+  },
+  {
+    "id": "adj-grand",
+    "fr": "grand",
+    "frFeminine": "grande",
+    "frForms": ["grand", "grande", "grands", "grandes"],
+    "pl": ["duży", "duża", "duzi", "wysoki", "wysoka"],
+    "plForms": ["duży", "duża", "duzi", "wysoki", "wysoka"],
+    "pos": "adjective"
+  },
+  {
+    "id": "adj-petit",
+    "fr": "petit",
+    "frFeminine": "petite",
+    "frForms": ["petit", "petite", "petits", "petites"],
+    "pl": ["mały", "mała", "mali"],
+    "plForms": ["mały", "mała", "mali"],
+    "pos": "adjective"
+  },
+  {
+    "id": "adj-aimable",
+    "fr": "aimable",
+    "frForms": ["aimable", "aimables"],
+    "pl": ["sympatyczny", "sympatyczna", "mili"],
+    "plForms": ["sympatyczny", "sympatyczna", "mili"],
+    "pos": "adjective"
+  },
+  {
+    "id": "adj-beau",
+    "fr": "beau",
+    "frFeminine": "belle",
+    "frForms": ["beau", "belle", "beaux", "belles"],
+    "pl": ["piękny", "piękna", "piękni"],
+    "plForms": ["piękny", "piękna", "piękni"],
+    "pos": "adjective"
+  },
+  {
+    "id": "adj-bon",
+    "fr": "bon",
+    "frFeminine": "bonne",
+    "frForms": ["bon", "bonne", "bons", "bonnes"],
+    "pl": ["dobry", "dobra", "dobrzy"],
+    "plForms": ["dobry", "dobra", "dobrzy"],
+    "pos": "adjective"
+  },
+  {
+    "id": "adj-jeune",
+    "fr": "jeune",
+    "frForms": ["jeune", "jeunes"],
+    "pl": ["młody", "młoda", "młodzi"],
+    "plForms": ["młody", "młoda", "młodzi"],
+    "pos": "adjective"
+  },
+  {
+    "id": "adj-joli",
+    "fr": "joli",
+    "frFeminine": "jolie",
+    "frForms": ["joli", "jolie", "jolis", "jolies"],
+    "pl": ["ładny", "ładna", "ładne"],
+    "plForms": ["ładny", "ładna", "ładne"],
+    "pos": "adjective"
+  },
+  {
+    "id": "adj-mauvais",
+    "fr": "mauvais",
+    "frFeminine": "mauvaise",
+    "frForms": ["mauvais", "mauvaise", "mauvaises"],
+    "pl": ["zły", "zła", "złe"],
+    "plForms": ["zły", "zła", "złe"],
+    "pos": "adjective"
+  },
+  {
+    "id": "adj-nouveau",
+    "fr": "nouveau",
+    "frFeminine": "nouvelle",
+    "frForms": ["nouveau", "nouvelle", "nouveaux", "nouvelles"],
+    "pl": ["nowy", "nowa", "nowe"],
+    "plForms": ["nowy", "nowa", "nowe"],
+    "pos": "adjective"
+  },
+  {
+    "id": "adj-vieux",
+    "fr": "vieux",
+    "frFeminine": "vieille",
+    "frForms": ["vieux", "vieille", "vieilles"],
+    "pl": ["stary", "stara", "stare"],
+    "plForms": ["stary", "stara", "stare"],
+    "pos": "adjective"
+  },
+  {
+    "id": "go-aller",
+    "fr": "aller",
+    "frForms": ["aller", "vais", "vas", "va", "allons", "allez", "vont"],
+    "pl": ["iść", "jechać"],
+    "plForms": ["iść", "jechać", "idę", "idziesz", "idzie", "idziemy", "idziecie", "idą", "jadę", "jedziesz", "jedzie", "jedziemy", "jedziecie", "jadą"],
+    "pos": "verb"
+  },
+  {
+    "id": "do-faire",
+    "fr": "faire",
+    "frForms": ["faire", "fais", "fait", "faisons", "faites", "font"],
+    "pl": ["robić", "czynić"],
+    "plForms": ["robić", "czynić", "robię", "robisz", "robi", "robimy", "robicie", "robią"],
+    "pos": "verb"
+  },
+  {
+    "id": "want-vouloir",
+    "fr": "vouloir",
+    "frForms": ["vouloir", "veux", "veut", "voulons", "voulez", "veulent"],
+    "pl": ["chcieć"],
+    "plForms": ["chcieć", "chcę", "chcesz", "chce", "chcemy", "chcecie", "chcą"],
+    "pos": "verb"
+  },
+  {
+    "id": "can-pouvoir",
+    "fr": "pouvoir",
+    "frForms": ["pouvoir", "peux", "peut", "pouvons", "pouvez", "peuvent"],
+    "pl": ["móc"],
+    "plForms": ["móc", "mogę", "możesz", "może", "możemy", "możecie", "mogą"],
+    "pos": "verb"
+  },
+  {
+    "id": "must-devoir",
+    "fr": "devoir",
+    "frForms": ["devoir", "dois", "doit", "devons", "devez", "doivent"],
+    "pl": ["musieć"],
+    "plForms": ["musieć", "muszę", "musisz", "musi", "musimy", "musicie", "muszą"],
+    "pos": "verb"
+  },
+  {
+    "id": "know-savoir",
+    "fr": "savoir",
+    "frForms": ["savoir", "sais", "sait", "savons", "savez", "savent"],
+    "pl": ["wiedzieć", "umieć"],
+    "plForms": ["wiedzieć", "umieć", "wiem", "wiesz", "wie", "wiemy", "wiecie", "wiedzą", "umiem", "umiesz", "umie", "umiemy", "umiecie", "umieją"],
+    "pos": "verb"
+  },
+  {
+    "id": "getup-se-lever",
+    "fr": "se lever",
+    "frForms": ["se lever", "me lève", "te lèves", "se lève", "nous levons", "vous levez", "se lèvent", "lève", "levons", "levez", "m'lève", "t'lèves", "s'lève", "s'lèvent"],
+    "pl": ["wstawać"],
+    "plForms": ["wstawać", "wstaję", "wstajesz", "wstaje", "wstajemy", "wstajecie", "wstają"],
+    "pos": "verb"
+  },
+  {
+    "id": "call-sappeler",
+    "fr": "s'appeler",
+    "frForms": ["s'appeler", "m'appelle", "t'appelles", "s'appelle", "nous appelons", "vous appelez", "s'appellent"],
+    "pl": ["nazywać się"],
+    "plForms": ["nazywać się", "nazywam się", "nazywasz się", "nazywa się", "nazywamy się", "nazywacie się", "nazywają się"],
+    "pos": "verb"
+  },
+  {
+    "id": "come-venir",
+    "fr": "venir",
+    "frForms": ["venir", "viens", "vient", "venons", "venez", "viennent"],
+    "pl": ["przychodzić", "pochodzić"],
+    "plForms": ["przychodzić", "pochodzić", "przychodzę", "przychodzisz", "przychodzi", "przychodzimy", "przychodzicie", "przychodzą", "pochodzę", "pochodzisz", "pochodzi", "pochodzimy", "pochodzicie", "pochodzą"],
+    "pos": "verb"
+  },
+  {
+    "id": "dormir-sleep",
+    "fr": "dormir",
+    "frForms": ["dormir", "dors", "dort", "dormons", "dormez", "dorment"],
+    "pl": ["spać"],
+    "plForms": ["spać", "śpię", "śpisz", "śpi", "śpimy", "śpicie", "śpią"],
+    "pos": "verb"
+  },
+  {
+    "id": "voyager-travel",
+    "fr": "voyager",
+    "frForms": ["voyager", "voyage", "voyages", "voyageons", "voyagez", "voyagent"],
+    "pl": ["podróżować"],
+    "plForms": ["podróżować", "podróżuję", "podróżujesz", "podróżuje", "podróżujemy", "podróżujecie", "podróżują"],
+    "pos": "verb"
+  },
+  {
+    "id": "finish-finir",
+    "fr": "finir",
+    "frForms": ["finir", "finis", "finit", "finissons", "finissez", "finissent"],
+    "pl": ["kończyć"],
+    "plForms": ["kończyć", "kończę", "kończysz", "kończy", "kończymy", "kończycie", "kończą"],
+    "pos": "verb"
+  },
+  {
+    "id": "noun-bateau",
+    "fr": "bateau",
+    "frForms": ["bateau", "bateaux"],
+    "pl": ["łódka", "statek"],
+    "plForms": ["łódka", "statek", "łódce", "statkiem", "łódką"],
+    "pos": "noun"
+  },
+  {
+    "id": "noun-promenade",
+    "fr": "promenade",
+    "frForms": ["promenade", "promenades"],
+    "pl": ["spacer"],
+    "plForms": ["spacer", "spaceru", "spacerem", "spacerze"],
+    "pos": "noun"
+  },
+  {
+    "id": "noun-sport",
+    "fr": "sport",
+    "frForms": ["sport", "sports"],
+    "pl": ["sport"],
+    "plForms": ["sport", "sportu", "sportem", "sporty"],
+    "pos": "noun"
+  },
+  {
+    "id": "noun-ski",
+    "fr": "ski",
+    "frForms": ["ski", "skis"],
+    "pl": ["narty"],
+    "plForms": ["narty", "nartach", "nartami"],
+    "pos": "noun"
+  },
+  {
+    "id": "noun-devoirs",
+    "fr": "devoirs",
+    "frForms": ["devoirs"],
+    "pl": ["zadanie domowe", "zadania domowe"],
+    "plForms": ["zadanie", "zadania", "zadania domowe", "zadań domowych"],
+    "pos": "noun"
+  },
+  {
+    "id": "noun-temps",
+    "fr": "temps",
+    "frForms": ["temps"],
+    "pl": ["pogoda", "czas"],
+    "plForms": ["pogoda", "czas", "pogody", "czasu"],
+    "pos": "noun"
+  },
+  {
+    "id": "adj-froid",
+    "fr": "froid",
+    "frFeminine": "froide",
+    "frForms": ["froid", "froide", "froids", "froides"],
+    "pl": ["zimno", "zimny"],
+    "plForms": ["zimno", "zimny", "zimna", "zimne"],
+    "pos": "adjective"
+  },
+  {
+    "id": "adj-chaud",
+    "fr": "chaud",
+    "frFeminine": "chaude",
+    "frForms": ["chaud", "chaude", "chauds", "chaudes"],
+    "pl": ["ciepło", "gorąco", "ciepły"],
+    "plForms": ["ciepło", "gorąco", "ciepły", "ciepła", "ciepłe"],
+    "pos": "adjective"
+  },
+  {
+    "id": "choose-choisir",
+    "fr": "choisir",
+    "frForms": ["choisir", "choisis", "choisit", "choisissons", "choisissez", "choisissent", "choisirai", "choisiras", "choisira", "choisirons", "choisirez", "choisiront", "choisirais", "choisirait", "choisirions", "choisiriez", "choisiraient", "choisissais", "choisissait", "choisissions", "choisissiez", "choisissaient"],
+    "pl": ["wybierać", "wybrać"],
+    "plForms": ["wybierać", "wybrać", "wybieram", "wybierasz", "wybiera", "wybieramy", "wybieracie", "wybierają", "wybiorę", "wybierze", "wybierzemy"],
+    "pos": "verb"
+  },
+  {
+    "id": "sell-vendre",
+    "fr": "vendre",
+    "frForms": ["vendre", "vends", "vend", "vendons", "vendez", "vendent", "vendu", "vendrai", "vendras", "vendra", "vendrons", "vendrez", "vendront", "vendrais", "vendrait", "vendrions", "vendriez", "vendraient", "vendais", "vendait", "vendions", "vendiez", "vendaient"],
+    "pl": ["sprzedawać", "sprzedać"],
+    "plForms": ["sprzedawać", "sprzedać", "sprzedaję", "sprzedajesz", "sprzedaje", "sprzedajemy", "sprzedajecie", "sprzedają", "sprzedam", "sprzedasz", "sprzeda", "sprzedamy", "sprzedacie", "sprzedadzą"],
+    "pos": "verb"
+  },
+  {
+    "id": "wait-attendre",
+    "fr": "attendre",
+    "frForms": ["attends", "attend", "attendons", "attendez", "attendent", "attendu", "attendrai", "attendras", "attendra", "attendrons", "attendrez", "attendront", "attendrais", "attendrait", "attendrions", "attendriez", "attendraient", "attendais", "attendait", "attendions", "attendiez", "attendaient"],
+    "pl": ["czekać"],
+    "plForms": ["czekać", "czekam", "czekasz", "czeka", "czekamy", "czekacie", "czekają", "poczekam", "poczeka", "poczekamy"],
+    "pos": "verb"
+  },
+  {
+    "id": "buy-acheter",
+    "fr": "acheter",
+    "frForms": ["acheter", "achète", "achètes", "achetons", "achetez", "achètent", "acheté", "achèterai", "achèteras", "achètera", "achèterons", "achèterez", "achèteront", "achèterais", "achèterait", "achèterions", "achèteriez", "achèteraient", "achetais", "achetait", "achetions", "achetiez", "achetaient"],
+    "pl": ["kupować", "kupić"],
+    "plForms": ["kupować", "kupić", "kupuję", "kupujesz", "kupuje", "kupujemy", "kupujecie", "kupują", "kupię", "kupisz", "kupi", "kupimy", "kupicie", "kupią"],
+    "pos": "verb"
+  },
+  {
+    "id": "organize-organiser",
+    "fr": "organiser",
+    "frForms": ["organiser", "organise", "organises", "organisons", "organisez", "organisent", "organisé", "organiserai", "organiseras", "organisera", "organiserons", "organiserez", "organiseront", "organiserais", "organiserait", "organiserions", "organiseriez", "organiseraient", "organisais", "organisait", "organisions", "organisiez", "organisaient"],
+    "pl": ["organizować", "zorganizować"],
+    "plForms": ["organizować", "zorganizować", "organizuję", "organizujesz", "organizuje", "organizujemy", "organizujecie", "organizują", "zorganizuję", "zorganizuje"],
+    "pos": "verb"
+  },
+  {
+    "id": "call-telephoner",
+    "fr": "téléphoner",
+    "frForms": ["téléphoner", "téléphone", "téléphones", "téléphonons", "téléphonez", "téléphonent", "téléphoné", "téléphonerai", "téléphoneras", "téléphonera", "téléphoneront", "téléphonerais", "téléphonait", "téléphonions", "téléphoniez", "téléphonaient"],
+    "pl": ["dzwonić", "telefonować"],
+    "plForms": ["dzwonić", "telefonować", "dzwonię", "dzwonisz", "dzwoni", "dzwonimy", "dzwonicie", "dzwonią"],
+    "pos": "verb"
+  },
+  {
+    "id": "write-ecrire",
+    "fr": "écrire",
+    "frForms": ["écrire", "écris", "écrit", "écrivons", "écrivez", "écrivent", "écrirai", "écriras", "écrira", "écrirons", "écrirez", "écriront", "écrirais", "écrirait", "écririons", "écririez", "écriraient", "écrivais", "écrivait", "écrivions", "écriviez", "écrivaient"],
+    "pl": ["pisać", "napisać"],
+    "plForms": ["pisać", "napisać", "piszę", "piszesz", "pisze", "piszemy", "piszecie", "piszą", "napiszę", "napisze"],
+    "pos": "verb"
+  },
+  {
+    "id": "give-donner",
+    "fr": "donner",
+    "frForms": ["donner", "donne", "donnes", "donnons", "donnez", "donnent", "donné", "donnerai", "donneras", "donnera", "donnerons", "donnerez", "donneront", "donnerais", "donnerait", "donnerions", "donneriez", "donneraient", "donnais", "donnait", "donnions", "donniez", "donnaient"],
+    "pl": ["dawać", "dać"],
+    "plForms": ["dawać", "dać", "daję", "dajesz", "daje", "dajemy", "dajecie", "dają", "dam", "dasz", "da", "damy", "dacie", "dadzą"],
+    "pos": "verb"
+  },
+  {
+    "id": "answer-repondre",
+    "fr": "répondre",
+    "frForms": ["répondre", "réponds", "répond", "répondons", "répondez", "répondent", "répondu", "répondrai", "répondras", "répondra", "répondrons", "répondrez", "répondront", "répondrais", "répondrait", "répondrions", "répondriez", "répondraient", "répondais", "répondait", "répondions", "répondiez", "répondaient"],
+    "pl": ["odpowiadać", "odpowiedzieć"],
+    "plForms": ["odpowiadać", "odpowiedzieć", "odpowiadam", "odpowiadasz", "odpowiada", "odpowiadamy", "odpowiadacie", "odpowiadają", "odpowiem", "odpowie", "odpowiemy"],
+    "pos": "verb"
+  },
+  {
+    "id": "leave-partir",
+    "fr": "partir",
+    "frForms": ["partir", "pars", "part", "partons", "partez", "partent", "parti", "partie", "partis", "parties", "partirai", "partiras", "partira", "partirons", "partirez", "partiront", "partirais", "partirait", "partirions", "partiriez", "partiraient", "partais", "partait", "partions", "partiez", "partaient"],
+    "pl": ["wyjeżdżać", "odchodzić", "wyjechać"],
+    "plForms": ["wyjeżdżać", "odchodzić", "wyjechać", "wyjeżdżam", "wyjeżdżasz", "wyjeżdża", "wyjeżdżamy", "wyjeżdżacie", "wyjeżdżają", "wyjadę", "wyjedzie"],
+    "pos": "verb"
+  },
+  {
+    "id": "arrive-arriver",
+    "fr": "arriver",
+    "frForms": ["arriver", "arrive", "arrives", "arrivons", "arrivez", "arrivent", "arrivé", "arrivée", "arrivés", "arrivées", "arriverai", "arriveras", "arrivera", "arriverons", "arriverez", "arriveront", "arriverais", "arriverait", "arriverions", "arriveriez", "arriveraient", "arrivais", "arrivait", "arrivions", "arriviez", "arrivaient"],
+    "pl": ["przyjeżdżać", "docierać", "przyjechać"],
+    "plForms": ["przyjeżdżać", "docierać", "przyjechać", "przyjeżdżam", "przyjeżdżasz", "przyjeżdża", "przyjeżdżamy", "przyjeżdżacie", "przyjeżdżają", "przyjadę", "przyjedzie"],
+    "pos": "verb"
+  },
+  {
+    "id": "noun-amour",
+    "fr": "amour",
+    "frForms": ["amour", "amours"],
+    "pl": ["miłość"],
+    "plForms": ["miłość", "miłości"],
+    "pos": "noun"
+  },
+  {
+    "id": "noun-argent",
+    "fr": "argent",
+    "frForms": ["argent"],
+    "pl": ["pieniądze"],
+    "plForms": ["pieniądze", "pieniędzy", "pieniądz"],
+    "pos": "noun"
+  },
+  {
+    "id": "noun-pizza",
+    "fr": "pizza",
+    "frForms": ["pizza", "pizzas"],
+    "pl": ["pizza"],
+    "plForms": ["pizza", "pizzę", "pizzy"],
+    "pos": "noun"
+  },
+  {
+    "id": "noun-film",
+    "fr": "film",
+    "frForms": ["film", "films"],
+    "pl": ["film"],
+    "plForms": ["film", "filmu", "filmem"],
+    "pos": "noun"
+  },
+  {
+    "id": "noun-cadeau",
+    "fr": "cadeau",
+    "frForms": ["cadeau", "cadeaux"],
+    "pl": ["prezent"],
+    "plForms": ["prezent", "prezenty", "prezentu", "prezentem"],
+    "pos": "noun"
+  },
+  {
+    "id": "adj-calme",
+    "fr": "calme",
+    "frForms": ["calme", "calmes"],
+    "pl": ["spokojny"],
+    "plForms": ["spokojny", "spokojna", "spokojne", "spokojni"],
+    "pos": "adjective"
+  },
+  {
+    "id": "already-deja",
+    "fr": "déjà",
+    "frForms": ["déjà", "Déjà"],
+    "pl": ["już"],
+    "plForms": ["już"],
+    "pos": "adverb"
+  },
+  {
+    "id": "verb-perdre",
+    "fr": "perdre",
+    "frForms": ["perdre", "perdu", "perdue", "perdus", "perdues", "perdais", "perdait", "perdions", "perdiez", "perdaient"],
+    "pl": ["zgubić", "stracić"],
+    "plForms": ["zgubić", "stracić", "zgubiłem", "zgubiła", "zgubiliśmy", "zgubili", "straciłem", "straciła"],
+    "pos": "verb"
+  },
+  {
+    "id": "noun-cle",
+    "fr": "clé",
+    "frForms": ["clé", "clés", "clef", "clefs"],
+    "pl": ["klucz"],
+    "plForms": ["klucz", "klucze", "klucza", "kluczy", "kluczem"],
+    "pos": "noun",
+    "gender": "f"
+  },
+  {
+    "id": "noun-diplome",
+    "fr": "diplôme",
+    "frForms": ["diplôme", "diplômes"],
+    "pl": ["dyplom"],
+    "plForms": ["dyplom", "dyplomy", "dyplomu", "dyplomem"],
+    "pos": "noun",
+    "gender": "m"
+  },
+  {
+    "id": "verb-trouver",
+    "fr": "trouver",
+    "frForms": ["trouver", "trouvé", "trouvée", "trouvés", "trouvées", "trouverai", "trouveras", "trouvera", "trouverons", "trouverez", "trouveront"],
+    "pl": ["znaleźć"],
+    "plForms": ["znaleźć", "znajdę", "znajdziesz", "znajdzie", "znajdziemy", "znajdziecie", "znajdą", "znalazłem", "znalazła", "znalazłam", "znalazł"],
+    "pos": "verb"
+  },
+  {
+    "id": "noun-travail",
+    "fr": "travail",
+    "frForms": ["travail", "travaux"],
+    "pl": ["praca"],
+    "plForms": ["praca", "pracę", "pracy", "pracą", "robotę", "robota"],
+    "pos": "noun",
+    "gender": "m"
+  },
+  {
+    "id": "verb-regretter",
+    "fr": "regretter",
+    "frForms": ["regretter", "regrette", "regrettes", "regrettons", "regrettez", "regrettent", "regretté", "regrettais", "regrettait", "regretterais", "regretterait"],
+    "pl": ["żałować"],
+    "plForms": ["żałować", "żałuję", "żałujesz", "żałuje", "żałujemy", "żałujecie", "żałują", "żałowałem", "żałowała"],
+    "pos": "verb"
+  },
+  {
+    "id": "verb-visiter",
+    "fr": "visiter",
+    "frForms": ["visiter", "visite", "visites", "visitons", "visitez", "visitent", "visité", "visités", "visiterai", "visiteras", "visiterions", "visiteriez", "visiterais", "visiterait"],
+    "pl": ["zwiedzić", "odwiedzić"],
+    "plForms": ["zwiedzić", "odwiedzić", "zwiedzam", "zwiedzasz", "zwiedza", "zwiedzamy", "zwiedzacie", "zwiedzają", "odwiedzam", "odwiedzasz", "zwiedziłem", "zwiedziła", "zwiedził", "odwiedziłem", "odwiedziła"],
+    "pos": "verb"
+  },
+  {
+    "id": "phrase-il-faut-que",
+    "fr": "il faut que",
+    "frForms": ["il faut que", "Il faut que"],
+    "pl": ["trzeba", "muszę", "musisz", "musi", "musimy", "musicie", "muszą"],
+    "plForms": ["trzeba", "muszę", "musisz", "musi", "musimy", "musicie", "muszą", "jest konieczne aby", "jest konieczne żeby"],
+    "pos": "phrase"
+  },
+  {
+    "id": "phrase-avoir-peur-que",
+    "fr": "avoir peur que",
+    "frForms": ["avoir peur que", "a peur que", "ai peur que", "as peur que", "avons peur que", "avez peur que", "ont peur que"],
+    "pl": ["bać się że"],
+    "plForms": ["boję się że", "boisz się że", "boi się że", "boimy się że", "boicie się że", "boją się że", "bać się że"],
+    "pos": "phrase"
+  },
+  {
+    "id": "prep-par",
+    "fr": "par",
+    "frForms": ["par"],
+    "pl": ["przez"],
+    "plForms": ["przez"],
+    "pos": "preposition"
+  },
+  {
+    "id": "verb-lire",
+    "fr": "lire",
+    "frForms": ["lire", "lu", "lus", "lue", "lues", "lit", "lisons", "lisez", "lisent", "lisais", "lisait", "lisaient", "lisant"],
+    "pl": ["czytać"],
+    "plForms": ["czytać", "czyta", "czytają", "czytam", "czytasz", "czytamy", "czytacie", "czytałem", "czytała", "czytane", "czytana", "czytany"],
+    "pos": "verb"
+  },
+  {
+    "id": "verb-construire",
+    "fr": "construire",
+    "frForms": ["construire", "construit", "construite", "construits", "construites", "construisenet", "construisait", "construisaient"],
+    "pl": ["budować", "zbudować"],
+    "plForms": ["budować", "zbudować", "buduje", "budują", "zbudowane", "zbudowany", "zbudowana", "zbudowano"],
+    "pos": "verb"
+  },
+  {
+    "id": "verb-dire",
+    "fr": "dire",
+    "frForms": ["dire", "dit", "dits", "dites", "disons", "disent", "disais", "disait", "disaient"],
+    "pl": ["mówić", "powiedzieć"],
+    "plForms": ["mówić", "powiedzieć", "mówi", "mówią", "powiedział", "powiedziała"],
+    "pos": "verb"
+  },
+  {
+    "id": "noun-maison",
+    "fr": "maison",
+    "frForms": ["maison", "maisons"],
+    "pl": ["dom"],
+    "plForms": ["dom", "domy", "domu", "domem"],
+    "pos": "noun",
+    "gender": "f"
+  },
+  {
+    "id": "phrase-grace-a",
+    "fr": "grâce à",
+    "frForms": ["grâce à", "Grâce à"],
+    "pl": ["dzięki"],
+    "plForms": ["dzięki"],
+    "pos": "phrase"
+  },
+  {
+    "id": "phrase-a-cause-de",
+    "fr": "à cause de",
+    "frForms": ["à cause de", "À cause de"],
+    "pl": ["z powodu"],
+    "plForms": ["z powodu"],
+    "pos": "phrase"
+  },
+  {
+    "id": "conjun-donc",
+    "fr": "donc",
+    "frForms": ["donc"],
+    "pl": ["więc", "zatem"],
+    "plForms": ["więc", "zatem"],
+    "pos": "conjunction"
+  },
+  {
+    "id": "phrase-pour-que",
+    "fr": "pour que",
+    "frForms": ["pour que", "Pour que"],
+    "pl": ["aby", "żeby"],
+    "plForms": ["aby", "żeby"],
+    "pos": "conjunction"
+  },
+  {
+    "id": "conjun-bien-que",
+    "fr": "bien que",
+    "frForms": ["bien que", "Bien que"],
+    "pl": ["chociaż", "mimo że"],
+    "plForms": ["chociaż", "mimo że"],
+    "pos": "conjunction"
+  },
+  {
+    "id": "phrase-tout-en",
+    "fr": "tout en",
+    "frForms": ["tout en", "Tout en"],
+    "pl": ["zarazem", "podczas gdy", "jednocześnie"],
+    "plForms": ["zarazem", "podczas gdy", "jednocześnie"],
+    "pos": "phrase"
+  },
+  {
+    "id": "phrase-apres-avoir",
+    "fr": "après avoir",
+    "frForms": ["après avoir", "Après avoir"],
+    "pl": ["po"],
+    "plForms": ["po"],
+    "pos": "phrase"
+  },
+  {
+    "id": "phrase-apres-etre",
+    "fr": "après être",
+    "frForms": ["après être", "Après être"],
+    "pl": ["po"],
+    "plForms": ["po"],
+    "pos": "phrase"
+  },
+  {
+    "id": "adj-fatigue",
+    "fr": "fatigué",
+    "frFeminine": "fatiguée",
+    "frForms": ["fatigué", "fatiguée", "fatigués", "fatiguées"],
+    "pl": ["zmęczony"],
+    "plForms": ["zmęczony", "zmęczona", "zmęczeni", "zmęczone"],
+    "pos": "adjective"
+  }
+]

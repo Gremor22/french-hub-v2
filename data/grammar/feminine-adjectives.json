@@ -1,0 +1,57 @@
+{
+  "id": "feminine-adjectives",
+  "level": "A1",
+  "order": 106,
+  "status": "planned",
+  "prerequisites": ["subject-pronouns", "etre", "avoir"],
+  "titlePl": "Rodzaj żeński przymiotników",
+  "titleFr": "Le féminin des adjectifs",
+  "shortDescription": "Uzgadnianie przymiotników w rodzaju żeńskim.",
+  "descriptionPl": "Przymiotniki w języku francuskim zmieniają swoją formę (rodzaj i liczbę) w zależności od rzeczownika, który określają.",
+  "learningGoals": [
+    "Rozumiem, że przymiotniki we francuskim uzgadniają się z rodzajem rzeczownika.",
+    "Wiem, jak utworzyć rodzaj żeński przymiotnika przez dodanie końcówki -e.",
+    "Wiem, że przymiotniki kończące się już na -e w rodzaju męskim nie zmieniają formy."
+  ],
+  "lessonSteps": ["lesson"],
+  "exerciseFlow": ["lesson", "recognition", "guided", "production", "checkpoint", "summary"],
+  "masteryCriteria": {
+    "requiredCorrectRate": 0.85,
+    "priorityWeakTagThreshold": 3
+  },
+  "lesson": {
+    "sections": [
+      {
+        "titlePl": "Tworzenie rodzaju żeńskiego",
+        "contentPl": "Zasadą ogólną jest dodanie końcówki -e do przymiotnika w rodzaju męskim:\n- intelligent -> intelligente\n- grand -> grande\n- petit -> petite"
+      },
+      {
+        "titlePl": "Przymiotniki zakończone na -e",
+        "contentPl": "Przymiotniki, które w formie męskiej kończą się już na literę -e, mają identyczną formę w rodzaju żeńskim:\n- aimable -> aimable\n- jeune -> jeune"
+      }
+    ],
+    "examples": [
+      { "fr": "un étudiant intelligent / une étudiante intelligente", "pl": "inteligentny student / inteligentna studentka", "notePl": "Dodajemy -e." },
+      { "fr": "il est grand / elle est grande", "pl": "on jest wysoki / ona jest wysoka", "notePl": "Dodajemy -e." },
+      { "fr": "un ami aimable / une amie aimable", "pl": "sympatyczny przyjaciel / sympatyczna przyjaciółka", "notePl": "Brak zmian (kończy się na -e)." }
+    ],
+    "warnings": [
+      {
+        "id": "fem-adj-warn",
+        "textPl": "Zawsze sprawdzaj rodzaj rzeczownika, zanim dobierzesz formę przymiotnika."
+      }
+    ]
+  },
+  "rules": [
+    {
+      "id": "feminine-e",
+      "titlePl": "Dodanie -e",
+      "explanationPl": "Dodaj -e, aby utworzyć rodzaj żeński przymiotnika (chyba że już kończy się na -e)."
+    }
+  ],
+  "mastery": {
+    "requiredCorrectRate": 0.85,
+    "requiredCheckpointRate": 0.8,
+    "requiredDifferentDays": 2
+  }
+}

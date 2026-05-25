@@ -1,0 +1,58 @@
+{
+  "id": "aller",
+  "level": "A1",
+  "order": 201,
+  "status": "planned",
+  "prerequisites": ["subject-pronouns", "etre", "avoir"],
+  "titlePl": "Aller",
+  "titleFr": "Le verbe aller",
+  "shortDescription": "Czasownik iść/jechać oraz kierunki.",
+  "descriptionPl": "Aller to czasownik oznaczający „iść” lub „jechać”. Jest nieregularny i bardzo często używany do mówienia o przemieszczaniu się.",
+  "learningGoals": [
+    "Znam odmianę czasownika aller w czasie teraźniejszym.",
+    "Wiem, jak łączyć aller z przyimkami określającymi cel podróży (à, au, en, aux).",
+    "Rozumiem, jak pytać o samopoczucie przy użyciu aller (np. Comment ça va?)."
+  ],
+  "lessonSteps": ["lesson"],
+  "exerciseFlow": ["lesson", "recognition", "guided", "production", "checkpoint", "summary"],
+  "masteryCriteria": {
+    "requiredCorrectRate": 0.85,
+    "priorityWeakTagThreshold": 3
+  },
+  "lesson": {
+    "sections": [
+      {
+        "titlePl": "Odmiana czasownika aller",
+        "contentPl": "Czasownik aller jest całkowicie nieregularny:\n- je vais (ja idę/jadę)\n- tu vas (ty idziesz/jedziesz)\n- il/elle/on va (on/ona/my idzie/jedzie)\n- nous allons (my idziemy/jedziemy)\n- vous allez (wy idziecie/jedziecie / Pan/Pani jedzie)\n- ils/elles vont (oni/one idą/jadą)"
+      },
+      {
+        "titlePl": "Przyimki kierunku",
+        "contentPl": "Gdy mówimy dokąd idziemy lub jedziemy, po aller używamy przyimka à łączącego się z rodzajnikiem:\n- à + le = au, np. Je vais au cinéma (Idę do kina).\n- à + la = à la, np. Je vais à la bibliothèque (Idę do biblioteki).\n- à + l' = à l', np. Je vais à l'école (Idę do szkoły).\n- à + les = aux, np. Je vais aux États-Unis (Jadę do Stanów Zjednoczonych).\n- Przed państwami rodzaju żeńskiego używamy en, np. Je vais en France (Jadę do Francji)."
+      }
+    ],
+    "examples": [
+      { "fr": "Je vais à Paris.", "pl": "Jadę do Paryża.", "notePl": "à przed nazwą miasta." },
+      { "fr": "Nous allons au restaurant.", "pl": "Idziemy do restauracji.", "notePl": "au = à + le." },
+      { "fr": "Ils vont en Pologne.", "pl": "Oni jadą do Polski.", "notePl": "en przed państwem rodzaju żeńskiego." },
+      { "fr": "Comment vas-tu?", "pl": "Jak się masz?", "notePl": "Dosłownie: jak idziesz?" }
+    ],
+    "warnings": [
+      {
+        "id": "aller-irregular-vont",
+        "textPl": "Uważaj na formę dla ils/elles: ils vont (nie: ils allent)."
+      }
+    ]
+  },
+  "rules": [
+    {
+      "id": "aller-conjugation",
+      "titlePl": "Odmiana aller",
+      "explanationPl": "vais, vas, va, allons, allez, vont."
+    },
+    {
+      "id": "aller-prepositions",
+      "titlePl": "Przyimki po aller",
+      "explanationPl": "à przed miastami, au/aux/en przed krajami."
+    }
+  ]
+}

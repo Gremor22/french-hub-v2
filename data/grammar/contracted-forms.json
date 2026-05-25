@@ -1,0 +1,107 @@
+{
+  "id": "contracted-forms",
+  "level": "A1",
+  "order": 11,
+  "status": "active",
+  "prerequisites": [
+    "subject-pronouns",
+    "etre",
+    "avoir",
+    "simple-sentence",
+    "er-verbs-present",
+    "negation-ne-pas",
+    "simple-questions",
+    "indefinite-articles",
+    "definite-articles",
+    "partitive-articles"
+  ],
+  "titlePl": "Formy ściągnięte: au / aux / du / des",
+  "titleFr": "Les articles contractés : au / aux / du / des",
+  "shortDescription": "Łączenie à oraz de z rodzajnikami określonymi le i les.",
+  "descriptionPl": "Uczysz się, kiedy à/de łączy się z le/les, a kiedy forma à la, à l’, de la lub de l’ pozostaje bez ściągnięcia.",
+  "learningGoals": [
+    "Rozpoznaję au, aux, du i des jako formy ściągnięte.",
+    "Łączę à + le w au oraz à + les w aux.",
+    "Łączę de + le w du oraz de + les w des.",
+    "Wiem, że à la, à l’, de la i de l’ nie ściągają się dalej.",
+    "Odróżniam du/des w tej lekcji od rodzajników cząstkowych."
+  ],
+  "lessonSteps": ["lesson"],
+  "exerciseFlow": ["lesson", "recognition", "guided", "production", "checkpoint", "summary"],
+  "masteryCriteria": {
+    "requiredCorrectRate": 0.85,
+    "requiredCheckpointRate": 0.8,
+    "priorityWeakTagThreshold": 3,
+    "maximumSeriousErrorCounts": {
+      "contracted_a_le_required": 2,
+      "contracted_a_les_required": 2,
+      "contracted_de_le_required": 2,
+      "contracted_de_les_required": 2,
+      "contracted_wrong_gender": 2,
+      "contracted_wrong_number": 2,
+      "contracted_no_contraction_with_la": 2,
+      "contracted_no_contraction_with_l": 2
+    }
+  },
+  "lesson": {
+    "sections": [
+      {
+        "titlePl": "Co to jest forma ściągnięta?",
+        "contentPl": "Niektóre połączenia przyimka i rodzajnika określonego zlewają się w jedno słowo. W tym module ćwiczysz tylko połączenia à/de z le, la, l’ i les."
+      },
+      {
+        "titlePl": "Połączenia z à",
+        "contentPl": "À + le daje au, a à + les daje aux. Z la oraz l’ nie robimy nowego słowa: à la maison i à l’école pozostają bez zmian."
+      },
+      {
+        "titlePl": "Połączenia z de",
+        "contentPl": "De + le daje du, a de + les daje des. Z la oraz l’ nie robimy nowego słowa: de la maison i de l’école pozostają bez zmian."
+      },
+      {
+        "titlePl": "Ważne rozróżnienie",
+        "contentPl": "W tej lekcji du i des wynikają z połączenia de + le lub de + les, np. du cinéma i des toilettes. W poprzedniej lekcji du café i des fruits oznaczały nieokreśloną ilość."
+      },
+      {
+        "titlePl": "Najczęstsze błędy",
+        "contentPl": "Nie pisz à le ani de le. Nie używaj au lub du przed rzeczownikiem żeńskim, takim jak maison. Przed école zachowaj formy à l’ i de l’."
+      }
+    ],
+    "examples": [
+      { "fr": "Je vais au cinéma.", "pl": "Idę do kina.", "notePl": "À + le cinéma = au cinéma." },
+      { "fr": "Je vais à la maison.", "pl": "Idę do domu.", "notePl": "À + la pozostaje à la." },
+      { "fr": "Je vais à l’école.", "pl": "Idę do szkoły.", "notePl": "À + l’ pozostaje à l’." },
+      { "fr": "Je vais aux toilettes.", "pl": "Idę do toalety.", "notePl": "À + les = aux." },
+      { "fr": "Je viens du cinéma.", "pl": "Wracam z kina.", "notePl": "De + le cinéma = du cinéma." },
+      { "fr": "Je viens de la maison.", "pl": "Wracam z domu.", "notePl": "De + la pozostaje de la." },
+      { "fr": "Je viens de l’école.", "pl": "Wracam ze szkoły.", "notePl": "De + l’ pozostaje de l’." },
+      { "fr": "Je viens des toilettes.", "pl": "Wracam z toalety.", "notePl": "De + les = des." }
+    ],
+    "warnings": [
+      {
+        "id": "contracted-not-partitive",
+        "textPl": "W tym module du/des oznacza połączenie z rodzajnikiem określonym: du cinéma = de + le cinéma, des toilettes = de + les toilettes. Nie oceniamy tu rodzajników cząstkowych."
+      },
+      {
+        "id": "contracted-controlled-frames",
+        "textPl": "Zdania z Je vais i Je viens są gotowymi ramami do ćwiczenia form ściągniętych. Odmiana tych czasowników nie jest celem tego modułu."
+      }
+    ]
+  },
+  "rules": [
+    {
+      "id": "contracted-a-basic",
+      "titlePl": "À + rodzajnik określony",
+      "explanationPl": "à + le = au; à + les = aux; à la i à l’ pozostają bez ściągnięcia."
+    },
+    {
+      "id": "contracted-de-basic",
+      "titlePl": "De + rodzajnik określony",
+      "explanationPl": "de + le = du; de + les = des; de la i de l’ pozostają bez ściągnięcia."
+    }
+  ],
+  "mastery": {
+    "requiredCorrectRate": 0.85,
+    "requiredCheckpointRate": 0.8,
+    "requiredDifferentDays": 2
+  }
+}

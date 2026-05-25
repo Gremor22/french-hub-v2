@@ -1,0 +1,728 @@
+[
+  {
+    "id": "subject-pronouns-rec-001",
+    "moduleId": "subject-pronouns",
+    "phase": "recognition",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "promptPl": "Co znaczy „je”?",
+    "instructionPl": "Wybierz poprawne tłumaczenie.",
+    "miniRulePl": "je znaczy ja i zwykle stoi przed czasownikiem.",
+    "targetGrammar": [
+      "subject-pronouns"
+    ],
+    "requires": [],
+    "options": [
+      "ja",
+      "ty",
+      "on",
+      "ona"
+    ],
+    "expectedAnswer": "ja",
+    "acceptedAnswers": [
+      "ja"
+    ],
+    "feedbackCorrectPl": "Dobrze. je = ja.",
+    "feedbackWrongPl": "Nie. je znaczy ja.",
+    "errorTags": [
+      "je-meaning"
+    ],
+    "correctAnswer": "ja",
+    "preAttemptHintPl": "Przypomnij sobie tabelę zaimków i wybierz znaczenie.",
+    "postAttemptExplanationPl": "je znaczy ja i zwykle stoi przed czasownikiem.",
+    "teachingNotePl": "je znaczy ja i zwykle stoi przed czasownikiem.",
+    "errorFocus": [
+      "je-meaning",
+      "subject-pronouns"
+    ]
+  },
+  {
+    "id": "subject-pronouns-rec-002",
+    "moduleId": "subject-pronouns",
+    "phase": "recognition",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "promptPl": "Co znaczy „tu”?",
+    "instructionPl": "Wybierz poprawne tłumaczenie.",
+    "miniRulePl": "tu znaczy ty.",
+    "targetGrammar": [
+      "subject-pronouns"
+    ],
+    "requires": [],
+    "options": [
+      "ja",
+      "ty",
+      "my",
+      "wy"
+    ],
+    "expectedAnswer": "ty",
+    "acceptedAnswers": [
+      "ty"
+    ],
+    "feedbackCorrectPl": "Dobrze. tu = ty.",
+    "feedbackWrongPl": "Nie. tu znaczy ty.",
+    "errorTags": [
+      "tu-meaning"
+    ],
+    "correctAnswer": "ty",
+    "preAttemptHintPl": "Przypomnij sobie tabelę zaimków i wybierz znaczenie.",
+    "postAttemptExplanationPl": "tu znaczy ty.",
+    "teachingNotePl": "tu znaczy ty.",
+    "errorFocus": [
+      "tu-meaning",
+      "subject-pronouns"
+    ]
+  },
+  {
+    "id": "subject-pronouns-rec-003",
+    "moduleId": "subject-pronouns",
+    "phase": "recognition",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "promptPl": "Co znaczy „il”?",
+    "instructionPl": "Wybierz poprawne tłumaczenie.",
+    "miniRulePl": "il znaczy on.",
+    "targetGrammar": [
+      "subject-pronouns"
+    ],
+    "requires": [],
+    "options": [
+      "ona",
+      "on",
+      "oni",
+      "one"
+    ],
+    "expectedAnswer": "on",
+    "acceptedAnswers": [
+      "on"
+    ],
+    "feedbackCorrectPl": "Dobrze. il = on.",
+    "feedbackWrongPl": "Nie. il znaczy on.",
+    "errorTags": [
+      "il-meaning"
+    ],
+    "correctAnswer": "on",
+    "preAttemptHintPl": "Przypomnij sobie tabelę zaimków i wybierz znaczenie.",
+    "postAttemptExplanationPl": "il znaczy on.",
+    "teachingNotePl": "il znaczy on.",
+    "errorFocus": [
+      "il-meaning",
+      "subject-pronouns"
+    ]
+  },
+  {
+    "id": "subject-pronouns-rec-004",
+    "moduleId": "subject-pronouns",
+    "phase": "recognition",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "promptPl": "Co znaczy „elle”?",
+    "instructionPl": "Wybierz poprawne tłumaczenie.",
+    "miniRulePl": "elle znaczy ona.",
+    "targetGrammar": [
+      "subject-pronouns"
+    ],
+    "requires": [],
+    "options": [
+      "on",
+      "ona",
+      "oni",
+      "my"
+    ],
+    "expectedAnswer": "ona",
+    "acceptedAnswers": [
+      "ona"
+    ],
+    "feedbackCorrectPl": "Dobrze. elle = ona.",
+    "feedbackWrongPl": "Nie. elle znaczy ona.",
+    "errorTags": [
+      "elle-meaning"
+    ],
+    "correctAnswer": "ona",
+    "preAttemptHintPl": "Przypomnij sobie tabelę zaimków i wybierz znaczenie.",
+    "postAttemptExplanationPl": "elle znaczy ona.",
+    "teachingNotePl": "elle znaczy ona.",
+    "errorFocus": [
+      "elle-meaning",
+      "subject-pronouns"
+    ]
+  },
+  {
+    "id": "subject-pronouns-rec-005",
+    "moduleId": "subject-pronouns",
+    "phase": "recognition",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "promptPl": "Co może znaczyć „vous”?",
+    "instructionPl": "Wybierz najlepszą odpowiedź.",
+    "miniRulePl": "vous znaczy wy albo Pan/Pani/Państwo w formie grzecznościowej.",
+    "targetGrammar": [
+      "subject-pronouns"
+    ],
+    "requires": [],
+    "options": [
+      "ja",
+      "ty",
+      "wy / Pan / Pani / Państwo",
+      "one"
+    ],
+    "expectedAnswer": "wy / Pan / Pani / Państwo",
+    "acceptedAnswers": [
+      "wy / pan / pani / państwo",
+      "wy / pan / pani / panstwo",
+      "wy albo pan/pani/państwo"
+    ],
+    "feedbackCorrectPl": "Dobrze. vous może znaczyć wy albo Pan/Pani/Państwo.",
+    "feedbackWrongPl": "Nie. vous oznacza wy albo formę grzecznościową Pan/Pani/Państwo.",
+    "errorTags": [
+      "vous-meaning"
+    ],
+    "correctAnswer": "wy / Pan / Pani / Państwo",
+    "preAttemptHintPl": "Przypomnij sobie tabelę zaimków i wybierz znaczenie.",
+    "postAttemptExplanationPl": "vous znaczy wy albo Pan/Pani/Państwo w formie grzecznościowej.",
+    "teachingNotePl": "vous znaczy wy albo Pan/Pani/Państwo w formie grzecznościowej.",
+    "errorFocus": [
+      "vous-meaning",
+      "subject-pronouns"
+    ]
+  },
+  {
+    "id": "subject-pronouns-rec-006",
+    "moduleId": "subject-pronouns",
+    "phase": "recognition",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "promptPl": "Co może znaczyć „on”?",
+    "instructionPl": "Wybierz najlepszą odpowiedź.",
+    "miniRulePl": "on bardzo często znaczy my potocznie albo bezosobowe się.",
+    "targetGrammar": [
+      "subject-pronouns"
+    ],
+    "requires": [],
+    "options": [
+      "ty",
+      "my potocznie / się",
+      "one",
+      "Pan/Pani"
+    ],
+    "expectedAnswer": "my potocznie / się",
+    "acceptedAnswers": [
+      "my potocznie / się",
+      "my potocznie / sie",
+      "my / się",
+      "my / sie"
+    ],
+    "feedbackCorrectPl": "Dobrze. on może znaczyć my potocznie albo się.",
+    "feedbackWrongPl": "Nie. on może znaczyć my potocznie albo się.",
+    "errorTags": [
+      "on-meaning"
+    ],
+    "correctAnswer": "my potocznie / się",
+    "preAttemptHintPl": "Przypomnij sobie tabelę zaimków i wybierz znaczenie.",
+    "postAttemptExplanationPl": "on bardzo często znaczy my potocznie albo bezosobowe się.",
+    "teachingNotePl": "on bardzo często znaczy my potocznie albo bezosobowe się.",
+    "errorFocus": [
+      "on-meaning",
+      "subject-pronouns"
+    ]
+  },
+  {
+    "id": "subject-pronouns-rec-007",
+    "moduleId": "subject-pronouns",
+    "phase": "recognition",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "promptPl": "Które zdanie pokazuje elizję „je”?",
+    "instructionPl": "Wybierz formę z poprawnym skróceniem.",
+    "miniRulePl": "Je skraca się do j' przed samogłoską lub h niemym.",
+    "targetGrammar": [
+      "je-elision"
+    ],
+    "requires": [
+      "je-elision"
+    ],
+    "options": [
+      "Je aime la France.",
+      "J'aime la France.",
+      "Tu aime la France.",
+      "Il aime la France."
+    ],
+    "expectedAnswer": "J'aime la France.",
+    "acceptedAnswers": [
+      "J'aime la France.",
+      "J’aime la France."
+    ],
+    "feedbackCorrectPl": "Dobrze. Przed aime piszemy J'aime.",
+    "feedbackWrongPl": "Nie. Przed aime używamy J'aime.",
+    "errorTags": [
+      "je-elision"
+    ],
+    "correctAnswer": "J'aime la France.",
+    "preAttemptHintPl": "Przypomnij sobie tabelę zaimków i wybierz znaczenie.",
+    "postAttemptExplanationPl": "Je skraca się do j' przed samogłoską lub h niemym.",
+    "teachingNotePl": "Je skraca się do j' przed samogłoską lub h niemym.",
+    "errorFocus": [
+      "je-elision"
+    ]
+  },
+  {
+    "id": "subject-pronouns-guided-001",
+    "moduleId": "subject-pronouns",
+    "phase": "guided",
+    "type": "short_answer",
+    "difficulty": 2,
+    "promptPl": "Uzupełnij: ___ parle français. / Ja mówię po francusku.",
+    "instructionPl": "Wpisz brakujący zaimek.",
+    "miniRulePl": "ja = je. Zaimek stoi przed czasownikiem.",
+    "targetGrammar": [
+      "subject-pronouns"
+    ],
+    "requires": [],
+    "options": [],
+    "expectedAnswer": "je",
+    "acceptedAnswers": [
+      "je"
+    ],
+    "feedbackCorrectPl": "Dobrze. Je parle français.",
+    "feedbackWrongPl": "Nie. Ja mówię to Je parle.",
+    "errorTags": [
+      "je-meaning"
+    ],
+    "correctAnswer": "je",
+    "preAttemptHintPl": "Wpisz tylko brakującą formę wskazaną przez lukę.",
+    "postAttemptExplanationPl": "ja = je. Zaimek stoi przed czasownikiem.",
+    "teachingNotePl": "ja = je. Zaimek stoi przed czasownikiem.",
+    "errorFocus": [
+      "je-meaning",
+      "subject-pronouns"
+    ],
+    "grammarTargets": [
+      "je"
+    ]
+  },
+  {
+    "id": "subject-pronouns-guided-002",
+    "moduleId": "subject-pronouns",
+    "phase": "guided",
+    "type": "short_answer",
+    "difficulty": 2,
+    "promptPl": "Uzupełnij: ___ parles français. / Ty mówisz po francusku.",
+    "instructionPl": "Wpisz brakujący zaimek.",
+    "miniRulePl": "ty = tu. Tu stoi przed czasownikiem parles.",
+    "targetGrammar": [
+      "subject-pronouns"
+    ],
+    "requires": [],
+    "options": [],
+    "expectedAnswer": "tu",
+    "acceptedAnswers": [
+      "tu"
+    ],
+    "feedbackCorrectPl": "Dobrze. Tu parles français.",
+    "feedbackWrongPl": "Nie. Ty mówisz to Tu parles.",
+    "errorTags": [
+      "tu-meaning"
+    ],
+    "correctAnswer": "tu",
+    "preAttemptHintPl": "Wpisz tylko brakującą formę wskazaną przez lukę.",
+    "postAttemptExplanationPl": "ty = tu. Tu stoi przed czasownikiem parles.",
+    "teachingNotePl": "ty = tu. Tu stoi przed czasownikiem parles.",
+    "errorFocus": [
+      "tu-meaning",
+      "subject-pronouns"
+    ],
+    "grammarTargets": [
+      "tu"
+    ]
+  },
+  {
+    "id": "subject-pronouns-guided-003",
+    "moduleId": "subject-pronouns",
+    "phase": "guided",
+    "type": "short_answer",
+    "difficulty": 2,
+    "promptPl": "Uzupełnij: ___ aime la France. / Ja lubię Francję.",
+    "instructionPl": "Wpisz skróconą formę zaimka.",
+    "miniRulePl": "Je skraca się do J' przed aime.",
+    "targetGrammar": [
+      "je-elision"
+    ],
+    "requires": [
+      "je-elision"
+    ],
+    "options": [],
+    "expectedAnswer": "J'",
+    "acceptedAnswers": [
+      "j'",
+      "J'",
+      "j’",
+      "J’"
+    ],
+    "feedbackCorrectPl": "Dobrze. J'aime la France.",
+    "feedbackWrongPl": "Nie. Przed aime używamy J'.",
+    "errorTags": [
+      "je-elision"
+    ],
+    "correctAnswer": "J'",
+    "preAttemptHintPl": "Wpisz tylko brakującą formę wskazaną przez lukę.",
+    "postAttemptExplanationPl": "Je skraca się do J' przed aime.",
+    "teachingNotePl": "Je skraca się do J' przed aime.",
+    "errorFocus": [
+      "je-elision"
+    ],
+    "grammarTargets": [
+      "j'"
+    ]
+  },
+  {
+    "id": "subject-pronouns-guided-004",
+    "moduleId": "subject-pronouns",
+    "phase": "guided",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "promptPl": "Wybierz poprawną formę.",
+    "instructionPl": "Chodzi o zdanie: Lubię Francję.",
+    "miniRulePl": "Je przed aime skraca się do J'.",
+    "targetGrammar": [
+      "je-elision"
+    ],
+    "requires": [
+      "je-elision"
+    ],
+    "options": [
+      "Je aime la France.",
+      "J'aime la France."
+    ],
+    "expectedAnswer": "J'aime la France.",
+    "acceptedAnswers": [
+      "J'aime la France.",
+      "J’aime la France."
+    ],
+    "feedbackCorrectPl": "Dobrze. Poprawnie: J'aime la France.",
+    "feedbackWrongPl": "Nie. Przed aime piszemy J'aime.",
+    "errorTags": [
+      "je-elision"
+    ],
+    "correctAnswer": "J'aime la France.",
+    "preAttemptHintPl": "Wpisz tylko brakującą formę wskazaną przez lukę.",
+    "postAttemptExplanationPl": "Je przed aime skraca się do J'.",
+    "teachingNotePl": "Je przed aime skraca się do J'.",
+    "errorFocus": [
+      "je-elision"
+    ],
+    "grammarTargets": [
+      "j'"
+    ]
+  },
+  {
+    "id": "subject-pronouns-prod-001",
+    "moduleId": "subject-pronouns",
+    "phase": "production",
+    "type": "short_answer",
+    "difficulty": 4,
+    "promptPl": "Napisz po francusku: Ja mówię po francusku.",
+    "instructionPl": "Napisz całe zdanie.",
+    "miniRulePl": "Zaimek stoi przed czasownikiem: Je parle.",
+    "targetGrammar": [
+      "subject-pronouns"
+    ],
+    "requires": [],
+    "options": [],
+    "expectedAnswer": "Je parle français.",
+    "acceptedAnswers": [
+      "Je parle français",
+      "je parle français"
+    ],
+    "feedbackCorrectPl": "Dobrze. Je parle français.",
+    "feedbackWrongPl": "Nie. Poprawnie: Je parle français.",
+    "errorTags": [
+      "subject-pronoun-before-verb"
+    ],
+    "correctAnswer": "Je parle français.",
+    "preAttemptHintPl": "Napisz całe zdanie, używając poznanego zaimka.",
+    "postAttemptExplanationPl": "Zaimek stoi przed czasownikiem: Je parle.",
+    "teachingNotePl": "Zaimek stoi przed czasownikiem: Je parle.",
+    "errorFocus": [
+      "subject-pronoun-before-verb",
+      "subject-pronouns"
+    ],
+    "grammarTargets": [
+      "je"
+    ]
+  },
+  {
+    "id": "subject-pronouns-prod-002",
+    "moduleId": "subject-pronouns",
+    "phase": "production",
+    "type": "short_answer",
+    "difficulty": 4,
+    "promptPl": "Napisz po francusku: Ty mówisz po francusku.",
+    "instructionPl": "Napisz całe zdanie.",
+    "miniRulePl": "ty = tu. Forma z tu to Tu parles.",
+    "targetGrammar": [
+      "subject-pronouns"
+    ],
+    "requires": [],
+    "options": [],
+    "expectedAnswer": "Tu parles français.",
+    "acceptedAnswers": [
+      "Tu parles français",
+      "tu parles français"
+    ],
+    "feedbackCorrectPl": "Dobrze. Tu parles français.",
+    "feedbackWrongPl": "Nie. Poprawnie: Tu parles français.",
+    "errorTags": [
+      "tu-meaning"
+    ],
+    "correctAnswer": "Tu parles français.",
+    "preAttemptHintPl": "Napisz całe zdanie, używając poznanego zaimka.",
+    "postAttemptExplanationPl": "ty = tu. Forma z tu to Tu parles.",
+    "teachingNotePl": "ty = tu. Forma z tu to Tu parles.",
+    "errorFocus": [
+      "tu-meaning",
+      "subject-pronouns"
+    ],
+    "grammarTargets": [
+      "tu"
+    ]
+  },
+  {
+    "id": "subject-pronouns-prod-003",
+    "moduleId": "subject-pronouns",
+    "phase": "production",
+    "type": "short_answer",
+    "difficulty": 4,
+    "promptPl": "Napisz po francusku: On mówi po francusku.",
+    "instructionPl": "Napisz całe zdanie.",
+    "miniRulePl": "on = il. Il stoi przed czasownikiem parle.",
+    "targetGrammar": [
+      "subject-pronouns"
+    ],
+    "requires": [],
+    "options": [],
+    "expectedAnswer": "Il parle français.",
+    "acceptedAnswers": [
+      "Il parle français",
+      "il parle français"
+    ],
+    "feedbackCorrectPl": "Dobrze. Il parle français.",
+    "feedbackWrongPl": "Nie. Poprawnie: Il parle français.",
+    "errorTags": [
+      "il-meaning"
+    ],
+    "correctAnswer": "Il parle français.",
+    "preAttemptHintPl": "Napisz całe zdanie, używając poznanego zaimka.",
+    "postAttemptExplanationPl": "on = il. Il stoi przed czasownikiem parle.",
+    "teachingNotePl": "on = il. Il stoi przed czasownikiem parle.",
+    "errorFocus": [
+      "il-meaning",
+      "subject-pronouns"
+    ],
+    "grammarTargets": [
+      "il"
+    ]
+  },
+  {
+    "id": "subject-pronouns-prod-004",
+    "moduleId": "subject-pronouns",
+    "phase": "production",
+    "type": "short_answer",
+    "difficulty": 4,
+    "promptPl": "Napisz po francusku: Ona mówi po francusku.",
+    "instructionPl": "Napisz całe zdanie.",
+    "miniRulePl": "ona = elle. Elle stoi przed czasownikiem parle.",
+    "targetGrammar": [
+      "subject-pronouns"
+    ],
+    "requires": [],
+    "options": [],
+    "expectedAnswer": "Elle parle français.",
+    "acceptedAnswers": [
+      "Elle parle français",
+      "elle parle français"
+    ],
+    "feedbackCorrectPl": "Dobrze. Elle parle français.",
+    "feedbackWrongPl": "Nie. Poprawnie: Elle parle français.",
+    "errorTags": [
+      "elle-meaning"
+    ],
+    "correctAnswer": "Elle parle français.",
+    "preAttemptHintPl": "Napisz całe zdanie, używając poznanego zaimka.",
+    "postAttemptExplanationPl": "ona = elle. Elle stoi przed czasownikiem parle.",
+    "teachingNotePl": "ona = elle. Elle stoi przed czasownikiem parle.",
+    "errorFocus": [
+      "elle-meaning",
+      "subject-pronouns"
+    ],
+    "grammarTargets": [
+      "elle"
+    ]
+  },
+  {
+    "id": "subject-pronouns-prod-005",
+    "moduleId": "subject-pronouns",
+    "phase": "production",
+    "type": "short_answer",
+    "difficulty": 4,
+    "promptPl": "Napisz po francusku: Lubię Francję.",
+    "instructionPl": "Napisz całe zdanie.",
+    "miniRulePl": "Je przed aime skraca się do J'.",
+    "targetGrammar": [
+      "je-elision"
+    ],
+    "requires": [
+      "je-elision"
+    ],
+    "options": [],
+    "expectedAnswer": "J'aime la France.",
+    "acceptedAnswers": [
+      "J'aime la France",
+      "J’aime la France.",
+      "J’aime la France",
+      "j'aime la France"
+    ],
+    "feedbackCorrectPl": "Dobrze. J'aime la France.",
+    "feedbackWrongPl": "Nie. Poprawnie: J'aime la France.",
+    "errorTags": [
+      "je-elision"
+    ],
+    "correctAnswer": "J'aime la France.",
+    "preAttemptHintPl": "Napisz całe zdanie, używając poznanego zaimka.",
+    "postAttemptExplanationPl": "Je przed aime skraca się do J'.",
+    "teachingNotePl": "Je przed aime skraca się do J'.",
+    "errorFocus": [
+      "je-elision"
+    ],
+    "grammarTargets": [
+      "j'"
+    ]
+  },
+  {
+    "id": "subject-pronouns-check-001",
+    "moduleId": "subject-pronouns",
+    "phase": "checkpoint",
+    "type": "multiple_choice",
+    "difficulty": 5,
+    "promptPl": "Co znaczy „on” w zdaniu On parle français?",
+    "instructionPl": "Wybierz najlepszą odpowiedź.",
+    "miniRulePl": "on może znaczyć my potocznie albo bezosobowe się.",
+    "targetGrammar": [
+      "on-meaning"
+    ],
+    "glossItems": [
+      {
+        "surface": "parle",
+        "lexiconId": "speak-parler",
+        "translationPl": "mówi / mówić",
+        "notePl": "Widoczny czasownik pomaga zrozumieć kontekst, ale nie podaje znaczenia zaimka on."
+      },
+      {
+        "surface": "français",
+        "lexiconId": "francais-language",
+        "translationPl": "po francusku",
+        "notePl": "Określenie języka."
+      }
+    ],
+    "requires": [],
+    "options": [
+      "my potocznie / mówi się",
+      "ty mówisz",
+      "oni mówią",
+      "ona mówi"
+    ],
+    "expectedAnswer": "my potocznie / mówi się",
+    "acceptedAnswers": [
+      "my potocznie / mówi się",
+      "my potocznie / mowi sie"
+    ],
+    "feedbackCorrectPl": "Dobrze. On parle może znaczyć mówimy albo mówi się.",
+    "feedbackWrongPl": "Nie. On parle może znaczyć mówimy albo mówi się.",
+    "errorTags": [
+      "on-meaning"
+    ],
+    "correctAnswer": "my potocznie / mówi się",
+    "preAttemptHintPl": "Skorzystaj z reguł z lekcji i odpowiedz bez podpowiedzi wprost.",
+    "postAttemptExplanationPl": "on może znaczyć my potocznie albo bezosobowe się.",
+    "teachingNotePl": "on może znaczyć my potocznie albo bezosobowe się.",
+    "errorFocus": [
+      "on-meaning"
+    ],
+    "grammarTargets": [
+      "on"
+    ]
+  },
+  {
+    "id": "subject-pronouns-check-002",
+    "moduleId": "subject-pronouns",
+    "phase": "checkpoint",
+    "type": "short_answer",
+    "difficulty": 5,
+    "promptPl": "Uzupełnij: ___ parle français. / Ona mówi po francusku.",
+    "instructionPl": "Wpisz brakujący zaimek.",
+    "miniRulePl": "ona = elle.",
+    "targetGrammar": [
+      "subject-pronouns"
+    ],
+    "requires": [],
+    "options": [],
+    "expectedAnswer": "elle",
+    "acceptedAnswers": [
+      "elle"
+    ],
+    "feedbackCorrectPl": "Dobrze. Elle parle français.",
+    "feedbackWrongPl": "Nie. Ona to elle.",
+    "errorTags": [
+      "elle-meaning"
+    ],
+    "correctAnswer": "elle",
+    "preAttemptHintPl": "Skorzystaj z reguł z lekcji i odpowiedz bez podpowiedzi wprost.",
+    "postAttemptExplanationPl": "ona = elle.",
+    "teachingNotePl": "ona = elle.",
+    "errorFocus": [
+      "elle-meaning",
+      "subject-pronouns"
+    ],
+    "grammarTargets": [
+      "elle"
+    ]
+  },
+  {
+    "id": "subject-pronouns-check-003",
+    "moduleId": "subject-pronouns",
+    "phase": "checkpoint",
+    "type": "short_answer",
+    "difficulty": 5,
+    "promptPl": "Napisz po francusku: Lubię Francję.",
+    "instructionPl": "Napisz całe zdanie.",
+    "miniRulePl": "Je przed aime skraca się do J'.",
+    "targetGrammar": [
+      "je-elision"
+    ],
+    "requires": [
+      "je-elision"
+    ],
+    "options": [],
+    "expectedAnswer": "J'aime la France.",
+    "acceptedAnswers": [
+      "J'aime la France",
+      "J’aime la France.",
+      "J’aime la France",
+      "j'aime la France"
+    ],
+    "feedbackCorrectPl": "Dobrze. J'aime la France.",
+    "feedbackWrongPl": "Nie. Przed aime używamy J'. Poprawnie: J'aime la France.",
+    "errorTags": [
+      "je-elision"
+    ],
+    "correctAnswer": "J'aime la France.",
+    "preAttemptHintPl": "Skorzystaj z reguł z lekcji i odpowiedz bez podpowiedzi wprost.",
+    "postAttemptExplanationPl": "Je przed aime skraca się do J'.",
+    "teachingNotePl": "Je przed aime skraca się do J'.",
+    "errorFocus": [
+      "je-elision"
+    ],
+    "grammarTargets": [
+      "j'"
+    ]
+  }
+]

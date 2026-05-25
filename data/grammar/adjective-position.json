@@ -1,0 +1,62 @@
+{
+  "id": "adjective-position",
+  "level": "A1",
+  "order": 107,
+  "status": "planned",
+  "prerequisites": ["subject-pronouns", "etre", "avoir", "feminine-adjectives"],
+  "titlePl": "Miejsce przymiotnika",
+  "titleFr": "La place de l'adjectif",
+  "shortDescription": "Przymiotniki przed i po rzeczowniku (BANGS).",
+  "descriptionPl": "Większość przymiotników we francuskim stawia się po rzeczowniku, ale grupa najpopularniejszych przymiotników stoi przed nim.",
+  "learningGoals": [
+    "Rozumiem, że większość przymiotników we francuskim stawia się po rzeczowniku.",
+    "Znam i stosuję regułę BANGS (Beauty, Age, Numbers, Goodness, Size) określającą przymiotniki przed rzeczownikiem.",
+    "Wiem, że gdy przymiotnik stoi przed rzeczownikiem w l. mnogiej, des skraca się do de."
+  ],
+  "lessonSteps": ["lesson"],
+  "exerciseFlow": ["lesson", "recognition", "guided", "production", "checkpoint", "summary"],
+  "masteryCriteria": {
+    "requiredCorrectRate": 0.85,
+    "priorityWeakTagThreshold": 3
+  },
+  "lesson": {
+    "sections": [
+      {
+        "titlePl": "Zasada BANGS",
+        "contentPl": "Przymiotniki stojące PRZED rzeczownikiem można zapamiętać dzięki skrótowi BANGS:\n- B (Beauty - uroda): beau/belle, joli/jolie\n- A (Age - wiek): jeune, vieux/vieille, nouveau/nouvelle\n- N (Numbers - liczby): premier, deux (wszystkie liczebniki)\n- G (Goodness - dobroć): bon/bonne, mauvais/mauvaise\n- S (Size - wielkość): grand/grande, petit/petite, gros/grosse"
+      },
+      {
+        "titlePl": "Skracanie des -> de",
+        "contentPl": "Gdy przymiotnik stojący przed rzeczownikiem występuje w liczbie mnogiej, rodzajnik des skraca się do de:\n- des chiens -> de grands chiens."
+      }
+    ],
+    "examples": [
+      { "fr": "un tatou intelligent", "pl": "inteligentny pancernik", "notePl": "intelligent stoi PO rzeczowniku." },
+      { "fr": "un petit tatou", "pl": "mały pancernik", "notePl": "petit stoi PRZED rzeczownikiem (Size)." },
+      { "fr": "de beaux tableaux", "pl": "piękne obrazy", "notePl": "des zmienia się w de przed przymiotnikiem beaux." }
+    ],
+    "warnings": [
+      {
+        "id": "bangs-warn",
+        "textPl": "Stawianie przymiotników typu grand czy petit po rzeczowniku jest poważnym błędem szyku."
+      }
+    ]
+  },
+  "rules": [
+    {
+      "id": "adjective-post-noun",
+      "titlePl": "Przymiotniki po rzeczowniku",
+      "explanationPl": "Większość przymiotników (narodowości, kolory, kształty, długie przymiotniki) stawia się po rzeczowniku."
+    },
+    {
+      "id": "adjective-pre-noun-bangs",
+      "titlePl": "Reguła BANGS",
+      "explanationPl": "Przymiotniki określające piękno (Beauty), wiek (Age), liczebniki (Numbers), jakość (Goodness) i wielkość (Size) stoją przed rzeczownikiem."
+    }
+  ],
+  "mastery": {
+    "requiredCorrectRate": 0.85,
+    "requiredCheckpointRate": 0.8,
+    "requiredDifferentDays": 2
+  }
+}

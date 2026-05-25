@@ -1,0 +1,97 @@
+{
+  "id": "etre",
+  "level": "A0",
+  "order": 2,
+  "titlePl": "Être — być",
+  "titleFr": "Le verbe être",
+  "descriptionPl": "Être znaczy „być”. To jeden z najważniejszych czasowników w języku francuskim.",
+  "prerequisites": ["subject-pronouns"],
+  "learningGoals": [
+    "Rozpoznaję formy je suis, tu es, il/elle/on est, nous sommes, vous êtes, ils/elles sont.",
+    "Dopasowuję formę être do osoby.",
+    "Piszę proste zdania z être.",
+    "Odróżniam être od avoir na bardzo podstawowym poziomie.",
+    "Unikam błędnych form typu je es, tu suis, il sont."
+  ],
+  "lesson": {
+    "sections": [
+      {
+        "titlePl": "Être — czasownik „być”",
+        "contentPl": "Être to jeden z najważniejszych czasowników w języku francuskim. Znaczy „być”. Użyjesz go, gdy mówisz kim jesteś, jaki jesteś, gdzie jesteś albo w jakim jesteś stanie."
+      },
+      {
+        "titlePl": "Tabela",
+        "contentPl": "je suis = ja jestem\ntu es = ty jesteś\nil est = on jest\nelle est = ona jest\non est = my jesteśmy potocznie / jest się\nnous sommes = my jesteśmy\nvous êtes = wy jesteście / Pan/Pani jest\nils sont = oni są\nelles sont = one są"
+      },
+      {
+        "titlePl": "Najważniejsze",
+        "contentPl": "1. Nie mówimy „je es”. Poprawnie: je suis.\n2. Nie mówimy „tu suis”. Poprawnie: tu es.\n3. Il, elle i on mają tę samą formę: est.\n4. Ils i elles mają tę samą formę: sont.\n5. Vous może oznaczać „wy” albo formę grzecznościową."
+      }
+    ],
+    "examples": [
+      {
+        "fr": "Je suis Damian.",
+        "pl": "Jestem Damian.",
+        "notePl": "Po je używamy suis."
+      },
+      {
+        "fr": "Tu es étudiant.",
+        "pl": "Jesteś studentem.",
+        "notePl": "Po tu używamy es."
+      },
+      {
+        "fr": "Elle est polonaise.",
+        "pl": "Ona jest Polką.",
+        "notePl": "Po elle używamy est."
+      },
+      {
+        "fr": "Il est content.",
+        "pl": "On jest zadowolony.",
+        "notePl": "Po il używamy est."
+      },
+      {
+        "fr": "Nous sommes à la maison.",
+        "pl": "Jesteśmy w domu.",
+        "notePl": "Po nous używamy sommes."
+      },
+      {
+        "fr": "Vous êtes professeur.",
+        "pl": "Jest Pan/Pani nauczycielem albo jesteście nauczycielami.",
+        "notePl": "Vous może być liczbą mnogą albo formą grzecznościową."
+      },
+      {
+        "fr": "Ils sont contents.",
+        "pl": "Oni są zadowoleni.",
+        "notePl": "Po ils używamy sont."
+      }
+    ],
+    "warnings": [
+      {
+        "id": "etre-person-form",
+        "textPl": "Être ma różne formy dla różnych osób: je suis, tu es, il/elle/on est, nous sommes, vous êtes, ils/elles sont."
+      }
+    ]
+  },
+  "rules": [
+    {
+      "id": "etre-person-form",
+      "titlePl": "Forma être zależy od osoby",
+      "explanationPl": "Être znaczy „być”. Forma czasownika zmienia się zależnie od osoby: je suis, tu es, il/elle/on est, nous sommes, vous êtes, ils/elles sont."
+    },
+    {
+      "id": "etre-je-suis",
+      "titlePl": "Je suis",
+      "explanationPl": "Po je używamy formy suis."
+    },
+    {
+      "id": "etre-tu-es",
+      "titlePl": "Tu es",
+      "explanationPl": "Po tu używamy formy es."
+    }
+  ],
+  "mastery": {
+    "requiredCorrectRate": 0.85,
+    "requiredCheckpointRate": 0.8,
+    "requiredDifferentDays": 2
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "id": "demonstratives",
+  "level": "A1",
+  "order": 109,
+  "status": "planned",
+  "prerequisites": ["subject-pronouns", "etre", "avoir"],
+  "titlePl": "Zaimki wskazujące",
+  "titleFr": "Les adjectifs démonstratifs",
+  "shortDescription": "Stosowanie ce, cet, cette, ces.",
+  "descriptionPl": "Zaimki wskazujące odpowiadają polskim słowom ten, ta, to, ci, te.",
+  "learningGoals": [
+    "Rozpoznaję formy ce, cet, cette, ces.",
+    "Stosuję ce (r. męski), cette (r. żeński) oraz ces (l. mnoga).",
+    "Stosuję formę cet przed rzeczownikami rodzaju męskiego na samogłoskę."
+  ],
+  "lessonSteps": ["lesson"],
+  "exerciseFlow": ["lesson", "recognition", "guided", "production", "checkpoint", "summary"],
+  "masteryCriteria": {
+    "requiredCorrectRate": 0.85,
+    "priorityWeakTagThreshold": 3
+  },
+  "lesson": {
+    "sections": [
+      {
+        "titlePl": "Formy zaimka wskazującego",
+        "contentPl": "Stosujemy:\n- ce: rodzaj męski l. pojedyncza przed spółgłoską, np. ce musée (to muzeum).\n- cet: rodzaj męski l. pojedyncza przed samogłoską lub h niemym, np. cet homme (ten człowiek).\n- cette: rodzaj żeński l. pojedyncza, np. cette table (ten stół / ta tabela), cette maison (ten dom).\n- ces: liczba mnoga dla obu rodzajów, np. ces étudiants (ci studenci)."
+      }
+    ],
+    "examples": [
+      { "fr": "ce musée", "pl": "to muzeum", "notePl": "ce przed spółgłoską męską." },
+      { "fr": "cet homme", "pl": "ten człowiek", "notePl": "cet przed h niemym." },
+      { "fr": "cette université", "pl": "ten uniwersytet", "notePl": "cette przed r. żeńskim." },
+      { "fr": "ces chaises", "pl": "te krzesła", "notePl": "ces w liczbie mnogiej." }
+    ],
+    "warnings": [
+      {
+        "id": "demonstrative-cet-warn",
+        "textPl": "Pamiętaj o formie cet przed rzeczownikami męskimi na samogłoskę lub h nieme, np. cet ami, cet ordinateur."
+      }
+    ]
+  },
+  "rules": [
+    {
+      "id": "demonstrative-forms",
+      "titlePl": "Formy wskazujące",
+      "explanationPl": "ce (m.), cet (m. przed samogłoską), cette (f.), ces (pl.)."
+    }
+  ],
+  "mastery": {
+    "requiredCorrectRate": 0.85,
+    "requiredCheckpointRate": 0.8,
+    "requiredDifferentDays": 2
+  }
+}

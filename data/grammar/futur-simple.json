@@ -1,0 +1,58 @@
+{
+  "id": "futur-simple",
+  "level": "A2",
+  "order": 304,
+  "status": "planned",
+  "prerequisites": ["subject-pronouns"],
+  "titlePl": "Futur simple",
+  "titleFr": "Le futur simple",
+  "shortDescription": "Przyszłość prosta.",
+  "descriptionPl": "Czas przyszły prosty (le futur simple) służy do mówienia o planach na dalszą przyszłość, prognozach, obietnicach lub zdarzeniach hipotetycznych (odpowiednik polskiego „zrobię”, „będę robić”).",
+  "learningGoals": [
+    "Umiem tworzyć temat czasu futur simple dla czasowników regularnych (-er, -ir, -re).",
+    "Znam końcówki czasu futur simple (-ai, -as, -a, -ons, -ez, -ont) wspólne dla wszystkich czasowników.",
+    "Znam i potrafię odmienić kluczowe czasowniki nieregularne w futur simple (être, avoir, faire, aller, savoir, venir, vouloir, pouvoir, devoir)."
+  ],
+  "lessonSteps": ["lesson"],
+  "exerciseFlow": ["lesson", "recognition", "guided", "production", "checkpoint", "summary"],
+  "masteryCriteria": {
+    "requiredCorrectRate": 0.85,
+    "priorityWeakTagThreshold": 3
+  },
+  "lesson": {
+    "sections": [
+      {
+        "titlePl": "Czasowniki regularne",
+        "contentPl": "Dla czasowników regularnych tematem jest cały bezokolicznik (dla -re odrzucamy końcowe -e):\n- voyager -> voyager- (np. je voyagerai)\n- finir -> finir- (np. tu finiras)\n- vendre -> vendr- (np. il vendra)\n\nKońcówki są zawsze takie same:\n- je **-ai**\n- tu **-as**\n- il/elle/on **-a**\n- nous **-ons**\n- vous **-ez**\n- ils/elles **-ont**"
+      },
+      {
+        "titlePl": "Czasowniki nieregularne",
+        "contentPl": "Czasowniki nieregularne mają nieregularne tematy, do których dodajemy te same końcówki:\n- **être**: ser- (je serai)\n- **avoir**: aur- (tu auras)\n- **aller**: ir- (il ira)\n- **faire**: fer- (nous ferons)\n- **savoir**: saur- (vous saurez)\n- **venir**: viendr- (ils viendront)\n- **pouvoir**: pourr- (je pourrai)\n- **vouloir**: voudr- (tu voudras)\n- **devoir**: devr- (il devra)"
+      }
+    ],
+    "examples": [
+      { "fr": "Je voyagerai en France l'été prochain.", "pl": "Będę podróżować do Francji w przyszłe lato.", "notePl": "Regularny czasownik voyager." },
+      { "fr": "Nous choisirons un bon restaurant.", "pl": "Wybierzemy dobrą restaurację.", "notePl": "Regularny czasownik choisir." },
+      { "fr": "Tu auras un grand chien.", "pl": "Będziesz mieć dużego psa.", "notePl": "Nieregularne avoir: stem aur-." },
+      { "fr": "Ils feront leurs devoirs.", "pl": "Oni zrobią swoje zadania domowe.", "notePl": "Nieregularne faire: stem fer-." }
+    ],
+    "warnings": [
+      {
+        "id": "fs-nous-ils-confusion",
+        "textPl": "Uważaj na pisownię i wymowę form nous (-ons) oraz ils/elles (-ont): nous serons (będziemy) / ils seront (będą)."
+      }
+    ]
+  },
+  "rules": [
+    {
+      "id": "futur-simple-regular",
+      "titlePl": "Czasowniki regularne",
+      "explanationPl": "Bezokolicznik (bez -e dla -re) + końcówki -ai, -as, -a, -ons, -ez, -ont."
+    },
+    {
+      "id": "futur-simple-irregular",
+      "titlePl": "Czasowniki nieregularne",
+      "explanationPl": "Nieregularny temat (np. ser-, aur-, fer-) + końcówki -ai, -as, -a, -ons, -ez, -ont."
+    }
+  ]
+}

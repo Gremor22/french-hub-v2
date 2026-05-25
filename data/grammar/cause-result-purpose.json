@@ -1,0 +1,58 @@
+{
+  "id": "cause-result-purpose",
+  "level": "B1",
+  "order": 410,
+  "status": "planned",
+  "prerequisites": ["subject-pronouns"],
+  "titlePl": "Wyrażenia logiczne",
+  "titleFr": "Les relations logiques",
+  "shortDescription": "Łączenie myśli w dłuższej wypowiedzi.",
+  "descriptionPl": "Wyrażenia logiczne (przyczyny, skutku, celu, opozycji) pozwalają budować złożone wypowiedzi i logicznie łączyć myśli w języku francuskim.",
+  "learningGoals": [
+    "Używam właściwych przyimków do wyrażania przyczyny (parce que, car, grâce à, à cause de).",
+    "Używam spójników do wyrażania skutku (donc, c'est pourquoi) oraz celu (pour, pour que).",
+    "Rozumiem zasady używania trybu subjonctif po spójnikach pour que oraz bien que."
+  ],
+  "lessonSteps": ["lesson"],
+  "exerciseFlow": ["lesson", "recognition", "guided", "production", "checkpoint", "summary"],
+  "masteryCriteria": {
+    "requiredCorrectRate": 0.85,
+    "priorityWeakTagThreshold": 3
+  },
+  "lesson": {
+    "sections": [
+      {
+        "titlePl": "Przyczyna i skutek (Cause et conséquence)",
+        "contentPl": "- **Przyczyna**:\n  - *parce que* (ponieważ / bo) / *car* (gdyż - bardziej formalne): łączą zdania (np. *Je mange parce que j'ai faim*).\n  - *grâce à* (dzięki czemuś/komuś - wydźwięk pozytywny) / *à cause de* (z powodu czegoś - wydźwięk negatywny): łączą z rzeczownikami (np. *Grâce à toi...*, *À cause de la pluie...*).\n- **Skutek**:\n  - *donc* (więc / zatem) / *c'est pourquoi* (dlatego): łączą zdania (np. *Tu as travaillé, donc tu as réussi*)."
+      },
+      {
+        "titlePl": "Cel i opozycja (But et opposition/concession)",
+        "contentPl": "- **Cel**:\n  - *pour* + bezokolicznik: gdy podmiot w obu częściach zdania jest ten sam (np. *Je travaille pour gagner de l'argent*).\n  - *pour que* + subjonctif: gdy podmioty są różne (np. *Je t'aide pour que tu réussisses*).\n- **Opozycja/Przyzwolenie**:\n  - *mais* (ale) / *pourtant* (jednak / niemniej).\n  - *bien que* + subjonctif (chociaż / mimo że) (np. *Bien que tu sois fatigué, tu travailles.*)."
+      }
+    ],
+    "examples": [
+      { "fr": "Je suis resté à la maison à cause de la pluie.", "pl": "Zostałem w domu z powodu deszczu.", "notePl": "à cause de + rzeczownik." },
+      { "fr": "Il a réussi grâce à son travail.", "pl": "Zdał/odniósł sukces dzięki swojej pracy.", "notePl": "grâce à + rzeczownik." },
+      { "fr": "Je te téléphone pour que tu saches la vérité.", "pl": "Dzwonię do ciebie, żebyś wiedział prawdę.", "notePl": "pour que + subjonctif (saches)." },
+      { "fr": "Bien qu'il soit fatigué, il étudie.", "pl": "Chociaż jest zmęczony, uczy się.", "notePl": "bien que + subjonctif (soit)." }
+    ],
+    "warnings": [
+      {
+        "id": "lp-subj-reminder",
+        "textPl": "Spójniki 'pour que' oraz 'bien que' wymagają użycia trybu subjonctif w zdaniu podrzędnym! Nigdy nie używaj po nich czasu teraźniejszego oznajmującego."
+      }
+    ]
+  },
+  "rules": [
+    {
+      "id": "lp-cause-result",
+      "titlePl": "Przyczyna i skutek",
+      "explanationPl": "parce que/car (przyczyna); donc/c'est pourquoi (skutek); grâce à/à cause de (+ rzeczownik)."
+    },
+    {
+      "id": "lp-purpose-opposition",
+      "titlePl": "Cel i opozycja",
+      "explanationPl": "pour (+ bezokolicznik); pour que (+ subjonctif); bien que (+ subjonctif)."
+    }
+  ]
+}

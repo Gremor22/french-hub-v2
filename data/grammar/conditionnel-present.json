@@ -1,0 +1,53 @@
+{
+  "id": "conditionnel-present",
+  "level": "A2",
+  "order": 305,
+  "status": "planned",
+  "prerequisites": ["subject-pronouns", "futur-simple", "imparfait"],
+  "titlePl": "Conditionnel présent",
+  "titleFr": "Le conditionnel présent",
+  "shortDescription": "Uprzejmość i tryb warunkowy.",
+  "descriptionPl": "Tryb warunkowy (le conditionnel présent) służy do wyrażania życzeń, hipotez, dawania rad oraz formułowania uprzejmych próśb (odpowiednik polskiego „zrobiłbym”, „chciałbym”).",
+  "learningGoals": [
+    "Rozumiem budowę czasu conditionnel présent (temat czasu futur simple + końcówki czasu imparfait).",
+    "Potrafię odmieniać czasowniki w conditionnel (np. je voyagerais, tu finirais).",
+    "Używam form grzecznościowych w codziennej komunikacji (np. Je voudrais, Pourriez-vous)."
+  ],
+  "lessonSteps": ["lesson"],
+  "exerciseFlow": ["lesson", "recognition", "guided", "production", "checkpoint", "summary"],
+  "masteryCriteria": {
+    "requiredCorrectRate": 0.85,
+    "priorityWeakTagThreshold": 3
+  },
+  "lesson": {
+    "sections": [
+      {
+        "titlePl": "Budowa conditionnel",
+        "contentPl": "Budowa trybu warunkowego łączy cechy dwóch innych czasów:\n\n**Temat czasu futur simple** + **końcówki czasu imparfait**\n\nKońcówki imparfait to: -ais, -ais, -ait, -ions, -iez, -aient.\n\nPrzykłady regularne:\n- voyager (przyszły stem: voyager-): je voyager**ais**, tu voyager**ais**, il voyager**ait**, nous voyager**ions**, vous voyager**iez**, ils voyager**aient**.\n- finir (przyszły stem: finir-): je finir**ais**."
+      },
+      {
+        "titlePl": "Czasowniki nieregularne",
+        "contentPl": "Stosuje się te same nieregularne tematy, co w czasie futur simple (np. ser-, aur-, fer-, ir-, saur-, viendr-):\n- **être**: je serais (byłbym)\n- **avoir**: tu aurais (miałbyś)\n- **faire**: il ferait (robiłby)\n- **aller**: nous irions (poszlibyśmy)\n- **pouvoir**: vous pourriez (moglibyście)\n- **vouloir**: ils voudraient (chcieliby)"
+      }
+    ],
+    "examples": [
+      { "fr": "Je voyagerais en France si j'avais de l'argent.", "pl": "Podróżowałbym do Francji, gdybym miał pieniądze.", "notePl": "Wyrażenie życzenia/hipotezy." },
+      { "fr": "Pourriez-vous m'aider?", "pl": "Czy mogliby Państwo mi pomóc?", "notePl": "Uprzejma prośba (conditionnel od pouvoir)." },
+      { "fr": "Je voudrais un café, s'il vous plaît.", "pl": "Chciałbym kawę, proszę.", "notePl": "Uprzejme zamówienie (conditionnel od vouloir)." },
+      { "fr": "Il serait content de te voir.", "pl": "Byłby zadowolony, widząc cię.", "notePl": "conditionnel od être." }
+    ],
+    "warnings": [
+      {
+        "id": "cond-spelling-clash",
+        "textPl": "Nie myl formy futur simple (np. je voyagerai – wymawiane z zamkniętym 'e') z formą conditionnel (np. je voyagerais – wymawiane z otwartym 'e' i pisane z s)."
+      }
+    ]
+  },
+  "rules": [
+    {
+      "id": "conditionnel-formation-rule",
+      "titlePl": "Budowa conditionnel",
+      "explanationPl": "Temat futur simple + końcówki imparfait (-ais, -ais, -ait, -ions, -iez, -aient)."
+    }
+  ]
+}

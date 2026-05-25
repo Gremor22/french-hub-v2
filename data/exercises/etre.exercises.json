@@ -1,0 +1,1102 @@
+[
+  {
+    "id": "etre-rec-001",
+    "moduleId": "etre",
+    "phase": "recognition",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "promptPl": "Co znaczy „je suis”?",
+    "instructionPl": "Wybierz poprawne tłumaczenie.",
+    "miniRulePl": "je suis = ja jestem.",
+    "targetGrammar": [
+      "etre"
+    ],
+    "requires": [],
+    "options": [
+      "ja jestem",
+      "ty jesteś",
+      "on jest",
+      "oni są"
+    ],
+    "expectedAnswer": "ja jestem",
+    "acceptedAnswers": [
+      "ja jestem",
+      "jestem"
+    ],
+    "feedbackCorrectPl": "Dobrze. je suis = ja jestem.",
+    "feedbackWrongPl": "Nie. je suis znaczy ja jestem.",
+    "errorTags": [
+      "etre-meaning"
+    ],
+    "correctAnswer": "ja jestem",
+    "preAttemptHintPl": "Être znaczy „być”. Dopasuj osobę i formę czasownika.",
+    "postAttemptExplanationPl": "je suis = ja jestem.",
+    "teachingNotePl": "je suis = ja jestem.",
+    "errorFocus": [
+      "etre-meaning",
+      "etre"
+    ]
+  },
+  {
+    "id": "etre-rec-002",
+    "moduleId": "etre",
+    "phase": "recognition",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "promptPl": "Co znaczy „tu es”?",
+    "instructionPl": "Wybierz poprawne tłumaczenie.",
+    "miniRulePl": "tu es = ty jesteś.",
+    "targetGrammar": [
+      "etre"
+    ],
+    "requires": [],
+    "options": [
+      "ja jestem",
+      "ty jesteś",
+      "ona jest",
+      "one są"
+    ],
+    "expectedAnswer": "ty jesteś",
+    "acceptedAnswers": [
+      "ty jesteś",
+      "jesteś"
+    ],
+    "feedbackCorrectPl": "Dobrze. tu es = ty jesteś.",
+    "feedbackWrongPl": "Nie. tu es znaczy ty jesteś.",
+    "errorTags": [
+      "etre-meaning"
+    ],
+    "correctAnswer": "ty jesteś",
+    "preAttemptHintPl": "Être znaczy „być”. Dopasuj osobę i formę czasownika.",
+    "postAttemptExplanationPl": "tu es = ty jesteś.",
+    "teachingNotePl": "tu es = ty jesteś.",
+    "errorFocus": [
+      "etre-meaning",
+      "etre"
+    ]
+  },
+  {
+    "id": "etre-rec-003",
+    "moduleId": "etre",
+    "phase": "recognition",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "promptPl": "Co znaczy „il est”?",
+    "instructionPl": "Wybierz poprawne tłumaczenie.",
+    "miniRulePl": "il est = on jest.",
+    "targetGrammar": [
+      "etre"
+    ],
+    "requires": [],
+    "options": [
+      "on jest",
+      "ona jest",
+      "my jesteśmy",
+      "oni są"
+    ],
+    "expectedAnswer": "on jest",
+    "acceptedAnswers": [
+      "on jest"
+    ],
+    "feedbackCorrectPl": "Dobrze. il est = on jest.",
+    "feedbackWrongPl": "Nie. il est znaczy on jest.",
+    "errorTags": [
+      "etre-meaning"
+    ],
+    "correctAnswer": "on jest",
+    "preAttemptHintPl": "Être znaczy „być”. Dopasuj osobę i formę czasownika.",
+    "postAttemptExplanationPl": "il est = on jest.",
+    "teachingNotePl": "il est = on jest.",
+    "errorFocus": [
+      "etre-meaning",
+      "etre"
+    ]
+  },
+  {
+    "id": "etre-rec-004",
+    "moduleId": "etre",
+    "phase": "recognition",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "promptPl": "Co znaczy „elle est”?",
+    "instructionPl": "Wybierz poprawne tłumaczenie.",
+    "miniRulePl": "elle est = ona jest.",
+    "targetGrammar": [
+      "etre"
+    ],
+    "requires": [],
+    "options": [
+      "on jest",
+      "ona jest",
+      "jesteśmy",
+      "one są"
+    ],
+    "expectedAnswer": "ona jest",
+    "acceptedAnswers": [
+      "ona jest"
+    ],
+    "feedbackCorrectPl": "Dobrze. elle est = ona jest.",
+    "feedbackWrongPl": "Nie. elle est znaczy ona jest.",
+    "errorTags": [
+      "etre-meaning"
+    ],
+    "correctAnswer": "ona jest",
+    "preAttemptHintPl": "Être znaczy „być”. Dopasuj osobę i formę czasownika.",
+    "postAttemptExplanationPl": "elle est = ona jest.",
+    "teachingNotePl": "elle est = ona jest.",
+    "errorFocus": [
+      "etre-meaning",
+      "etre"
+    ]
+  },
+  {
+    "id": "etre-rec-005",
+    "moduleId": "etre",
+    "phase": "recognition",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "promptPl": "Co znaczy „nous sommes”?",
+    "instructionPl": "Wybierz poprawne tłumaczenie.",
+    "miniRulePl": "nous sommes = my jesteśmy.",
+    "targetGrammar": [
+      "etre"
+    ],
+    "requires": [],
+    "options": [
+      "ja jestem",
+      "my jesteśmy",
+      "wy jesteście",
+      "oni są"
+    ],
+    "expectedAnswer": "my jesteśmy",
+    "acceptedAnswers": [
+      "my jesteśmy",
+      "jesteśmy"
+    ],
+    "feedbackCorrectPl": "Dobrze. nous sommes = my jesteśmy.",
+    "feedbackWrongPl": "Nie. nous sommes znaczy my jesteśmy.",
+    "errorTags": [
+      "etre-meaning"
+    ],
+    "correctAnswer": "my jesteśmy",
+    "preAttemptHintPl": "Être znaczy „być”. Dopasuj osobę i formę czasownika.",
+    "postAttemptExplanationPl": "nous sommes = my jesteśmy.",
+    "teachingNotePl": "nous sommes = my jesteśmy.",
+    "errorFocus": [
+      "etre-meaning",
+      "etre"
+    ]
+  },
+  {
+    "id": "etre-rec-006",
+    "moduleId": "etre",
+    "phase": "recognition",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "promptPl": "Co znaczy „vous êtes”?",
+    "instructionPl": "Wybierz poprawne tłumaczenie.",
+    "miniRulePl": "vous êtes = wy jesteście albo Pan/Pani jest.",
+    "targetGrammar": [
+      "etre"
+    ],
+    "requires": [],
+    "options": [
+      "ty jesteś",
+      "wy jesteście / Pan/Pani jest",
+      "oni są",
+      "my jesteśmy"
+    ],
+    "expectedAnswer": "wy jesteście / Pan/Pani jest",
+    "acceptedAnswers": [
+      "wy jesteście",
+      "pan jest",
+      "pani jest",
+      "państwo są",
+      "jesteście"
+    ],
+    "feedbackCorrectPl": "Dobrze. vous êtes może znaczyć wy jesteście albo Pan/Pani jest.",
+    "feedbackWrongPl": "Nie. vous êtes znaczy wy jesteście albo Pan/Pani jest.",
+    "errorTags": [
+      "etre-meaning"
+    ],
+    "correctAnswer": "wy jesteście / Pan/Pani jest",
+    "preAttemptHintPl": "Être znaczy „być”. Dopasuj osobę i formę czasownika.",
+    "postAttemptExplanationPl": "vous êtes = wy jesteście albo Pan/Pani jest.",
+    "teachingNotePl": "vous êtes = wy jesteście albo Pan/Pani jest.",
+    "errorFocus": [
+      "etre-meaning",
+      "etre"
+    ]
+  },
+  {
+    "id": "etre-rec-007",
+    "moduleId": "etre",
+    "phase": "recognition",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "promptPl": "Która forma pasuje do „je”?",
+    "instructionPl": "Wybierz formę czasownika être.",
+    "miniRulePl": "Po je używamy suis.",
+    "targetGrammar": [
+      "etre"
+    ],
+    "requires": [],
+    "options": [
+      "suis",
+      "es",
+      "est",
+      "sont"
+    ],
+    "expectedAnswer": "suis",
+    "acceptedAnswers": [
+      "suis"
+    ],
+    "feedbackCorrectPl": "Dobrze. je suis.",
+    "feedbackWrongPl": "Nie. Po je używamy suis.",
+    "errorTags": [
+      "wrong_etre_form"
+    ],
+    "correctAnswer": "suis",
+    "preAttemptHintPl": "Être znaczy „być”. Dopasuj osobę i formę czasownika.",
+    "postAttemptExplanationPl": "Po je używamy suis.",
+    "teachingNotePl": "Po je używamy suis.",
+    "errorFocus": [
+      "wrong_etre_form",
+      "etre"
+    ]
+  },
+  {
+    "id": "etre-rec-008",
+    "moduleId": "etre",
+    "phase": "recognition",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "promptPl": "Która forma pasuje do „ils”?",
+    "instructionPl": "Wybierz formę czasownika être.",
+    "miniRulePl": "Po ils używamy sont.",
+    "targetGrammar": [
+      "etre"
+    ],
+    "requires": [],
+    "options": [
+      "suis",
+      "es",
+      "est",
+      "sont"
+    ],
+    "expectedAnswer": "sont",
+    "acceptedAnswers": [
+      "sont"
+    ],
+    "feedbackCorrectPl": "Dobrze. ils sont.",
+    "feedbackWrongPl": "Nie. Po ils używamy sont.",
+    "errorTags": [
+      "wrong_etre_form"
+    ],
+    "correctAnswer": "sont",
+    "preAttemptHintPl": "Être znaczy „być”. Dopasuj osobę i formę czasownika.",
+    "postAttemptExplanationPl": "Po ils używamy sont.",
+    "teachingNotePl": "Po ils używamy sont.",
+    "errorFocus": [
+      "wrong_etre_form",
+      "etre"
+    ]
+  },
+  {
+    "id": "etre-guided-001",
+    "moduleId": "etre",
+    "phase": "guided",
+    "type": "short_answer",
+    "difficulty": 2,
+    "promptPl": "Uzupełnij: Je ___ Damian.",
+    "instructionPl": "Wpisz tylko brakującą formę être.",
+    "miniRulePl": "Po je używamy suis.",
+    "targetGrammar": [
+      "etre"
+    ],
+    "requires": [],
+    "options": [],
+    "expectedAnswer": "suis",
+    "acceptedAnswers": [
+      "suis"
+    ],
+    "feedbackCorrectPl": "Dobrze. Je suis Damian.",
+    "feedbackWrongPl": "Nie. Po je używamy suis.",
+    "errorTags": [
+      "wrong_etre_form"
+    ],
+    "correctAnswer": "suis",
+    "preAttemptHintPl": "Wpisz tylko brakującą formę czasownika être.",
+    "postAttemptExplanationPl": "Po je używamy suis.",
+    "teachingNotePl": "Po je używamy suis.",
+    "errorFocus": [
+      "wrong_etre_form",
+      "etre"
+    ],
+    "grammarTargets": [
+      "suis"
+    ]
+  },
+  {
+    "id": "etre-guided-002",
+    "moduleId": "etre",
+    "phase": "guided",
+    "type": "short_answer",
+    "difficulty": 2,
+    "promptPl": "Uzupełnij: Tu ___ étudiant.",
+    "instructionPl": "Wpisz tylko brakującą formę être.",
+    "miniRulePl": "Po tu używamy es.",
+    "targetGrammar": [
+      "etre"
+    ],
+    "glossItems": [
+      {
+        "surface": "Tu",
+        "lexiconId": "pronoun-tu",
+        "translationPl": "ty",
+        "notePl": "Zaimek osobowy."
+      },
+      {
+        "surface": "étudiant",
+        "lexiconId": "student-etudiant",
+        "translationPl": "student",
+        "notePl": "Forma męska. Studentka: étudiante."
+      }
+    ],
+    "requires": [],
+    "options": [],
+    "expectedAnswer": "es",
+    "acceptedAnswers": [
+      "es"
+    ],
+    "feedbackCorrectPl": "Dobrze. Tu es étudiant.",
+    "feedbackWrongPl": "Nie. Po tu używamy es.",
+    "errorTags": [
+      "wrong_etre_form"
+    ],
+    "correctAnswer": "es",
+    "preAttemptHintPl": "Wpisz tylko brakującą formę czasownika être.",
+    "postAttemptExplanationPl": "Po tu używamy es.",
+    "teachingNotePl": "Po tu używamy es.",
+    "errorFocus": [
+      "wrong_etre_form",
+      "etre"
+    ],
+    "grammarTargets": [
+      "es"
+    ]
+  },
+  {
+    "id": "etre-guided-003",
+    "moduleId": "etre",
+    "phase": "guided",
+    "type": "short_answer",
+    "difficulty": 2,
+    "promptPl": "Uzupełnij: Elle ___ polonaise.",
+    "instructionPl": "Wpisz tylko brakującą formę être.",
+    "miniRulePl": "Po elle używamy est.",
+    "targetGrammar": [
+      "etre"
+    ],
+    "glossItems": [
+      {
+        "surface": "Elle",
+        "lexiconId": "pronoun-elle",
+        "translationPl": "ona",
+        "notePl": "Zaimek osobowy."
+      },
+      {
+        "surface": "polonaise",
+        "lexiconId": "polish-female",
+        "translationPl": "Polka",
+        "notePl": "Forma żeńska narodowości."
+      }
+    ],
+    "requires": [],
+    "options": [],
+    "expectedAnswer": "est",
+    "acceptedAnswers": [
+      "est"
+    ],
+    "feedbackCorrectPl": "Dobrze. Elle est polonaise.",
+    "feedbackWrongPl": "Nie. Po elle używamy est.",
+    "errorTags": [
+      "wrong_etre_form"
+    ],
+    "correctAnswer": "est",
+    "preAttemptHintPl": "Wpisz tylko brakującą formę czasownika être.",
+    "postAttemptExplanationPl": "Po elle używamy est.",
+    "teachingNotePl": "Po elle używamy est.",
+    "errorFocus": [
+      "wrong_etre_form",
+      "etre"
+    ],
+    "grammarTargets": [
+      "est"
+    ]
+  },
+  {
+    "id": "etre-guided-004",
+    "moduleId": "etre",
+    "phase": "guided",
+    "type": "short_answer",
+    "difficulty": 2,
+    "promptPl": "Uzupełnij: Il ___ content.",
+    "instructionPl": "Wpisz tylko brakującą formę être.",
+    "miniRulePl": "Po il używamy est.",
+    "targetGrammar": [
+      "etre"
+    ],
+    "glossItems": [
+      {
+        "surface": "Il",
+        "lexiconId": "pronoun-il",
+        "translationPl": "on",
+        "notePl": "Zaimek osobowy."
+      },
+      {
+        "surface": "content",
+        "lexiconId": "content",
+        "translationPl": "zadowolony",
+        "notePl": "Przymiotnik. Dla rodzaju żeńskiego: contente."
+      }
+    ],
+    "requires": [],
+    "options": [],
+    "expectedAnswer": "est",
+    "acceptedAnswers": [
+      "est"
+    ],
+    "feedbackCorrectPl": "Dobrze. Il est content.",
+    "feedbackWrongPl": "Nie. Po il używamy est.",
+    "errorTags": [
+      "wrong_etre_form"
+    ],
+    "correctAnswer": "est",
+    "preAttemptHintPl": "Wpisz tylko brakującą formę czasownika être.",
+    "postAttemptExplanationPl": "Po il używamy est.",
+    "teachingNotePl": "Po il używamy est.",
+    "errorFocus": [
+      "wrong_etre_form",
+      "etre"
+    ],
+    "grammarTargets": [
+      "est"
+    ]
+  },
+  {
+    "id": "etre-guided-005",
+    "moduleId": "etre",
+    "phase": "guided",
+    "type": "short_answer",
+    "difficulty": 2,
+    "promptPl": "Uzupełnij: Nous ___ à la maison.",
+    "instructionPl": "Wpisz tylko brakującą formę être.",
+    "miniRulePl": "Po nous używamy sommes.",
+    "targetGrammar": [
+      "etre"
+    ],
+    "glossItems": [
+      {
+        "surface": "Nous",
+        "lexiconId": "pronoun-nous",
+        "translationPl": "my",
+        "notePl": "Zaimek osobowy 1. osoby liczby mnogiej."
+      },
+      {
+        "surface": "à la maison",
+        "lexiconId": "a-la-maison",
+        "translationPl": "w domu",
+        "notePl": "Stałe wyrażenie: à la maison."
+      }
+    ],
+    "requires": [],
+    "options": [],
+    "expectedAnswer": "sommes",
+    "acceptedAnswers": [
+      "sommes"
+    ],
+    "feedbackCorrectPl": "Dobrze. Nous sommes à la maison.",
+    "feedbackWrongPl": "Nie. Po nous używamy sommes.",
+    "errorTags": [
+      "wrong_etre_form"
+    ],
+    "correctAnswer": "sommes",
+    "preAttemptHintPl": "Wpisz tylko brakującą formę czasownika être.",
+    "postAttemptExplanationPl": "Po nous używamy sommes.",
+    "teachingNotePl": "Po nous używamy sommes.",
+    "errorFocus": [
+      "wrong_etre_form",
+      "etre"
+    ],
+    "grammarTargets": [
+      "sommes"
+    ]
+  },
+  {
+    "id": "etre-guided-006",
+    "moduleId": "etre",
+    "phase": "guided",
+    "type": "short_answer",
+    "difficulty": 2,
+    "promptPl": "Uzupełnij: Vous ___ professeur.",
+    "instructionPl": "Wpisz tylko brakującą formę être.",
+    "miniRulePl": "Po vous używamy êtes.",
+    "targetGrammar": [
+      "etre"
+    ],
+    "glossItems": [
+      {
+        "surface": "Vous",
+        "lexiconId": "pronoun-vous",
+        "translationPl": "wy / Pan / Pani / Państwo",
+        "notePl": "Forma liczby mnogiej albo forma grzecznościowa."
+      },
+      {
+        "surface": "professeur",
+        "lexiconId": "professeur",
+        "translationPl": "nauczyciel / profesor",
+        "notePl": "Może oznaczać nauczyciela albo profesora."
+      }
+    ],
+    "requires": [],
+    "options": [],
+    "expectedAnswer": "êtes",
+    "acceptedAnswers": [
+      "êtes"
+    ],
+    "feedbackCorrectPl": "Dobrze. Vous êtes professeur.",
+    "feedbackWrongPl": "Nie. Po vous używamy êtes.",
+    "errorTags": [
+      "wrong_etre_form"
+    ],
+    "correctAnswer": "êtes",
+    "preAttemptHintPl": "Wpisz tylko brakującą formę czasownika être.",
+    "postAttemptExplanationPl": "Po vous używamy êtes.",
+    "teachingNotePl": "Po vous używamy êtes.",
+    "errorFocus": [
+      "wrong_etre_form",
+      "etre"
+    ],
+    "grammarTargets": [
+      "êtes"
+    ]
+  },
+  {
+    "id": "etre-guided-007",
+    "moduleId": "etre",
+    "phase": "guided",
+    "type": "short_answer",
+    "difficulty": 2,
+    "promptPl": "Uzupełnij: Ils ___ contents.",
+    "instructionPl": "Wpisz tylko brakującą formę être.",
+    "miniRulePl": "Po ils używamy sont.",
+    "targetGrammar": [
+      "etre"
+    ],
+    "glossItems": [
+      {
+        "surface": "Ils",
+        "lexiconId": "pronoun-ils",
+        "translationPl": "oni",
+        "notePl": "Forma męska lub mieszana w liczbie mnogiej."
+      },
+      {
+        "surface": "contents",
+        "lexiconId": "contents",
+        "translationPl": "zadowoleni",
+        "notePl": "Liczba mnoga męska lub mieszana od content."
+      }
+    ],
+    "requires": [],
+    "options": [],
+    "expectedAnswer": "sont",
+    "acceptedAnswers": [
+      "sont"
+    ],
+    "feedbackCorrectPl": "Dobrze. Ils sont contents.",
+    "feedbackWrongPl": "Nie. Po ils używamy sont.",
+    "errorTags": [
+      "wrong_etre_form"
+    ],
+    "correctAnswer": "sont",
+    "preAttemptHintPl": "Wpisz tylko brakującą formę czasownika être.",
+    "postAttemptExplanationPl": "Po ils używamy sont.",
+    "teachingNotePl": "Po ils używamy sont.",
+    "errorFocus": [
+      "wrong_etre_form",
+      "etre"
+    ],
+    "grammarTargets": [
+      "sont"
+    ]
+  },
+  {
+    "id": "etre-guided-008",
+    "moduleId": "etre",
+    "phase": "guided",
+    "type": "short_answer",
+    "difficulty": 2,
+    "promptPl": "Uzupełnij: Elles ___ contentes.",
+    "instructionPl": "Wpisz tylko brakującą formę être.",
+    "miniRulePl": "Po elles używamy sont.",
+    "targetGrammar": [
+      "etre"
+    ],
+    "glossItems": [
+      {
+        "surface": "Elles",
+        "lexiconId": "pronoun-elles",
+        "translationPl": "one",
+        "notePl": "Forma żeńska w liczbie mnogiej."
+      },
+      {
+        "surface": "contentes",
+        "lexiconId": "contentes",
+        "translationPl": "zadowolone",
+        "notePl": "Liczba mnoga żeńska od contente."
+      }
+    ],
+    "requires": [],
+    "options": [],
+    "expectedAnswer": "sont",
+    "acceptedAnswers": [
+      "sont"
+    ],
+    "feedbackCorrectPl": "Dobrze. Elles sont contentes.",
+    "feedbackWrongPl": "Nie. Po elles używamy sont.",
+    "errorTags": [
+      "wrong_etre_form"
+    ],
+    "correctAnswer": "sont",
+    "preAttemptHintPl": "Wpisz tylko brakującą formę czasownika être.",
+    "postAttemptExplanationPl": "Po elles używamy sont.",
+    "teachingNotePl": "Po elles używamy sont.",
+    "errorFocus": [
+      "wrong_etre_form",
+      "etre"
+    ],
+    "grammarTargets": [
+      "sont"
+    ]
+  },
+  {
+    "id": "etre-prod-001",
+    "moduleId": "etre",
+    "phase": "production",
+    "type": "short_answer",
+    "difficulty": 4,
+    "promptPl": "Napisz po francusku: Jestem Damian.",
+    "instructionPl": "Napisz całe zdanie.",
+    "miniRulePl": "Po je używamy suis.",
+    "targetGrammar": [
+      "etre"
+    ],
+    "requires": [],
+    "options": [],
+    "expectedAnswer": "Je suis Damian.",
+    "acceptedAnswers": [
+      "Je suis Damian",
+      "je suis Damian"
+    ],
+    "feedbackCorrectPl": "Dobrze. Je suis Damian.",
+    "feedbackWrongPl": "Nie. Poprawnie: Je suis Damian.",
+    "errorTags": [
+      "wrong_etre_form"
+    ],
+    "correctAnswer": "Je suis Damian.",
+    "preAttemptHintPl": "Napisz całe zdanie i dopasuj formę être do osoby.",
+    "postAttemptExplanationPl": "Po je używamy suis.",
+    "teachingNotePl": "Po je używamy suis.",
+    "errorFocus": [
+      "wrong_etre_form",
+      "etre"
+    ],
+    "grammarTargets": [
+      "je suis"
+    ]
+  },
+  {
+    "id": "etre-prod-002",
+    "moduleId": "etre",
+    "phase": "production",
+    "type": "short_answer",
+    "difficulty": 4,
+    "promptPl": "Napisz po francusku: Ty jesteś studentem.",
+    "instructionPl": "Napisz całe zdanie.",
+    "miniRulePl": "Po tu używamy es.",
+    "targetGrammar": [
+      "etre"
+    ],
+    "grammarTargets": [
+      "tu es"
+    ],
+    "lexicalItems": [
+      {
+        "plText": "studentem",
+        "lexiconId": "student-etudiant",
+        "requiredForm": "étudiant",
+        "role": "support_vocab"
+      }
+    ],
+    "requires": [],
+    "options": [],
+    "expectedAnswer": "Tu es étudiant.",
+    "acceptedAnswers": [
+      "Tu es étudiant",
+      "tu es étudiant"
+    ],
+    "feedbackCorrectPl": "Dobrze. Tu es étudiant.",
+    "feedbackWrongPl": "Nie. Poprawnie: Tu es étudiant.",
+    "errorTags": [
+      "wrong_etre_form"
+    ],
+    "correctAnswer": "Tu es étudiant.",
+    "preAttemptHintPl": "Napisz całe zdanie i dopasuj formę être do osoby.",
+    "postAttemptExplanationPl": "Po tu używamy es.",
+    "teachingNotePl": "Po tu używamy es.",
+    "errorFocus": [
+      "wrong_etre_form",
+      "etre"
+    ]
+  },
+  {
+    "id": "etre-prod-003",
+    "moduleId": "etre",
+    "phase": "production",
+    "type": "short_answer",
+    "difficulty": 4,
+    "promptPl": "Napisz po francusku: Ona jest Polką.",
+    "instructionPl": "Napisz całe zdanie.",
+    "miniRulePl": "Po elle używamy est.",
+    "targetGrammar": [
+      "etre"
+    ],
+    "grammarTargets": [
+      "elle est"
+    ],
+    "lexicalItems": [
+      {
+        "plText": "Polką",
+        "lexiconId": "polish-female",
+        "requiredForm": "polonaise",
+        "role": "support_vocab"
+      }
+    ],
+    "requires": [],
+    "options": [],
+    "expectedAnswer": "Elle est polonaise.",
+    "acceptedAnswers": [
+      "Elle est polonaise",
+      "elle est polonaise"
+    ],
+    "feedbackCorrectPl": "Dobrze. Elle est polonaise.",
+    "feedbackWrongPl": "Nie. Poprawnie: Elle est polonaise.",
+    "errorTags": [
+      "wrong_etre_form"
+    ],
+    "correctAnswer": "Elle est polonaise.",
+    "preAttemptHintPl": "Napisz całe zdanie i dopasuj formę être do osoby.",
+    "postAttemptExplanationPl": "Po elle używamy est.",
+    "teachingNotePl": "Po elle używamy est.",
+    "errorFocus": [
+      "wrong_etre_form",
+      "etre"
+    ]
+  },
+  {
+    "id": "etre-prod-004",
+    "moduleId": "etre",
+    "phase": "production",
+    "type": "short_answer",
+    "difficulty": 4,
+    "promptPl": "Napisz po francusku: On jest zadowolony.",
+    "instructionPl": "Napisz całe zdanie.",
+    "miniRulePl": "Po il używamy est.",
+    "targetGrammar": [
+      "etre"
+    ],
+    "requires": [],
+    "options": [],
+    "expectedAnswer": "Il est content.",
+    "acceptedAnswers": [
+      "Il est content",
+      "il est content"
+    ],
+    "feedbackCorrectPl": "Dobrze. Il est content.",
+    "feedbackWrongPl": "Nie. Poprawnie: Il est content.",
+    "errorTags": [
+      "wrong_etre_form"
+    ],
+    "correctAnswer": "Il est content.",
+    "preAttemptHintPl": "Napisz całe zdanie i dopasuj formę être do osoby.",
+    "postAttemptExplanationPl": "Po il używamy est.",
+    "teachingNotePl": "Po il używamy est.",
+    "errorFocus": [
+      "wrong_etre_form",
+      "etre"
+    ],
+    "grammarTargets": [
+      "il est"
+    ]
+  },
+  {
+    "id": "etre-prod-005",
+    "moduleId": "etre",
+    "phase": "production",
+    "type": "short_answer",
+    "difficulty": 4,
+    "promptPl": "Napisz po francusku: Jesteśmy w domu.",
+    "instructionPl": "Napisz całe zdanie.",
+    "miniRulePl": "Po nous używamy sommes.",
+    "targetGrammar": [
+      "etre"
+    ],
+    "requires": [],
+    "options": [],
+    "expectedAnswer": "Nous sommes à la maison.",
+    "acceptedAnswers": [
+      "Nous sommes à la maison",
+      "nous sommes à la maison",
+      "On est à la maison",
+      "on est à la maison",
+      "On est à la maison.",
+      "on est à la maison."
+    ],
+    "feedbackCorrectPl": "Dobrze. Nous sommes à la maison.",
+    "feedbackWrongPl": "Nie. Poprawnie: Nous sommes à la maison.",
+    "errorTags": [
+      "wrong_etre_form"
+    ],
+    "correctAnswer": "Nous sommes à la maison.",
+    "preAttemptHintPl": "Napisz całe zdanie i dopasuj formę être do osoby.",
+    "postAttemptExplanationPl": "Po nous używamy sommes.",
+    "teachingNotePl": "Po nous używamy sommes.",
+    "errorFocus": [
+      "wrong_etre_form",
+      "etre"
+    ],
+    "grammarTargets": [
+      "nous sommes"
+    ]
+  },
+  {
+    "id": "etre-prod-006",
+    "moduleId": "etre",
+    "phase": "production",
+    "type": "short_answer",
+    "difficulty": 4,
+    "promptPl": "Napisz po francusku: Jesteście gotowi.",
+    "instructionPl": "Napisz całe zdanie.",
+    "miniRulePl": "Po vous używamy êtes.",
+    "targetGrammar": [
+      "etre"
+    ],
+    "requires": [],
+    "options": [],
+    "expectedAnswer": "Vous êtes prêts.",
+    "acceptedAnswers": [
+      "Vous êtes prêts",
+      "vous êtes prêts"
+    ],
+    "feedbackCorrectPl": "Dobrze. Vous êtes prêts.",
+    "feedbackWrongPl": "Nie. Poprawnie: Vous êtes prêts.",
+    "errorTags": [
+      "wrong_etre_form"
+    ],
+    "correctAnswer": "Vous êtes prêts.",
+    "preAttemptHintPl": "Napisz całe zdanie i dopasuj formę être do osoby.",
+    "postAttemptExplanationPl": "Po vous używamy êtes.",
+    "teachingNotePl": "Po vous używamy êtes.",
+    "errorFocus": [
+      "wrong_etre_form",
+      "etre"
+    ],
+    "grammarTargets": [
+      "vous êtes"
+    ]
+  },
+  {
+    "id": "etre-prod-007",
+    "moduleId": "etre",
+    "phase": "production",
+    "type": "short_answer",
+    "difficulty": 4,
+    "promptPl": "Napisz po francusku: Oni są zadowoleni.",
+    "instructionPl": "Napisz całe zdanie.",
+    "miniRulePl": "Po ils używamy sont.",
+    "targetGrammar": [
+      "etre"
+    ],
+    "requires": [],
+    "options": [],
+    "expectedAnswer": "Ils sont contents.",
+    "acceptedAnswers": [
+      "Ils sont contents",
+      "ils sont contents"
+    ],
+    "feedbackCorrectPl": "Dobrze. Ils sont contents.",
+    "feedbackWrongPl": "Nie. Poprawnie: Ils sont contents.",
+    "errorTags": [
+      "wrong_etre_form"
+    ],
+    "correctAnswer": "Ils sont contents.",
+    "preAttemptHintPl": "Napisz całe zdanie i dopasuj formę être do osoby.",
+    "postAttemptExplanationPl": "Po ils używamy sont.",
+    "teachingNotePl": "Po ils używamy sont.",
+    "errorFocus": [
+      "wrong_etre_form",
+      "etre"
+    ],
+    "grammarTargets": [
+      "ils sont"
+    ]
+  },
+  {
+    "id": "etre-prod-008",
+    "moduleId": "etre",
+    "phase": "production",
+    "type": "short_answer",
+    "difficulty": 4,
+    "promptPl": "Napisz po francusku: One są zadowolone.",
+    "instructionPl": "Napisz całe zdanie.",
+    "miniRulePl": "Po elles używamy sont.",
+    "targetGrammar": [
+      "etre"
+    ],
+    "requires": [],
+    "options": [],
+    "expectedAnswer": "Elles sont contentes.",
+    "acceptedAnswers": [
+      "Elles sont contentes",
+      "elles sont contentes"
+    ],
+    "feedbackCorrectPl": "Dobrze. Elles sont contentes.",
+    "feedbackWrongPl": "Nie. Poprawnie: Elles sont contentes.",
+    "errorTags": [
+      "wrong_etre_form"
+    ],
+    "correctAnswer": "Elles sont contentes.",
+    "preAttemptHintPl": "Napisz całe zdanie i dopasuj formę être do osoby.",
+    "postAttemptExplanationPl": "Po elles używamy sont.",
+    "teachingNotePl": "Po elles używamy sont.",
+    "errorFocus": [
+      "wrong_etre_form",
+      "etre"
+    ],
+    "grammarTargets": [
+      "elles sont"
+    ]
+  },
+  {
+    "id": "etre-check-001",
+    "moduleId": "etre",
+    "phase": "checkpoint",
+    "type": "multiple_choice",
+    "difficulty": 5,
+    "promptPl": "Która forma pasuje do „vous”?",
+    "instructionPl": "Wybierz formę être.",
+    "miniRulePl": "Po vous używamy êtes.",
+    "targetGrammar": [
+      "etre"
+    ],
+    "requires": [],
+    "options": [
+      "sommes",
+      "êtes",
+      "sont",
+      "est"
+    ],
+    "expectedAnswer": "êtes",
+    "acceptedAnswers": [
+      "êtes"
+    ],
+    "feedbackCorrectPl": "Dobrze. vous êtes.",
+    "feedbackWrongPl": "Nie. Po vous używamy êtes.",
+    "errorTags": [
+      "wrong_etre_form"
+    ],
+    "correctAnswer": "êtes",
+    "preAttemptHintPl": "Przypomnij sobie tabelę être i wybierz lub wpisz pasującą formę.",
+    "postAttemptExplanationPl": "Po vous używamy êtes.",
+    "teachingNotePl": "Po vous używamy êtes.",
+    "errorFocus": [
+      "wrong_etre_form",
+      "etre"
+    ],
+    "grammarTargets": [
+      "êtes"
+    ]
+  },
+  {
+    "id": "etre-check-002",
+    "moduleId": "etre",
+    "phase": "checkpoint",
+    "type": "short_answer",
+    "difficulty": 5,
+    "promptPl": "Uzupełnij: On ___ à la maison.",
+    "instructionPl": "Wpisz tylko brakującą formę être.",
+    "miniRulePl": "Po on używamy est.",
+    "targetGrammar": [
+      "etre"
+    ],
+    "requires": [],
+    "options": [],
+    "expectedAnswer": "est",
+    "acceptedAnswers": [
+      "est"
+    ],
+    "feedbackCorrectPl": "Dobrze. On est à la maison.",
+    "feedbackWrongPl": "Nie. Po on używamy est.",
+    "errorTags": [
+      "wrong_etre_form"
+    ],
+    "correctAnswer": "est",
+    "preAttemptHintPl": "Przypomnij sobie tabelę être i wybierz lub wpisz pasującą formę.",
+    "postAttemptExplanationPl": "Po on używamy est.",
+    "teachingNotePl": "Po on używamy est.",
+    "errorFocus": [
+      "wrong_etre_form",
+      "etre"
+    ],
+    "grammarTargets": [
+      "est"
+    ]
+  },
+  {
+    "id": "etre-check-003",
+    "moduleId": "etre",
+    "phase": "checkpoint",
+    "type": "short_answer",
+    "difficulty": 5,
+    "promptPl": "Napisz po francusku: Oni są zadowoleni.",
+    "instructionPl": "Napisz całe zdanie.",
+    "miniRulePl": "Po ils używamy sont.",
+    "targetGrammar": [
+      "etre"
+    ],
+    "requires": [],
+    "options": [],
+    "expectedAnswer": "Ils sont contents.",
+    "acceptedAnswers": [
+      "Ils sont contents",
+      "ils sont contents"
+    ],
+    "feedbackCorrectPl": "Dobrze. Ils sont contents.",
+    "feedbackWrongPl": "Nie. Poprawnie: Ils sont contents.",
+    "errorTags": [
+      "wrong_etre_form"
+    ],
+    "correctAnswer": "Ils sont contents.",
+    "preAttemptHintPl": "Przypomnij sobie tabelę être i wybierz lub wpisz pasującą formę.",
+    "postAttemptExplanationPl": "Po ils używamy sont.",
+    "teachingNotePl": "Po ils używamy sont.",
+    "errorFocus": [
+      "wrong_etre_form",
+      "etre"
+    ],
+    "grammarTargets": [
+      "ils sont"
+    ]
+  }
+]

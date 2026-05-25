@@ -1,0 +1,53 @@
+{
+  "id": "plus-que-parfait",
+  "level": "B1",
+  "order": 401,
+  "status": "planned",
+  "prerequisites": ["subject-pronouns", "imparfait", "passe-compose"],
+  "titlePl": "Plus-que-parfait",
+  "titleFr": "Le plus-que-parfait",
+  "shortDescription": "Czas zaprzeszły.",
+  "descriptionPl": "Czas zaprzeszły (le plus-que-parfait) służy do opisywania czynności, które zakończyły się przed innym momentem w przeszłości lub przed inną czynnością przeszłą (odpowiednik polskiego „zrobiłem był”, „wcześniej zrobiłem”).",
+  "learningGoals": [
+    "Rozumiem zastosowanie czasu zaprzeszłego do wyrażania uprzedniości w przeszłości.",
+    "Potrafię odmienić czasowniki posiłkowe avoir i être w czasie imparfait.",
+    "Znam zasady dobierania i uzgadniania imiesłowów czasu przeszłego (participe passé), które są identyczne jak w passé composé."
+  ],
+  "lessonSteps": ["lesson"],
+  "exerciseFlow": ["lesson", "recognition", "guided", "production", "checkpoint", "summary"],
+  "masteryCriteria": {
+    "requiredCorrectRate": 0.85,
+    "priorityWeakTagThreshold": 3
+  },
+  "lesson": {
+    "sections": [
+      {
+        "titlePl": "Budowa plus-que-parfait",
+        "contentPl": "Czas plus-que-parfait jest czasem złożonym. Tworzymy go za pomocą:\n\n**czasownik posiłkowy (avoir lub être) w imparfait** + **imiesłów przeszły (participe passé)**\n\nOdmiana czasowników posiłkowych w imparfait:\n- **avoir**: j'avais, tu avais, il avait, nous avions, vous aviez, ils avaient\n- **être**: j'étais, tu étais, il était, nous étions, vous étiez, ils étaient\n\nZasady wyboru posiłkowego (avoir/être) oraz uzgadniania końcówek są **dokładnie takie same** jak w passé composé!"
+      },
+      {
+        "titlePl": "Zastosowanie w zdaniu",
+        "contentPl": "Najczęściej plus-que-parfait występuje w zdaniach złożonych, gdzie jedno wydarzenie zdarzyło się wcześniej niż drugie (wyrażone np. w passé composé lub imparfait):\n- Quand tu es arrivé, j'avais déjà fini mon travail. (Kiedy przyszedłeś [PC], skończyłem już [PQP] swoją pracę)."
+      }
+    ],
+    "examples": [
+      { "fr": "Il a perdu les clés qu'il avait achetées.", "pl": "Zgubił klucze, które (wcześniej) kupił.", "notePl": "Najpierw kupił (PQP: avait achetées), potem zgubił (PC: a perdu)." },
+      { "fr": "Elle était déjà partie quand je suis venu.", "pl": "Ona już wyjechała, kiedy przyszedłem.", "notePl": "partir z être w imparfait (était partie)." },
+      { "fr": "Nous avions fini avant midi.", "pl": "Skończyliśmy przed południem.", "notePl": "avions fini." },
+      { "fr": "J'avais perdu mon livre.", "pl": "Zgubiłem (wcześniej) moją książkę.", "notePl": "avais perdu." }
+    ],
+    "warnings": [
+      {
+        "id": "pqp-agreement",
+        "textPl": "Nie zapominaj o uzgadnianiu imiesłowu przy czasowniku être (dodajemy -e, -s, -es) oraz przy avoir, jeśli dopełnienie bliższe (COD) stoi przed czasownikiem."
+      }
+    ]
+  },
+  "rules": [
+    {
+      "id": "pqp-formation",
+      "titlePl": "Budowa czasu zaprzeszłego",
+      "explanationPl": "podmiot + avoir/être w imparfait + participe passé."
+    }
+  ]
+}

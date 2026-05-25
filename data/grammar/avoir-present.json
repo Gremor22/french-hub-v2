@@ -1,0 +1,69 @@
+{
+  "id": "avoir",
+  "level": "A0",
+  "order": 3,
+  "status": "active",
+  "prerequisites": ["subject-pronouns", "etre"],
+  "titlePl": "Avoir — mieć",
+  "titleFr": "Le verbe avoir au présent",
+  "shortDescription": "Podstawowa odmiana czasownika avoir, czyli mieć.",
+  "descriptionPl": "Avoir znaczy „mieć”. To jeden z najważniejszych czasowników w języku francuskim.",
+  "learningGoals": [
+    "Rozpoznaję formy j’ai, tu as, il/elle/on a, nous avons, vous avez, ils/elles ont.",
+    "Dopasowuję formę avoir do osoby.",
+    "Piszę proste zdania z avoir.",
+    "Wiem, że je przed ai skraca się do j’."
+  ],
+  "lessonSteps": ["lesson"],
+  "exerciseFlow": ["lesson", "recognition", "guided", "production", "checkpoint", "summary"],
+  "masteryCriteria": {
+    "requiredCorrectRate": 0.85,
+    "priorityWeakTagThreshold": 3
+  },
+  "lesson": {
+    "sections": [
+      {
+        "titlePl": "Co znaczy avoir?",
+        "contentPl": "Avoir znaczy mieć. Forma czasownika zmienia się zależnie od osoby: j’ai, tu as, il/elle/on a, nous avons, vous avez, ils/elles ont."
+      },
+      {
+        "titlePl": "Najważniejsze formy",
+        "contentPl": "j’ai = ja mam\ntu as = ty masz\nil a = on ma\nelle a = ona ma\non a = mamy potocznie / ma się\nnous avons = my mamy\nvous avez = wy macie / Pan/Pani ma\nils ont = oni mają\nelles ont = one mają"
+      },
+      {
+        "titlePl": "Elizja je",
+        "contentPl": "Nie mówimy i nie piszemy je ai. Przed samogłoską je skraca się do j’: j’ai."
+      }
+    ],
+    "examples": [
+      { "fr": "J’ai un café.", "pl": "Mam kawę.", "notePl": "Je + ai skraca się do j’ai." },
+      { "fr": "Tu as un livre.", "pl": "Masz książkę.", "notePl": "Po tu używamy as." },
+      { "fr": "Elle a une maison.", "pl": "Ona ma dom.", "notePl": "Po elle używamy a." },
+      { "fr": "Nous avons un chien.", "pl": "Mamy psa.", "notePl": "Po nous używamy avons." },
+      { "fr": "Ils ont des livres.", "pl": "Oni mają książki.", "notePl": "Po ils używamy ont." }
+    ],
+    "warnings": [
+      {
+        "id": "jai-elision",
+        "textPl": "Piszemy j’ai, nie je ai."
+      }
+    ]
+  },
+  "rules": [
+    {
+      "id": "avoir-person-form",
+      "titlePl": "Forma avoir zależy od osoby",
+      "explanationPl": "Avoir ma formy: j’ai, tu as, il/elle/on a, nous avons, vous avez, ils/elles ont."
+    },
+    {
+      "id": "jai-elision",
+      "titlePl": "Elizja je przed ai",
+      "explanationPl": "Je skraca się do j’ przed ai: j’ai."
+    }
+  ],
+  "mastery": {
+    "requiredCorrectRate": 0.85,
+    "requiredCheckpointRate": 0.8,
+    "requiredDifferentDays": 2
+  }
+}

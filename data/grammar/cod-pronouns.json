@@ -1,0 +1,58 @@
+{
+  "id": "cod-pronouns",
+  "level": "A2",
+  "order": 306,
+  "status": "planned",
+  "prerequisites": ["subject-pronouns"],
+  "titlePl": "Zaimki COD",
+  "titleFr": "Les pronoms COD",
+  "shortDescription": "le, la, les jako dopełnienie bliższe.",
+  "descriptionPl": "Zaimki dopełnienia bliższego (COD - Complément d'Objet Direct) zastępują rzeczowniki, przed którymi nie stoi przyimek à. Odpowiadają na pytania: kogo? co? (np. widzę go, lubię ją).",
+  "learningGoals": [
+    "Znam formy zaimków COD dla wszystkich osób (me, te, le, la, nous, vous, les).",
+    "Umiem umieścić zaimek COD we właściwym miejscu w zdaniu (przed odmienionym czasownikiem).",
+    "Rozumiem zasadę uzgadniania imiesłowu przeszłego w passé composé z zaimkiem COD stojącym przed czasownikiem."
+  ],
+  "lessonSteps": ["lesson"],
+  "exerciseFlow": ["lesson", "recognition", "guided", "production", "checkpoint", "summary"],
+  "masteryCriteria": {
+    "requiredCorrectRate": 0.85,
+    "priorityWeakTagThreshold": 3
+  },
+  "lesson": {
+    "sections": [
+      {
+        "titlePl": "Formy zaimków COD",
+        "contentPl": "Zaimki COD to:\n- **me / m'** (mnie)\n- **te / t'** (ciebie)\n- **le / l'** (go / to - r. męski)\n- **la / l'** (ją / to - r. żeński)\n- **nous** (nas)\n- **vous** (was / Państwa)\n- **les** (ich / je)\n\nZaimki te stoją **bezpośrednio przed** odmienionym czasownikiem:\n- Tu regardes le film? -> Oui, tu **le** regardes. (Oglądasz ten film? -> Tak, oglądasz go)."
+      },
+      {
+        "titlePl": "Uzgodnienie w passé composé",
+        "contentPl": "W passé composé zaimek COD stoi przed czasownikiem posiłkowym (avoir/être). Wtedy imiesłów **musi** zostać uzgodniony z zaimkiem COD w rodzaju i liczbie:\n- J'ai acheté la pizza. -> Je **l'**ai acheté**e**. (Kupiłem pizzę. -> Kupiłem ją. 'l' oznacza pizzę - rodzaj żeński, więc dodajemy -e)."
+      }
+    ],
+    "examples": [
+      { "fr": "Il m'appelle.", "pl": "On mnie woła/dzwoni do mnie.", "notePl": "m' przed samogłoską." },
+      { "fr": "Je le connais.", "pl": "Znam go.", "notePl": "le przed czasownikiem." },
+      { "fr": "Je l'ai vu hier.", "pl": "Widziałem go/to wczoraj.", "notePl": "vu nie uzgadnia się bo COD 'l' zastępuje rodzaj męski." },
+      { "fr": "Tu les aimes.", "pl": "Lubisz ich / kochasz je.", "notePl": "les to liczba mnoga." }
+    ],
+    "warnings": [
+      {
+        "id": "cod-infinitive-position",
+        "textPl": "Jeżeli w zdaniu występuje czasownik modalny i bezokolicznik, zaimek COD stawiamy przed bezokolicznikiem: Je veux le voir (Chcę go zobaczyć), a nie: Je le veux voir."
+      }
+    ]
+  },
+  "rules": [
+    {
+      "id": "cod-forms-rule",
+      "titlePl": "Zaimki COD",
+      "explanationPl": "me, te, le/la, nous, vous, les. Stoją bezpośrednio przed czasownikiem."
+    },
+    {
+      "id": "cod-past-agreement",
+      "titlePl": "Uzgodnienie participe passé z COD",
+      "explanationPl": "W passé composé z avoir uzgadniamy imiesłów, jeśli COD stoi przed czasownikiem."
+    }
+  ]
+}

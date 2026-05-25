@@ -1,0 +1,53 @@
+{
+  "id": "coi-pronouns",
+  "level": "A2",
+  "order": 307,
+  "status": "planned",
+  "prerequisites": ["subject-pronouns"],
+  "titlePl": "Zaimki COI",
+  "titleFr": "Les pronoms COI",
+  "shortDescription": "lui, leur jako dopełnienie dalsze.",
+  "descriptionPl": "Zaimki dopełnienia dalszego (COI - Complément d'Objet Indirect) zastępują konstrukcję „przyimek à + osoba”. Odpowiadają na pytania: komu? czemu? (np. dzwonię do niej, piszę do nich).",
+  "learningGoals": [
+    "Znam formy zaimków COI dla wszystkich osób, zwłaszcza lui (mu/jej) i leur (im).",
+    "Umiem umieścić zaimek COI przed odmienionym czasownikiem w zdaniu.",
+    "Znam popularne czasowniki, które łączą się z przyimkiem à (np. parler à, écrire à, téléphoner à)."
+  ],
+  "lessonSteps": ["lesson"],
+  "exerciseFlow": ["lesson", "recognition", "guided", "production", "checkpoint", "summary"],
+  "masteryCriteria": {
+    "requiredCorrectRate": 0.85,
+    "priorityWeakTagThreshold": 3
+  },
+  "lesson": {
+    "sections": [
+      {
+        "titlePl": "Formy zaimków COI",
+        "contentPl": "Zaimki COI różnią się od COD tylko w 3. osobie:\n- **me / m'** (mi / do mnie)\n- **te / t'** (tobie / do ciebie)\n- **lui** (jemu / jej / do niego / do niej)\n- **nous** (nam / do nas)\n- **vous** (wam / do was / do Państwa)\n- **leur** (im / do nich)\n\nZaimki te również stawiamy bezpośrednio przed odmienionym czasownikiem:\n- Je téléphone à Marie. -> Je **lui** téléphone. (Dzwonię do Marii. -> Dzwonię do niej)."
+      },
+      {
+        "titlePl": "Czasowniki łączące się z COI",
+        "contentPl": "Zaimki te stosujemy tylko z czasownikami, które naturalnie wymagają przyimka **à** przed dopełnieniem osobowym. Są to m.in.:\n- parler à (rozmawiać z kimś / mówić do kogoś)\n- téléphoner à (dzwonić do kogoś)\n- écrire à (pisać do kogoś)\n- donner à (dawać komuś)\n- répondre à (odpowiadać komuś)\n- dire à (mówić komuś)"
+      }
+    ],
+    "examples": [
+      { "fr": "Il nous parle.", "pl": "On z nami rozmawia.", "notePl": "parler à + nous." },
+      { "fr": "Je lui téléphone.", "pl": "Dzwonię do niego / do niej.", "notePl": "lui zastępuje zarówno rodzaj męski, jak i żeński." },
+      { "fr": "Elle leur écrit.", "pl": "Ona do nich pisze.", "notePl": "leur = do nich." },
+      { "fr": "Je te réponds.", "pl": "Odpowiadam tobie.", "notePl": "répondre à + te." }
+    ],
+    "warnings": [
+      {
+        "id": "coi-no-agreement",
+        "textPl": "W przeciwieństwie do zaimków COD, zaimki COI stojące przed czasownikiem posiłkowym w passé composé NIGDY nie powodują uzgodnienia imiesłowu (participe passé)! Poprawnie: Elles se sont parlé (nie: parlées)."
+      }
+    ]
+  },
+  "rules": [
+    {
+      "id": "coi-forms-rule",
+      "titlePl": "Zaimki COI",
+      "explanationPl": "me, te, lui (m/f), nous, vous, leur (pl). Stoją bezpośrednio przed czasownikiem."
+    }
+  ]
+}

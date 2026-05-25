@@ -1,0 +1,82 @@
+{
+  "id": "negation-ne-pas",
+  "level": "A0/A1",
+  "order": 6,
+  "status": "active",
+  "prerequisites": ["subject-pronouns", "etre", "avoir", "simple-sentence", "er-verbs-present"],
+  "titlePl": "Negacja ne...pas",
+  "titleFr": "La négation avec ne...pas",
+  "shortDescription": "Podstawowe przeczenie wokół odmienionego czasownika.",
+  "descriptionPl": "Uczysz się tworzyć proste francuskie zdania przeczące za pomocą ne lub n’ oraz pas.",
+  "learningGoals": [
+    "Buduję przeczenie: osoba + ne/n’ + czasownik + pas + reszta.",
+    "Stawiam ne przed odmienionym czasownikiem, a pas po nim.",
+    "Używam n’ przed samogłoską lub h niemym.",
+    "Rozpoznaję typowe błędy szyku i elizji."
+  ],
+  "lessonSteps": ["lesson"],
+  "exerciseFlow": ["lesson", "recognition", "guided", "production", "checkpoint", "summary"],
+  "masteryCriteria": {
+    "requiredCorrectRate": 0.85,
+    "requiredCheckpointRate": 0.8,
+    "maximumSeriousErrorCounts": {
+      "negation_wrong_order": 2,
+      "missing_ne_or_pas": 2
+    },
+    "priorityWeakTagThreshold": 3
+  },
+  "lesson": {
+    "sections": [
+      {
+        "titlePl": "Co robi negacja?",
+        "contentPl": "Gdy chcesz powiedzieć „nie”, w standardowym francuskim zwykle otaczasz odmieniony czasownik dwoma elementami: ne oraz pas."
+      },
+      {
+        "titlePl": "Podstawowy szyk",
+        "contentPl": "Schemat to: osoba + ne/n’ + odmieniony czasownik + pas + reszta. Ne stoi przed czasownikiem, a pas po czasowniku."
+      },
+      {
+        "titlePl": "Ne przed spółgłoską",
+        "contentPl": "Przed czasownikiem zaczynającym się spółgłoską piszemy ne: Je ne parle pas français. Tu ne travailles pas."
+      },
+      {
+        "titlePl": "N’ przed samogłoską lub h niemym",
+        "contentPl": "Przed samogłoską lub h niemym ne skraca się do n’: Je n’aime pas le café. Il n’est pas content. Je n’habite pas en Pologne."
+      },
+      {
+        "titlePl": "Najczęstsze błędy",
+        "contentPl": "Nie pomijaj ne ani pas, nie przenoś pas przed czasownik i pamiętaj o n’ przed aime, est oraz habite. Odmiana czasownika nadal musi pasować do osoby."
+      }
+    ],
+    "examples": [
+      { "fr": "Je ne parle pas français.", "pl": "Nie mówię po francusku.", "notePl": "Ne i pas otaczają formę parle." },
+      { "fr": "Tu n’aimes pas le café.", "pl": "Nie lubisz kawy.", "notePl": "Przed aimes stosujemy n’." },
+      { "fr": "Il n’est pas content.", "pl": "On nie jest zadowolony.", "notePl": "Przed est stosujemy n’." },
+      { "fr": "Nous ne sommes pas à la maison.", "pl": "Nie jesteśmy w domu.", "notePl": "Ne stoi przed sommes." },
+      { "fr": "Vous ne travaillez pas.", "pl": "Nie pracujecie.", "notePl": "Pas stoi po odmienionej formie." }
+    ],
+    "warnings": [
+      {
+        "id": "negation-article-later",
+        "textPl": "W zdaniach z avoir po przeczeniu często pojawia się de, np. Je n’ai pas de voiture. Ta zmiana rodzajnika będzie ćwiczona osobno; tutaj skupiamy się na ne...pas."
+      }
+    ]
+  },
+  "rules": [
+    {
+      "id": "negation-basic-order",
+      "titlePl": "Ne...pas otacza czasownik",
+      "explanationPl": "W podstawowym przeczeniu ne lub n’ stoi przed odmienionym czasownikiem, a pas po nim."
+    },
+    {
+      "id": "negation-elision",
+      "titlePl": "Elizja n’",
+      "explanationPl": "Ne skraca się do n’ przed samogłoską lub h niemym: n’aime, n’est, n’habite."
+    }
+  ],
+  "mastery": {
+    "requiredCorrectRate": 0.85,
+    "requiredCheckpointRate": 0.8,
+    "requiredDifferentDays": 2
+  }
+}

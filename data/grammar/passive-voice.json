@@ -1,0 +1,53 @@
+{
+  "id": "passive-voice",
+  "level": "B1",
+  "order": 406,
+  "status": "planned",
+  "prerequisites": ["subject-pronouns", "etre", "passe-compose"],
+  "titlePl": "Strona bierna",
+  "titleFr": "La voix passive",
+  "shortDescription": "Kiedy podmiot odbiera czynność.",
+  "descriptionPl": "Strona bierna (la voix passive) służy do pokazywania, że podmiot jest odbiorcą czynności, a nie jej wykonawcą. Wykonawca czynności jest zazwyczaj wprowadzany przez przyimek „par” (przez).",
+  "learningGoals": [
+    "Rozumiem budowę strony biernej w różnych czasach (présent, passé composé itp.).",
+    "Pamiętam, że imiesłów przeszły (participe passé) w stronie biernej zawsze uzgadnia się z podmiotem zdania.",
+    "Potrafię przekształcić zdanie ze strony czynnej na bierną."
+  ],
+  "lessonSteps": ["lesson"],
+  "exerciseFlow": ["lesson", "recognition", "guided", "production", "checkpoint", "summary"],
+  "masteryCriteria": {
+    "requiredCorrectRate": 0.85,
+    "priorityWeakTagThreshold": 3
+  },
+  "lesson": {
+    "sections": [
+      {
+        "titlePl": "Budowa strony biernej",
+        "contentPl": "Stronę bierną tworzymy za pomocą:\n\n**czasownik être (odmieniony w odpowiednim czasie)** + **imiesłów przeszły (participe passé) czasownika głównego**\n\nPrzykłady w czasie teraźniejszym (Présent):\n- Strona czynna: Marie lit le livre. (Maria czyta książkę).\n- Strona bierna: Le livre **est lu par** Marie. (Książka jest czytana przez Marię).\n\nPrzykłady w czasie przeszłym (Passé composé):\n- Strona czynna: Marie a écrit la lettre. (Maria napisała list).\n- Strona bierna: La lettre **a été écrite par** Marie. (List został napisany przez Marię)."
+      },
+      {
+        "titlePl": "Zasada uzgadniania",
+        "contentPl": "W stronie biernej imiesłów przeszły **zawsze** uzgadnia się w rodzaju i liczbie z podmiotem (ponieważ używamy posiłkowego être):\n- Le livre est lu (m. sg.)\n- La lettre est lue (f. sg. - dodajemy -e)\n- Les livres sont lus (m. pl. - dodajemy -s)\n- Les lettres sont lues (f. pl. - dodajemy -es)"
+      }
+    ],
+    "examples": [
+      { "fr": "La maison est construite par mon père.", "pl": "Dom jest budowany przez mojego ojca.", "notePl": "maison jest r. żeńskiego, stąd construite." },
+      { "fr": "Le livre est lu par l'étudiant.", "pl": "Książka jest czytana przez studenta.", "notePl": "lu to imiesłów od lire." },
+      { "fr": "Ces lettres ont été écrites hier.", "pl": "Te listy zostały napisane wczoraj.", "notePl": "écrites (r. żeński, l. mnoga)." },
+      { "fr": "Le gâteau a été mangé par les enfants.", "pl": "Ciasto zostało zjedzone przez dzieci.", "notePl": "a été mangé." }
+    ],
+    "warnings": [
+      {
+        "id": "passive-by-preposition",
+        "textPl": "Wykonawcę czynności wprowadzamy za pomocą 'par'. W nielicznych przypadkach (dotyczących uczuć lub stanów) używa się 'de' (np. Il est aimé de tous – Jest kochany przez wszystkich)."
+      }
+    ]
+  },
+  "rules": [
+    {
+      "id": "passive-formation",
+      "titlePl": "Budowa strony biernej",
+      "explanationPl": "podmiot + être w odpowiednim czasie + participe passé (uzgodniony z podmiotem) + par + wykonawca."
+    }
+  ]
+}

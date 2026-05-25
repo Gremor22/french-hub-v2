@@ -1,0 +1,53 @@
+{
+  "id": "futur-anterieur",
+  "level": "B1",
+  "order": 402,
+  "status": "planned",
+  "prerequisites": ["subject-pronouns", "futur-simple", "passe-compose"],
+  "titlePl": "Futur antérieur",
+  "titleFr": "Le futur antérieur",
+  "shortDescription": "Przyszłość uprzednia.",
+  "descriptionPl": "Czas przyszły dokonany (le futur antérieur) opisuje czynność przyszłą, która zakończy się przed inną czynnością przyszłą lub przed określonym punktem w czasie w przyszłości.",
+  "learningGoals": [
+    "Rozumiem zastosowanie czasu futur antérieur do wyrażania czynności przeszłej w przyszłości.",
+    "Potrafię odmienić czasowniki posiłkowe avoir i être w czasie futur simple.",
+    "Właściwie stosuję futur antérieur w zdaniach ze spójnikami czasu takimi jak quand, lorsque, dès que, après que."
+  ],
+  "lessonSteps": ["lesson"],
+  "exerciseFlow": ["lesson", "recognition", "guided", "production", "checkpoint", "summary"],
+  "masteryCriteria": {
+    "requiredCorrectRate": 0.85,
+    "priorityWeakTagThreshold": 3
+  },
+  "lesson": {
+    "sections": [
+      {
+        "titlePl": "Budowa futur antérieur",
+        "contentPl": "Czas futur antérieur jest czasem złożonym. Składa się z:\n\n**czasownik posiłkowy (avoir lub être) w futur simple** + **imiesłów przeszły (participe passé)**\n\nOdmiana czasowników posiłkowych w futur simple:\n- **avoir**: j'aurai, tu auras, il aura, nous aurons, vous aurez, ils auront\n- **être**: je serai, tu seras, il sera, nous serons, vous serez, ils seront\n\nReguły wyboru czasownika posiłkowego oraz uzgadniania końcówek są **identyczne** jak w passé composé i plus-que-parfait."
+      },
+      {
+        "titlePl": "Użycie w zdaniach czasowych",
+        "contentPl": "Czas ten występuje bardzo często po spójnikach **quand** (kiedy), **dès que** / **aussitôt que** (jak tylko), **lorsque** (gdy), gdy mówimy o dwóch czynnościach w przyszłości. Czynność wcześniejsza wyrażona jest w *futur antérieur*, a późniejsza w *futur simple*:\n- Dès que j'aurai fini mes devoirs, je sortirai. (Jak tylko skończę [FA] lekcje, wyjdę [FS]).\n\nW języku polskim w obu częściach używamy zazwyczaj czasu przyszłego, ale w języku francuskim musimy zachować tę zależność czasów."
+      }
+    ],
+    "examples": [
+      { "fr": "Quand j'aurai trouvé un travail, je serai content.", "pl": "Kiedy znajdę pracę, będę zadowolony.", "notePl": "Najpierw znajdę pracę (FA: aurai trouvé), potem będę zadowolony (FS: serai)." },
+      { "fr": "Dès qu'elle sera arrivée, elle t'appellera.", "pl": "Jak tylko przyjedzie, zadzwoni do ciebie.", "notePl": "arriver odmienia się z être (sera arrivée)." },
+      { "fr": "Nous aurons fini avant ce soir.", "pl": "Skończymy przed wieczorem.", "notePl": "Czynność zakończona przed punktem w przyszłości." },
+      { "fr": "Tu auras perdu tes clés.", "pl": "Zgubisz swoje klucze.", "notePl": "auras perdu." }
+    ],
+    "warnings": [
+      {
+        "id": "fa-double-future",
+        "textPl": "W języku angielskim po 'when' używa się czasu teraźniejszego, ale we francuskim po 'quand' i 'dès que' musisz użyć czasu przyszłego (zazwyczaj futur simple lub futur antérieur dla czynności wcześniejszej)."
+      }
+    ]
+  },
+  "rules": [
+    {
+      "id": "fa-formation",
+      "titlePl": "Budowa futur antérieur",
+      "explanationPl": "podmiot + avoir/être w futur simple + participe passé."
+    }
+  ]
+}

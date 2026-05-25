@@ -1,0 +1,58 @@
+{
+  "id": "passe-compose",
+  "level": "A2",
+  "order": 301,
+  "status": "planned",
+  "prerequisites": ["subject-pronouns", "etre", "avoir"],
+  "titlePl": "Passé composé",
+  "titleFr": "Le passé composé",
+  "shortDescription": "Podstawowy czas przeszły.",
+  "descriptionPl": "Passé composé to podstawowy czas przeszły używany do opisywania zakończonych, konkretnych czynności w przeszłości. Składa się z czasownika posiłkowego (avoir lub être) i imiesłowu czasu przeszłego (participe passé).",
+  "learningGoals": [
+    "Umiem tworzyć imiesłowy czasowników regularnych (-er -> -é, -ir -> -i, -re -> -u) i znam podstawowe formy nieregularne (eu, été, fait, vu).",
+    "Wiem, które czasowniki łączą się z avoir, a które z être (reguła DR & MRS VANDERTRAMP oraz czasowniki zwrotne).",
+    "Rozumiem zasady uzgadniania imiesłowu z podmiotem przy użyciu être."
+  ],
+  "lessonSteps": ["lesson"],
+  "exerciseFlow": ["lesson", "recognition", "guided", "production", "checkpoint", "summary"],
+  "masteryCriteria": {
+    "requiredCorrectRate": 0.85,
+    "priorityWeakTagThreshold": 3
+  },
+  "lesson": {
+    "sections": [
+      {
+        "titlePl": "Budowa z czasownikiem avoir",
+        "contentPl": "Większość czasowników w passé composé łączy się z **avoir**:\n- j'ai mangé (zjadłem)\n- tu as fini (skończyłeś)\n- il a vendu (sprzedał)\n\nImiesłowy (participe passé) tworzymy przez:\n- -er -> -é (manger -> mangé)\n- -ir -> -i (finir -> fini)\n- -re -> -u (vendre -> vendu)\n\nPrzy auxiliary **avoir** imiesłów nie uzgadnia się z podmiotem."
+      },
+      {
+        "titlePl": "Budowa z czasownikiem être",
+        "contentPl": "Z czasownikiem **être** łączy się 16 czasowników ruchu i zmiany stanu (DR & MRS VANDERTRAMP) oraz wszystkie czasowniki zwrotne. Tutaj imiesłów **uzgadnia się** z podmiotem w rodzaju i liczbie (dodajemy -e dla r. żeńskiego, -s dla l. mnogiej, -es dla r. żeńskiego l. mnogiej):\n- Il est allé (On poszedł)\n- Elle est allée (Ona poszła)\n- Ils sont allés (Oni poszli)\n- Elles sont allées (One poszły)"
+      }
+    ],
+    "examples": [
+      { "fr": "J'ai mangé une pizza.", "pl": "Zjadłem pizzę.", "notePl": "Zavoir; brak uzgodnienia imiesłowu." },
+      { "fr": "Elle est allée au cinéma.", "pl": "Ona poszła do kina.", "notePl": "Z être; uzgodnienie (-e na końcu allée)." },
+      { "fr": "Nous avons fini le travail.", "pl": "Skończyliśmy pracę.", "notePl": "Imiesłów fini." },
+      { "fr": "Ils sont partis hier.", "pl": "Oni wyjechali wczoraj.", "notePl": "partir łączy się z être (Ils sont partis)." }
+    ],
+    "warnings": [
+      {
+        "id": "pc-irregular-participles",
+        "textPl": "Pamiętaj o nieregularnych imiesłowach: avoir -> eu, être -> été, faire -> fait, voir -> vu, boire -> bu, venir -> venu."
+      }
+    ]
+  },
+  "rules": [
+    {
+      "id": "pc-avoir-rule",
+      "titlePl": "Budowa z avoir",
+      "explanationPl": "podmiot + avoir (teraźniejszy) + participe passé."
+    },
+    {
+      "id": "pc-etre-rule",
+      "titlePl": "Budowa z être",
+      "explanationPl": "podmiot + être (teraźniejszy) + participe passé (uzgodniony z podmiotem)."
+    }
+  ]
+}

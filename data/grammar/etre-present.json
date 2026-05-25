@@ -1,0 +1,20 @@
+{
+  "id": "etre-present",
+  "level": "A0",
+  "order": 2,
+  "titlePl": "Czasownik être w czasie teraźniejszym",
+  "titleFr": "Le verbe être au présent",
+  "descriptionPl": "Moduł przygotowany jako miejsce na kolejną lekcję.",
+  "learningGoals": [],
+  "lesson": {
+    "sections": [],
+    "examples": [],
+    "warnings": []
+  },
+  "rules": [],
+  "mastery": {
+    "requiredCorrectRate": 0.85,
+    "requiredCheckpointRate": 0.8,
+    "requiredDifferentDays": 2
+  }
+}

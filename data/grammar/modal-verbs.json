@@ -1,0 +1,59 @@
+{
+  "id": "modal-verbs",
+  "level": "A1",
+  "order": 203,
+  "status": "planned",
+  "prerequisites": ["subject-pronouns", "etre", "avoir"],
+  "titlePl": "Czasowniki modalne",
+  "titleFr": "Les verbes modaux",
+  "shortDescription": "Chcę, mogę, muszę, wiem/umiem.",
+  "descriptionPl": "Czasowniki modalne (vouloir, pouvoir, devoir, savoir) pozwalają wyrazić chęć, możliwość, konieczność oraz umiejętność zrobienia czegoś. Są nieregularne i łączą się bezpośrednio z bezokolicznikiem.",
+  "learningGoals": [
+    "Znam odmianę vouloir (chcieć), pouvoir (móc), devoir (musieć) i savoir (wiedzieć/umieć).",
+    "Umiem zbudować zdanie z czasownikiem modalnym i bezokolicznikiem (np. Je veux manger).",
+    "Rozumiem różnicę między savoir (wiedzieć/umieć) a connaître (znać)."
+  ],
+  "lessonSteps": ["lesson"],
+  "exerciseFlow": ["lesson", "recognition", "guided", "production", "checkpoint", "summary"],
+  "masteryCriteria": {
+    "requiredCorrectRate": 0.85,
+    "priorityWeakTagThreshold": 3
+  },
+  "lesson": {
+    "sections": [
+      {
+        "titlePl": "Vouloir, Pouvoir, Devoir",
+        "contentPl": "Oto ich odmiana w liczbie pojedynczej i mnogiej:\n- **vouloir** (chcieć): je veux, tu veux, il veut, nous voulons, vous voulez, ils veulent\n- **pouvoir** (móc): je peux, tu peux, il peut, nous pouvons, vous pouvez, ils peuvent\n- **devoir** (musieć): je dois, tu dois, il doit, nous devons, vous devez, ils doivent"
+      },
+      {
+        "titlePl": "Savoir oraz Savoir vs Connaître",
+        "contentPl": "- **savoir** (wiedzieć/umieć): je sais, tu sais, il sait, nous savons, vous savez, ils savent\n\nRóżnica:\n- **Savoir** stosujemy, gdy mówimy o faktach lub umiejętnościach (np. Je sais parler français – Umiem mówić po francusku; po savoir stoi bezokolicznik lub spójnik np. que, où).\n- **Connaître** stosujemy, gdy znamy osobę, miejsce lub rzecz (np. Je connais Paris – Znam Paryż; po connaître stoi zawsze rzeczownik)."
+      }
+    ],
+    "examples": [
+      { "fr": "Je veux voyager.", "pl": "Chcę podróżować.", "notePl": "vouloir + bezokolicznik." },
+      { "fr": "Tu peux m'aider?", "pl": "Możesz mi pomóc?", "notePl": "pouvoir + bezokolicznik." },
+      { "fr": "Nous devons étudier.", "pl": "Musimy się uczyć.", "notePl": "devoir + bezokolicznik." },
+      { "fr": "Je sais nager.", "pl": "Umiem pływać.", "notePl": "savoir + bezokolicznik oznacza umiejętność." },
+      { "fr": "Elle connaît mon ami.", "pl": "Ona zna mojego przyjaciela.", "notePl": "connaître + rzeczownik." }
+    ],
+    "warnings": [
+      {
+        "id": "modal-double-conjugation",
+        "textPl": "W zdaniach typu „chcę jeść” odmieniamy tylko czasownik modalny (veux), a drugi czasownik pozostaje w bezokoliczniku (manger): Je veux manger."
+      }
+    ]
+  },
+  "rules": [
+    {
+      "id": "modal-conjugation",
+      "titlePl": "Odmiana czasowników modalnych",
+      "explanationPl": "Właściwa odmiana vouloir, pouvoir, devoir, savoir."
+    },
+    {
+      "id": "savoir-vs-connaitre",
+      "titlePl": "Savoir vs Connaître",
+      "explanationPl": "Savoir + bezokolicznik/zdanie podrzędne; Connaître + rzeczownik."
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "id": "partitive-articles",
+  "level": "A1",
+  "order": 10,
+  "status": "active",
+  "prerequisites": [
+    "subject-pronouns",
+    "etre",
+    "avoir",
+    "simple-sentence",
+    "er-verbs-present",
+    "negation-ne-pas",
+    "simple-questions",
+    "indefinite-articles",
+    "definite-articles"
+  ],
+  "titlePl": "Rodzajniki cząstkowe: du / de la / de l’ / des",
+  "titleFr": "Les articles partitifs : du / de la / de l’ / des",
+  "shortDescription": "Wyrażanie nieokreślonej ilości jedzenia, picia i podobnych rzeczy.",
+  "descriptionPl": "Uczysz się mówić o pewnej, nieokreślonej ilości czegoś: kawy, zupy, wody lub warzyw.",
+  "learningGoals": [
+    "Rozpoznaję du, de la, de l’ i des.",
+    "Dobieram rodzajnik cząstkowy do rodzaju oraz liczby rzeczownika.",
+    "Używam de l’ przed rzeczownikiem zaczynającym się od samogłoski.",
+    "Odróżniam du café od le café w kontrolowanych zdaniach."
+  ],
+  "lessonSteps": ["lesson"],
+  "exerciseFlow": ["lesson", "recognition", "guided", "production", "checkpoint", "summary"],
+  "masteryCriteria": {
+    "requiredCorrectRate": 0.85,
+    "requiredCheckpointRate": 0.8,
+    "priorityWeakTagThreshold": 3,
+    "maximumSeriousErrorCounts": {
+      "partitive_wrong_gender": 2,
+      "partitive_wrong_number": 2,
+      "partitive_elision_missing": 2,
+      "partitive_definite_instead_of_partitive": 2
+    }
+  },
+  "lesson": {
+    "sections": [
+      {
+        "titlePl": "O czym mówi rodzajnik cząstkowy?",
+        "contentPl": "Rodzajnik cząstkowy wyraża nieokreśloną ilość czegoś. Po polsku często go nie tłumaczymy osobnym słowem: Je bois du café znaczy Piję kawę albo Piję trochę kawy."
+      },
+      {
+        "titlePl": "Cztery podstawowe formy",
+        "contentPl": "du stawiamy przed rzeczownikiem męskim w liczbie pojedynczej; de la przed żeńskim; de l’ przed rzeczownikiem zaczynającym się od samogłoski lub h niemego; des przed rzeczownikiem w liczbie mnogiej."
+      },
+      {
+        "titlePl": "Jedzenie i picie",
+        "contentPl": "W prostych zdaniach z boire i manger często mówimy o nieokreślonej ilości: Je bois du café. Je mange de la soupe. Je bois de l’eau. Je mange des légumes."
+      },
+      {
+        "titlePl": "Porównanie z rodzajnikiem określonym",
+        "contentPl": "Le café oznacza kawę jako znaną rzecz lub temat ogólny. Du café oznacza pewną ilość kawy. La soupe to konkretna zupa albo zupa ogólnie, a de la soupe to pewna ilość zupy."
+      },
+      {
+        "titlePl": "Najczęstsze błędy",
+        "contentPl": "Nie mieszaj du z de la, pamiętaj o de l’ przed samogłoską, nie zamieniaj des na les i nie pomijaj rodzajnika, gdy mówisz o nieokreślonej ilości."
+      }
+    ],
+    "examples": [
+      { "fr": "du café", "pl": "kawa / trochę kawy", "notePl": "Café jest rodzaju męskiego." },
+      { "fr": "du pain", "pl": "chleb / trochę chleba", "notePl": "Pain jest rodzaju męskiego." },
+      { "fr": "de la soupe", "pl": "zupa / trochę zupy", "notePl": "Soupe jest rodzaju żeńskiego." },
+      { "fr": "de l’eau", "pl": "woda / trochę wody", "notePl": "Przed samogłoską stosujemy de l’." },
+      { "fr": "de l’argent", "pl": "pieniądze / trochę pieniędzy", "notePl": "Przed samogłoską stosujemy de l’." },
+      { "fr": "des légumes", "pl": "warzywa / trochę warzyw", "notePl": "Des występuje przed liczbą mnogą." }
+    ],
+    "warnings": [
+      {
+        "id": "partitive-negation-later",
+        "textPl": "W przeczeniu rodzajnik cząstkowy często zmienia się na de lub d’. To ważna notka, ale ta zmiana nie jest sprawdzana w tym module."
+      },
+      {
+        "id": "partitive-not-contraction",
+        "textPl": "Tutaj du oznacza ilość, np. du café. Formy typu de + le = du należą do osobnego późniejszego modułu."
+      }
+    ]
+  },
+  "rules": [
+    {
+      "id": "partitive-basic-form",
+      "titlePl": "du / de la / de l’ / des",
+      "explanationPl": "Dobierz formę do rodzaju, liczby i początku rzeczownika, gdy chodzi o nieokreśloną ilość."
+    }
+  ],
+  "mastery": {
+    "requiredCorrectRate": 0.85,
+    "requiredCheckpointRate": 0.8,
+    "requiredDifferentDays": 2
+  }
+}

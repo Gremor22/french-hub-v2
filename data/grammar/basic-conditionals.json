@@ -1,0 +1,58 @@
+{
+  "id": "basic-conditionals",
+  "level": "A2",
+  "order": 310,
+  "status": "planned",
+  "prerequisites": ["subject-pronouns", "imparfait", "conditionnel-present", "futur-simple"],
+  "titlePl": "Zdania warunkowe podstawowe",
+  "titleFr": "Les phrases conditionnelles (Si)",
+  "shortDescription": "Jeśli..., to...",
+  "descriptionPl": "Zdania warunkowe (tzw. Si clauses) pozwalają opisać warunek i jego skutek. Na poziomie A2 wdrażamy dwa podstawowe tryby: warunek realny (teraźniejszość/przyszłość) oraz warunek hipotezy (nierealny w teraźniejszości).",
+  "learningGoals": [
+    "Znam strukturę 1. okresu warunkowego (Si + czas teraźniejszy -> czas przyszły futur simple).",
+    "Znam strukturę 2. okresu warunkowego (Si + czas przeszły imparfait -> tryb warunkowy conditionnel présent).",
+    "Pamiętam, że bezpośrednio po spójniku Si nigdy nie stosujemy czasu futur simple ani trybu conditionnel."
+  ],
+  "lessonSteps": ["lesson"],
+  "exerciseFlow": ["lesson", "recognition", "guided", "production", "checkpoint", "summary"],
+  "masteryCriteria": {
+    "requiredCorrectRate": 0.85,
+    "priorityWeakTagThreshold": 3
+  },
+  "lesson": {
+    "sections": [
+      {
+        "titlePl": "1. okres warunkowy (Warunek możliwy)",
+        "contentPl": "Służy do opisywania warunków, które mogą zostać spełnione. Schemat to:\n\n**Si + Présent (czas teraźniejszy) -> Futur simple (czas przyszły)**\n\nPrzykład:\n- Si tu travailles bien, tu auras de bonnes notes. (Jeśli będziesz dobrze pracować, będziesz mieć dobre oceny)."
+      },
+      {
+        "titlePl": "2. okres warunkowy (Hipoteza)",
+        "contentPl": "Służy do opisywania warunków nierealnych lub mało prawdopodobnych w teraźniejszości. Schemat to:\n\n**Si + Imparfait (czas przeszły) -> Conditionnel présent (tryb warunkowy)**\n\nPrzykład:\n- Si j'étais riche, j'achèterais une villa. (Gdybym był bogaty, kupiłbym willę)."
+      }
+    ],
+    "examples": [
+      { "fr": "Si tu étudies, tu réussiras.", "pl": "Jeśli będziesz się uczyć, zdasz.", "notePl": "Si + présent (étudies) -> futur (réussiras)." },
+      { "fr": "Si j'avais de l'argent, je voyagerais.", "pl": "Gdybym miał pieniądze, podróżowałbym.", "notePl": "Si + imparfait (avais) -> conditionnel (voyagerais)." },
+      { "fr": "S'il fait beau demain, nous irons à la plage.", "pl": "Jeśli będzie ładna pogoda jutro, pójdziemy na plażę.", "notePl": "Si skraca się do s' przed il (s'il)." },
+      { "fr": "Si tu venais ce soir, je serais content.", "pl": "Gdybyś przyszedł dziś wieczorem, byłbym zadowolony.", "notePl": "Si + imparfait (venais) -> conditionnel (serais)." }
+    ],
+    "warnings": [
+      {
+        "id": "si-clause-forbidden-tenses",
+        "textPl": "Nigdy nie używaj futur simple ani conditionnel bezpośrednio po „si”! Zdanie typu „Si j'aurais...” jest kardynalnym błędem. Użyj imparfait: Si j'avais..."
+      }
+    ]
+  },
+  "rules": [
+    {
+      "id": "si-present-future",
+      "titlePl": "1. okres warunkowy",
+      "explanationPl": "si + présent -> futur simple (dla warunków realnych)."
+    },
+    {
+      "id": "si-imparfait-conditional",
+      "titlePl": "2. okres warunkowy",
+      "explanationPl": "si + imparfait -> conditionnel présent (dla hipotez)."
+    }
+  ]
+}

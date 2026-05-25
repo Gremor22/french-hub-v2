@@ -1,0 +1,58 @@
+{
+  "id": "en-y",
+  "level": "A2",
+  "order": 308,
+  "status": "planned",
+  "prerequisites": ["subject-pronouns"],
+  "titlePl": "En / y",
+  "titleFr": "Les pronoms en et y",
+  "shortDescription": "Zaimki zastępujące wyrażenia z de i à.",
+  "descriptionPl": "Zaimki przymiotne en oraz y służą do zastępowania całych wyrażeń przyimkowych, aby unikać powtórzeń w zdaniu.",
+  "learningGoals": [
+    "Używam zaimka y do zastępowania miejsc (wyrażeń z przyimkami à, dans, sur, sous, chez, en).",
+    "Używam zaimka en do zastępowania ilości i rzeczy (wyrażeń z przyimkiem de, rodzajnikami cząstkowymi lub liczbami).",
+    "Stawiam zaimki en i y we właściwym miejscu w zdaniu (przed odmienionym czasownikiem)."
+  ],
+  "lessonSteps": ["lesson"],
+  "exerciseFlow": ["lesson", "recognition", "guided", "production", "checkpoint", "summary"],
+  "masteryCriteria": {
+    "requiredCorrectRate": 0.85,
+    "priorityWeakTagThreshold": 3
+  },
+  "lesson": {
+    "sections": [
+      {
+        "titlePl": "Zaimek y (tam / do niego)",
+        "contentPl": "Zaimek **y** zastępuje wyrażenia określające miejsce, wprowadzone przez przyimki takie jak à, dans, sur, sous, chez, en, devant, derrière:\n- Tu vas à la bibliothèque? -> Oui, j'**y** vais. (Idziesz do biblioteki? -> Tak, idę tam).\n- Il habite à Paris. -> Il **y** habite. (Mieszka w Paryżu. -> Mieszka tam)."
+      },
+      {
+        "titlePl": "Zaimek en (stamtąd / stąd / tego / trochę)",
+        "contentPl": "Zaimek **en** zastępuje wyrażenia z przyimkiem **de** (często oznaczające ilość, jedzenie lub picie wprowadzone rodzajnikiem cząstkowym):\n- Tu bois du lait? -> Oui, j'**en** bois. (Pijesz mleko? -> Tak, piję je / piję trochę).\n- Gdy zastępujemy określoną ilość (np. liczbę), liczbę tę zachowujemy na końcu zdania:\n- J'ai trois livres. -> J'**en** ai trois. (Mam trzy książki. -> Mam ich trzy)."
+      }
+    ],
+    "examples": [
+      { "fr": "Tu vas à Paris? Oui, j'y vais.", "pl": "Jedziesz do Paryża? Tak, jadę tam.", "notePl": "y zastępuje à Paris." },
+      { "fr": "Il y habite depuis un an.", "pl": "Mieszka tam od roku.", "notePl": "y przed habite." },
+      { "fr": "Tu veux du gâteau? Oui, j'en veux.", "pl": "Chcesz ciasta? Tak, chcę (go/trochę).", "notePl": "en zastępuje du gâteau." },
+      { "fr": "J'en ai beaucoup.", "pl": "Mam tego dużo.", "notePl": "en zastępuje de + rzeczownik." }
+    ],
+    "warnings": [
+      {
+        "id": "en-y-position-infinitive",
+        "textPl": "Podobnie jak inne zaimki dopełnienia, en i y stoją przed bezokolicznikiem, jeśli występuje on w zdaniu: Je veux y aller (Chcę tam iść)."
+      }
+    ]
+  },
+  "rules": [
+    {
+      "id": "y-pronoun-rule",
+      "titlePl": "Zaimek y",
+      "explanationPl": "Zastępuje dopełnienia miejsca (à, dans, chez, en + rzeczownik)."
+    },
+    {
+      "id": "en-pronoun-rule",
+      "titlePl": "Zaimek en",
+      "explanationPl": "Zastępuje wyrażenia z de (często cząstkowe rodzajniki i określenia ilości)."
+    }
+  ]
+}
