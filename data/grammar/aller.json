@@ -1,58 +1,58 @@
 {
   "id": "aller",
   "level": "A1",
-  "order": 201,
-  "status": "planned",
-  "prerequisites": ["subject-pronouns", "etre", "avoir"],
-  "titlePl": "Aller",
+  "order": 19,
+  "status": "active",
+  "prerequisites": ["subject-pronouns", "etre", "avoir", "simple-sentence", "er-verbs-present", "negation-ne-pas", "simple-questions", "indefinite-articles", "definite-articles", "partitive-articles", "contracted-forms", "noun-plurals", "feminine-adjectives", "adjective-position", "possessives", "demonstratives", "place-prepositions", "countries-cities-prepositions"],
+  "titlePl": "Czasownik aller - isc / jechac",
   "titleFr": "Le verbe aller",
-  "shortDescription": "Czasownik iść/jechać oraz kierunki.",
-  "descriptionPl": "Aller to czasownik oznaczający „iść” lub „jechać”. Jest nieregularny i bardzo często używany do mówienia o przemieszczaniu się.",
+  "shortDescription": "Nieregularna odmiana aller w present i proste miejsca.",
+  "descriptionPl": "Uczysz sie szesciu form czasu terazniejszego czasownika aller oraz laczenia ich ze znanymi okresleniami miejsca.",
   "learningGoals": [
-    "Znam odmianę czasownika aller w czasie teraźniejszym.",
-    "Wiem, jak łączyć aller z przyimkami określającymi cel podróży (à, au, en, aux).",
-    "Rozumiem, jak pytać o samopoczucie przy użyciu aller (np. Comment ça va?)."
+    "Odmieniam aller w czasie terazniejszym.",
+    "Lacze poprawna forme aller ze znanym miejscem.",
+    "Rozpoznaje typowe bledy: je va, nous vont i brak przyimka miejsca."
   ],
   "lessonSteps": ["lesson"],
   "exerciseFlow": ["lesson", "recognition", "guided", "production", "checkpoint", "summary"],
   "masteryCriteria": {
-    "requiredCorrectRate": 0.85,
-    "priorityWeakTagThreshold": 3
+    "requiredCorrectRate": 0.8,
+    "priorityWeakTagThreshold": 3,
+    "maxSeriousErrors": {
+      "aller_wrong_form": 2,
+      "aller_missing_place_preposition": 2,
+      "aller_wrong_place_contraction": 2
+    }
   },
   "lesson": {
     "sections": [
       {
-        "titlePl": "Odmiana czasownika aller",
-        "contentPl": "Czasownik aller jest całkowicie nieregularny:\n- je vais (ja idę/jadę)\n- tu vas (ty idziesz/jedziesz)\n- il/elle/on va (on/ona/my idzie/jedzie)\n- nous allons (my idziemy/jedziemy)\n- vous allez (wy idziecie/jedziecie / Pan/Pani jedzie)\n- ils/elles vont (oni/one idą/jadą)"
+        "titlePl": "Aller w present",
+        "contentPl": "Aller znaczy isc albo jechac i jest nieregularny. Formy czasu terazniejszego to: je vais, tu vas, il/elle/on va, nous allons, vous allez, ils/elles vont."
       },
       {
-        "titlePl": "Przyimki kierunku",
-        "contentPl": "Gdy mówimy dokąd idziemy lub jedziemy, po aller używamy przyimka à łączącego się z rodzajnikiem:\n- à + le = au, np. Je vais au cinéma (Idę do kina).\n- à + la = à la, np. Je vais à la bibliothèque (Idę do biblioteki).\n- à + l' = à l', np. Je vais à l'école (Idę do szkoły).\n- à + les = aux, np. Je vais aux États-Unis (Jadę do Stanów Zjednoczonych).\n- Przed państwami rodzaju żeńskiego używamy en, np. Je vais en France (Jadę do Francji)."
+        "titlePl": "Aller z miejscem",
+        "contentPl": "Po odmienionym aller mozemy dodac poznana juz fraze miejsca: Je vais a la maison. Tu vas a l'ecole. Il va au cinema. Ils vont aux toilettes. Przyimki i formy sciagniete pochodza z poprzednich lekcji."
+      },
+      {
+        "titlePl": "Granice lekcji",
+        "contentPl": "Ta lekcja sprawdza tylko aller w czasie terazniejszym i proste cele ruchu. Nie uczy futur proche, trybu rozkazujacego, passe compose ani wyrazen typu ca va."
       }
     ],
     "examples": [
-      { "fr": "Je vais à Paris.", "pl": "Jadę do Paryża.", "notePl": "à przed nazwą miasta." },
-      { "fr": "Nous allons au restaurant.", "pl": "Idziemy do restauracji.", "notePl": "au = à + le." },
-      { "fr": "Ils vont en Pologne.", "pl": "Oni jadą do Polski.", "notePl": "en przed państwem rodzaju żeńskiego." },
-      { "fr": "Comment vas-tu?", "pl": "Jak się masz?", "notePl": "Dosłownie: jak idziesz?" }
+      { "fr": "Je vais à la maison.", "pl": "Idę do domu.", "notePl": "Je wymaga formy vais." },
+      { "fr": "Il va au cinéma.", "pl": "On idzie do kina.", "notePl": "Il wymaga formy va." },
+      { "fr": "Nous allons au parc.", "pl": "Idziemy do parku.", "notePl": "Nous wymaga formy allons." },
+      { "fr": "Ils vont aux toilettes.", "pl": "Oni idą do toalety.", "notePl": "Ils wymaga formy vont." }
     ],
     "warnings": [
-      {
-        "id": "aller-irregular-vont",
-        "textPl": "Uważaj na formę dla ils/elles: ils vont (nie: ils allent)."
-      }
+      { "id": "aller-irregular-present", "textPl": "Nie odmieniaj aller jak regularnego czasownika -er: pisz je vais i ils vont." },
+      { "id": "aller-no-futur-proche", "textPl": "Aller z bezokolicznikiem bedzie osobnym tematem; tutaj po aller wystepuje tylko miejsce." }
     ]
   },
   "rules": [
-    {
-      "id": "aller-conjugation",
-      "titlePl": "Odmiana aller",
-      "explanationPl": "vais, vas, va, allons, allez, vont."
-    },
-    {
-      "id": "aller-prepositions",
-      "titlePl": "Przyimki po aller",
-      "explanationPl": "à przed miastami, au/aux/en przed krajami."
-    }
-  ]
+    { "id": "aller-present-forms", "titlePl": "Odmiana", "explanationPl": "vais, vas, va, allons, allez, vont." },
+    { "id": "aller-controlled-place", "titlePl": "Cel ruchu", "explanationPl": "Po formie aller uzywamy poznanej juz frazy miejsca." }
+  ],
+  "mastery": { "requiredCorrectRate": 0.8, "requiredCheckpointRate": 0.8, "requiredDifferentDays": 1 }
 }

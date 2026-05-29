@@ -1,58 +1,104 @@
 {
   "id": "passe-compose",
-  "level": "A2",
-  "order": 301,
-  "status": "planned",
-  "prerequisites": ["subject-pronouns", "etre", "avoir"],
-  "titlePl": "Passé composé",
-  "titleFr": "Le passé composé",
-  "shortDescription": "Podstawowy czas przeszły.",
-  "descriptionPl": "Passé composé to podstawowy czas przeszły używany do opisywania zakończonych, konkretnych czynności w przeszłości. Składa się z czasownika posiłkowego (avoir lub être) i imiesłowu czasu przeszłego (participe passé).",
+  "level": "A1/A2",
+  "order": 27,
+  "status": "active",
+  "prerequisites": [
+    "subject-pronouns",
+    "etre",
+    "avoir",
+    "simple-sentence",
+    "er-verbs-present",
+    "negation-ne-pas",
+    "simple-questions",
+    "indefinite-articles",
+    "definite-articles",
+    "partitive-articles",
+    "contracted-forms",
+    "noun-plurals",
+    "feminine-adjectives",
+    "adjective-position",
+    "possessives",
+    "demonstratives",
+    "place-prepositions",
+    "countries-cities-prepositions",
+    "aller",
+    "faire",
+    "modal-verbs",
+    "reflexive-verbs",
+    "present-progressive",
+    "futur-proche",
+    "passe-recent",
+    "imperatif"
+  ],
+  "titlePl": "Passé composé: avoir + participe passé",
+  "titleFr": "Le passé composé avec avoir",
+  "shortDescription": "Czas przeszły z avoir i imiesłowem -é.",
+  "descriptionPl": "Kontrolowany passé composé z czasownikiem posiłkowym avoir i regularnymi imiesłowami czasowników -er.",
   "learningGoals": [
-    "Umiem tworzyć imiesłowy czasowników regularnych (-er -> -é, -ir -> -i, -re -> -u) i znam podstawowe formy nieregularne (eu, été, fait, vu).",
-    "Wiem, które czasowniki łączą się z avoir, a które z être (reguła DR & MRS VANDERTRAMP oraz czasowniki zwrotne).",
-    "Rozumiem zasady uzgadniania imiesłowu z podmiotem przy użyciu être."
+    "Buduję passé composé z odmienionego avoir i participe passé.",
+    "Tworzę regularny participe passé czasowników -er z końcówką -é.",
+    "Rozpoznaję typowe błędy: brak avoir, zła forma avoir, bezokolicznik lub forma teraźniejsza zamiast participe passé."
+  ],
+  "sourceRefs": [
+    {
+      "file": "/Users/damiangronkowski/Desktop/French HUB/grammar/passe_compose_fr_a1_b1.json",
+      "sections": ["passe-compose-basic-pattern", "passe-compose-avoir-er"]
+    }
   ],
   "lessonSteps": ["lesson"],
   "exerciseFlow": ["lesson", "recognition", "guided", "production", "checkpoint", "summary"],
   "masteryCriteria": {
-    "requiredCorrectRate": 0.85,
-    "priorityWeakTagThreshold": 3
+    "requiredCorrectRate": 0.8,
+    "maxSeriousErrors": {
+      "passe_compose_wrong_avoir": 2,
+      "passe_compose_participle_required": 2,
+      "passe_compose_regular_er_participle_error": 2,
+      "passe_compose_wrong_auxiliary_etre": 2
+    }
   },
   "lesson": {
     "sections": [
       {
-        "titlePl": "Budowa z czasownikiem avoir",
-        "contentPl": "Większość czasowników w passé composé łączy się z **avoir**:\n- j'ai mangé (zjadłem)\n- tu as fini (skończyłeś)\n- il a vendu (sprzedał)\n\nImiesłowy (participe passé) tworzymy przez:\n- -er -> -é (manger -> mangé)\n- -ir -> -i (finir -> fini)\n- -re -> -u (vendre -> vendu)\n\nPrzy auxiliary **avoir** imiesłów nie uzgadnia się z podmiotem."
+        "titlePl": "Do czego służy passé composé?",
+        "contentPl": "Passé composé często opisuje zakończoną czynność w przeszłości: J’ai parlé. Tu as travaillé."
       },
       {
-        "titlePl": "Budowa z czasownikiem être",
-        "contentPl": "Z czasownikiem **être** łączy się 16 czasowników ruchu i zmiany stanu (DR & MRS VANDERTRAMP) oraz wszystkie czasowniki zwrotne. Tutaj imiesłów **uzgadnia się** z podmiotem w rodzaju i liczbie (dodajemy -e dla r. żeńskiego, -s dla l. mnogiej, -es dla r. żeńskiego l. mnogiej):\n- Il est allé (On poszedł)\n- Elle est allée (Ona poszła)\n- Ils sont allés (Oni poszli)\n- Elles sont allées (One poszły)"
+        "titlePl": "Budowa z avoir",
+        "contentPl": "W tym module używamy tylko schematu: podmiot + avoir w présent + participe passé. Avoir musi pasować do osoby: j’ai, tu as, il/elle/on a, nous avons, vous avez, ils/elles ont."
+      },
+      {
+        "titlePl": "Imiesłów czasowników -er",
+        "contentPl": "Dla regularnych czasowników -er participe passé kończy się na -é: parler → parlé, regarder → regardé, travailler → travaillé, étudier → étudié."
+      },
+      {
+        "titlePl": "Czego tu nie ćwiczymy",
+        "contentPl": "Ten moduł nie uczy passé composé z être, czasowników ruchu, czasowników zwrotnych, uzgodnienia imiesłowu, przeczeń ani pytań."
       }
     ],
     "examples": [
-      { "fr": "J'ai mangé une pizza.", "pl": "Zjadłem pizzę.", "notePl": "Zavoir; brak uzgodnienia imiesłowu." },
-      { "fr": "Elle est allée au cinéma.", "pl": "Ona poszła do kina.", "notePl": "Z être; uzgodnienie (-e na końcu allée)." },
-      { "fr": "Nous avons fini le travail.", "pl": "Skończyliśmy pracę.", "notePl": "Imiesłów fini." },
-      { "fr": "Ils sont partis hier.", "pl": "Oni wyjechali wczoraj.", "notePl": "partir łączy się z être (Ils sont partis)." }
+      { "fr": "J’ai parlé.", "pl": "Powiedziałem/powiedziałam. / Mówiłem/mówiłam.", "notePl": "j’ai + parlé" },
+      { "fr": "Tu as travaillé.", "pl": "Pracowałeś/pracowałaś.", "notePl": "tu as + travaillé" },
+      { "fr": "Il a regardé le film.", "pl": "On obejrzał film.", "notePl": "regarder → regardé" },
+      { "fr": "Nous avons parlé français.", "pl": "Mówiliśmy po francusku.", "notePl": "nous avons + parlé" }
     ],
     "warnings": [
       {
-        "id": "pc-irregular-participles",
-        "textPl": "Pamiętaj o nieregularnych imiesłowach: avoir -> eu, être -> été, faire -> fait, voir -> vu, boire -> bu, venir -> venu."
+        "id": "passe-compose-avoir-common-errors",
+        "textPl": "Typowe błędy: je parlé, j’ai parle, tu a parlé, nous avons parlons, je suis parlé."
       }
     ]
   },
   "rules": [
     {
-      "id": "pc-avoir-rule",
-      "titlePl": "Budowa z avoir",
-      "explanationPl": "podmiot + avoir (teraźniejszy) + participe passé."
+      "id": "passe-compose-avoir-auxiliary",
+      "titlePl": "Avoir jako posiłkowy",
+      "explanationPl": "Odmień avoir do osoby, a po nim dodaj participe passé."
     },
     {
-      "id": "pc-etre-rule",
-      "titlePl": "Budowa z être",
-      "explanationPl": "podmiot + être (teraźniejszy) + participe passé (uzgodniony z podmiotem)."
+      "id": "passe-compose-regular-er-participle",
+      "titlePl": "Participe passé -er",
+      "explanationPl": "W kontrolowanych regularnych czasownikach -er końcówka zmienia się na -é."
     }
   ]
 }

@@ -1,58 +1,114 @@
 {
   "id": "imparfait",
   "level": "A2",
-  "order": 302,
+  "order": 28,
   "status": "planned",
-  "prerequisites": ["subject-pronouns"],
-  "titlePl": "Imparfait",
+  "prerequisites": [
+    "subject-pronouns",
+    "etre",
+    "avoir",
+    "simple-sentence",
+    "er-verbs-present",
+    "negation-ne-pas",
+    "simple-questions",
+    "indefinite-articles",
+    "definite-articles",
+    "partitive-articles",
+    "contracted-forms",
+    "noun-plurals",
+    "feminine-adjectives",
+    "adjective-position",
+    "possessives",
+    "demonstratives",
+    "place-prepositions",
+    "countries-cities-prepositions",
+    "aller",
+    "faire",
+    "modal-verbs",
+    "reflexive-verbs",
+    "present-progressive",
+    "futur-proche",
+    "passe-recent",
+    "imperatif",
+    "passe-compose"
+  ],
+  "titlePl": "Imparfait — czas przeszły niedokonany/opisowy",
   "titleFr": "L'imparfait",
-  "shortDescription": "Opisy i tło w przeszłości.",
-  "descriptionPl": "Czas przeszły niedokonany (l'imparfait) służy do opisywania stanów, nawyków, powtarzających się czynności oraz tła wydarzeń w przeszłości (odpowiednik polskiego „robiłem”, „byłem”).",
+  "shortDescription": "Tło, nawyki i stany w przeszłości.",
+  "descriptionPl": "Kontrolowany imparfait: podstawowe końcówki, temat z formy nous i kilka częstych czasowników.",
   "learningGoals": [
-    "Znam metodę tworzenia tematu czasu imparfait na podstawie formy nous czasu teraźniejszego.",
-    "Znam końcówki czasu imparfait (-ais, -ais, -ait, -ions, -iez, -aient) i potrafię je poprawnie dopasować.",
-    "Znam jedyny wyjątek w temacie – czasownik être (temat ét-)."
+    "Znam końcówki imparfait: -ais, -ais, -ait, -ions, -iez, -aient.",
+    "Tworzę regularne formy z tematu nous w présent.",
+    "Rozpoznaję kontrolowane formy être, avoir i faire w imparfait."
+  ],
+  "sourceRefs": [
+    {
+      "file": "/Users/damiangronkowski/Desktop/French HUB/grammar/imparfait_fr_a1_a2.json",
+      "sections": ["imparfait-core-uses", "imparfait-formation", "imparfait-regarder-model"]
+    }
   ],
   "lessonSteps": ["lesson"],
   "exerciseFlow": ["lesson", "recognition", "guided", "production", "checkpoint", "summary"],
   "masteryCriteria": {
-    "requiredCorrectRate": 0.85,
-    "priorityWeakTagThreshold": 3
+    "requiredCorrectRate": 0.8,
+    "maxSeriousErrors": {
+      "imparfait_wrong_ending": 2,
+      "imparfait_subject_ending_mismatch": 2,
+      "imparfait_present_used": 2,
+      "imparfait_etre_irregular_error": 2
+    }
   },
   "lesson": {
     "sections": [
       {
-        "titlePl": "Tworzenie formy imparfait",
-        "contentPl": "Aby utworzyć formę imparfait:\n1. Weź formę czasownika dla **nous** w czasie teraźniejszym (np. nous parlons, nous finissons, nous vendons).\n2. Odetnij końcówkę **-ons** (zostaje temat: parl-, finiss-, vend-).\n3. Dodaj końcówki czasu imparfait:\n- je **-ais** (np. je parlais)\n- tu **-ais** (np. tu parlais)\n- il/elle/on **-ait** (np. il parlait)\n- nous **-ions** (np. nous parlions)\n- vous **-iez** (np. vous parliez)\n- ils/elles **-aient** (np. ils parlaient)"
+        "titlePl": "Do czego służy imparfait?",
+        "contentPl": "Imparfait opisuje tło, stan, dawny nawyk albo czynność trwającą w przeszłości: Je parlais français. Vous étiez calmes."
       },
       {
-        "titlePl": "Wyjątek: czasownik être",
-        "contentPl": "Czasownik être jest jedynym wyjątkiem w temacie czasu imparfait. Używa tematu **ét-** oraz standardowych końcówek:\n- j'étais (byłem)\n- tu étais\n- il/elle/on était\n- nous étions\n- vous étiez\n- ils/elles étaient"
+        "titlePl": "Jak tworzyć formę",
+        "contentPl": "Najczęściej bierzemy formę nous w présent, usuwamy -ons i dodajemy końcówki: je -ais, tu -ais, il/elle/on -ait, nous -ions, vous -iez, ils/elles -aient."
+      },
+      {
+        "titlePl": "Kontrolowane czasowniki",
+        "contentPl": "Regularne wzory: parler → je parlais, regarder → il regardait, travailler → ils travaillaient. Avoir: j’avais, nous avions. Faire: je faisais, ils faisaient."
+      },
+      {
+        "titlePl": "être jest nieregularne",
+        "contentPl": "être ma temat ét-: j’étais, tu étais, il était, nous étions, vous étiez, ils étaient. Przed samogłoską piszemy j’étais, nie je étais."
+      },
+      {
+        "titlePl": "Czego tu nie ćwiczymy",
+        "contentPl": "Ten moduł nie uczy kontrastu passé composé vs imparfait, plus-que-parfait, zdań złożonych, pytań ani przeczeń w imparfait."
       }
     ],
     "examples": [
-      { "fr": "Quand j'étais jeune, j'habitais à Paris.", "pl": "Kiedy byłem młody, mieszkałem w Paryżu.", "notePl": "Opis stanu i tła w przeszłości." },
-      { "fr": "Nous finissions nos devoirs.", "pl": "Kończyliśmy nasze zadania domowe.", "notePl": "Czynność niedokonana." },
-      { "fr": "Il achetait des cadeaux tous les ans.", "pl": "Kupował prezenty każdego roku.", "notePl": "Zwyczaj w przeszłości." },
-      { "fr": "Pendant qu'il dansait...", "pl": "Podczas gdy on tańczył...", "notePl": "Opis trwającej czynności." }
+      { "fr": "Je parlais français.", "pl": "Mówiłem/mówiłam po francusku.", "notePl": "parl- + -ais" },
+      { "fr": "Il regardait le film.", "pl": "On oglądał film.", "notePl": "regard- + -ait" },
+      { "fr": "Nous avions une voiture.", "pl": "Mieliśmy samochód.", "notePl": "avoir: avions" },
+      { "fr": "J’étais étudiant.", "pl": "Byłem studentem.", "notePl": "être: ét-" }
     ],
     "warnings": [
       {
-        "id": "imparfait-endings-pronunciation",
-        "textPl": "Końcówki -ais, -ais, -ait oraz -aient wymawiamy tak samo (jako otwarte „e”). Różnią się one wyłącznie pisownią!"
+        "id": "imparfait-common-errors",
+        "textPl": "Typowe błędy: je parlait, il parlais, nous parlons, vous regardez, je étais, nous avons."
       }
     ]
   },
   "rules": [
     {
-      "id": "imparfait-formation-rule",
-      "titlePl": "Budowa czasu imparfait",
-      "explanationPl": "Temat formy nous + końcówki -ais, -ais, -ait, -ions, -iez, -aient."
+      "id": "imparfait-regular-endings",
+      "titlePl": "Końcówki imparfait",
+      "explanationPl": "Końcówki są stałe: -ais, -ais, -ait, -ions, -iez, -aient."
     },
     {
-      "id": "imparfait-etre-exception",
-      "titlePl": "Wyjątek être",
-      "explanationPl": "être przyjmuje w imparfait nieregularny temat ét-."
+      "id": "imparfait-nous-stem",
+      "titlePl": "Temat z nous",
+      "explanationPl": "Dla regularnych form bierzemy temat z formy nous w présent po odjęciu -ons."
+    },
+    {
+      "id": "imparfait-etre-irregular",
+      "titlePl": "être",
+      "explanationPl": "Être używa nieregularnego tematu ét-."
     }
   ]
 }

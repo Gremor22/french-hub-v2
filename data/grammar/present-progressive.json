@@ -1,58 +1,71 @@
 {
   "id": "present-progressive",
   "level": "A1",
-  "order": 205,
-  "status": "planned",
-  "prerequisites": ["etre"],
-  "titlePl": "Présent progressif",
+  "order": 23,
+  "status": "active",
+  "prerequisites": ["subject-pronouns", "etre", "avoir", "simple-sentence", "er-verbs-present", "negation-ne-pas", "simple-questions", "indefinite-articles", "definite-articles", "partitive-articles", "contracted-forms", "noun-plurals", "feminine-adjectives", "adjective-position", "possessives", "demonstratives", "place-prepositions", "countries-cities-prepositions", "aller", "faire", "modal-verbs", "reflexive-verbs"],
+  "titlePl": "Présent progressif: être en train de + infinitif",
   "titleFr": "Le présent progressif",
-  "shortDescription": "être en train de i czynności trwające.",
-  "descriptionPl": "Czas teraźniejszy ciągły (le présent progressif) służy do wyrażenia czynności, która dzieje się dokładnie w tym momencie. Tworzy się go za pomocą konstrukcji „être en train de” oraz bezokolicznika.",
+  "shortDescription": "Właśnie coś robię: être en train de.",
+  "descriptionPl": "Kontrolowana konstrukcja présent progressif do podkreślenia czynności trwającej właśnie teraz.",
   "learningGoals": [
-    "Rozumiem zastosowanie konstrukcji être en train de.",
-    "Potrafię odmienić czasownik être i połączyć go z wyrażeniem en train de.",
-    "Umiem wstawić odpowiedni bezokolicznik i pamiętam o ściągnięciu de do d' przed samogłoską."
+    "Buduję zdanie z odmienionym être i en train de.",
+    "Zostawiam drugi czasownik w bezokoliczniku.",
+    "Stosuję d' przed bezokolicznikiem zaczynającym się samogłoską."
   ],
   "lessonSteps": ["lesson"],
   "exerciseFlow": ["lesson", "recognition", "guided", "production", "checkpoint", "summary"],
   "masteryCriteria": {
-    "requiredCorrectRate": 0.85,
-    "priorityWeakTagThreshold": 3
+    "requiredCorrectRate": 0.8,
+    "priorityWeakTagThreshold": 3,
+    "maxSeriousErrors": {
+      "present_progressive_wrong_etre": 2,
+      "present_progressive_missing_de": 2,
+      "present_progressive_infinitive_required": 2,
+      "present_progressive_de_elision_required": 2
+    }
   },
   "lesson": {
     "sections": [
       {
-        "titlePl": "Budowa konstrukcji",
-        "contentPl": "Struktura présent progressif wygląda następująco:\n\n**[Podmiot] + [odmieniony czasownik être] + en train de + [bezokolicznik]**\n\nPrzykłady:\n- Je suis en train de manger. (Właśnie jem / Jestem w trakcie jedzenia).\n- Tu es en train de lire. (Właśnie czytasz)."
+        "titlePl": "Czynność właśnie w toku",
+        "contentPl": "Présent progressif podkreśla, że czynność trwa właśnie teraz. Używamy schematu: podmiot + odmienione être + en train de/d' + bezokolicznik."
       },
       {
-        "titlePl": "Przed samogłoską",
-        "contentPl": "Przyimek de skraca się do d' przed samogłoską lub niemym h:\n- Il est en train d'étudier. (On właśnie się uczy)."
+        "titlePl": "Être pasuje do osoby",
+        "contentPl": "Forma être zależy od podmiotu: je suis, tu es, il/elle/on est, nous sommes, vous êtes, ils/elles sont. Przykład: Nous sommes en train de parler français."
+      },
+      {
+        "titlePl": "Bezokolicznik i elizja",
+        "contentPl": "Po en train de drugi czasownik pozostaje w bezokoliczniku: de parler, de travailler, de regarder. Przed samogłoską de skraca się do d': Elle est en train d'étudier."
+      },
+      {
+        "titlePl": "Zakres lekcji",
+        "contentPl": "Ćwiczymy tylko zdania twierdzące z parler, travailler, regarder i étudier. Nie ćwiczymy tu negacji, pytań, futur proche ani konstrukcji zwrotnych."
       }
     ],
     "examples": [
-      { "fr": "Je suis en train de parler.", "pl": "Właśnie mówię.", "notePl": "Czynność dzieje się w tym momencie." },
-      { "fr": "Nous sommes en train de travailler.", "pl": "Właśnie pracujemy.", "notePl": "être odmienione dla nous: sommes." },
-      { "fr": "Qu'est-ce que tu es en train de faire?", "pl": "Co właśnie robisz?", "notePl": "Pytanie o czynność w toku." },
-      { "fr": "Elle est en train d'écouter de la musique.", "pl": "Ona właśnie słucha muzyki.", "notePl": "d' przed samogłoską é." }
+      { "fr": "Je suis en train de parler.", "pl": "Właśnie mówię.", "notePl": "Être ma formę suis." },
+      { "fr": "Tu es en train de travailler.", "pl": "Właśnie pracujesz.", "notePl": "Po de występuje bezokolicznik." },
+      { "fr": "Elle est en train d'étudier.", "pl": "Ona właśnie się uczy.", "notePl": "Przed samogłoską używamy d'." },
+      { "fr": "Nous sommes en train de parler français.", "pl": "Właśnie mówimy po francusku.", "notePl": "Konstrukcja może mieć prosty dodatek." }
     ],
     "warnings": [
-      {
-        "id": "progressive-infinitive-only",
-        "textPl": "Czasownik występujący po „être en train de” musi być w bezokoliczniku, nie odmieniamy go!"
-      }
+      { "id": "progressive-etre", "textPl": "Nie pomijaj être i dopasuj jego formę do osoby." },
+      { "id": "progressive-infinitive", "textPl": "Po en train de wpisujemy bezokolicznik, nie formę odmienioną." },
+      { "id": "progressive-elision", "textPl": "Przed étudier potrzebne jest d': en train d'étudier." }
     ]
   },
   "rules": [
     {
-      "id": "progressive-structure",
-      "titlePl": "Struktura en train de",
-      "explanationPl": "podmiot + être + en train de + bezokolicznik."
+      "id": "present-progressive-controlled",
+      "titlePl": "Être + en train de/d' + bezokolicznik",
+      "explanationPl": "Odmieniamy être, a czasownik czynności pozostaje w bezokoliczniku."
     },
     {
-      "id": "progressive-elision",
-      "titlePl": "Elizja de -> d'",
-      "explanationPl": "de skraca się do d' przed samogłoską."
+      "id": "present-progressive-elision-controlled",
+      "titlePl": "de przechodzi w d' przed samogłoską",
+      "explanationPl": "Przy kontrolowanym czasowniku étudier mówimy en train d'étudier."
     }
   ]
 }

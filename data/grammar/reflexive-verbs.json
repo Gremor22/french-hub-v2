@@ -1,58 +1,70 @@
 {
   "id": "reflexive-verbs",
   "level": "A1",
-  "order": 204,
-  "status": "planned",
-  "prerequisites": ["subject-pronouns", "er-verbs-present"],
+  "order": 22,
+  "status": "active",
+  "prerequisites": ["subject-pronouns", "etre", "avoir", "simple-sentence", "er-verbs-present", "negation-ne-pas", "simple-questions", "indefinite-articles", "definite-articles", "partitive-articles", "contracted-forms", "noun-plurals", "feminine-adjectives", "adjective-position", "possessives", "demonstratives", "place-prepositions", "countries-cities-prepositions", "aller", "faire", "modal-verbs"],
   "titlePl": "Czasowniki zwrotne",
-  "titleFr": "Les verbes pronominaux",
-  "shortDescription": "se lever, s'appeler i zaimek zwrotny.",
-  "descriptionPl": "Czasowniki zwrotne (les verbes pronominaux) to takie, które określają czynności wykonywane na samym sobie (np. czesać się, nazywać się). Wymagają użycia zaimka zwrotnego pasującego do podmiotu.",
+  "titleFr": "Les verbes pronominaux au présent",
+  "shortDescription": "Myję się, wstaję i nazywam się.",
+  "descriptionPl": "Podstawowe czasowniki zwrotne w présent: odpowiedni zaimek zwrotny i kontrolowana odmiana czasownika.",
   "learningGoals": [
-    "Znam zaimki zwrotne dla wszystkich osób (me, te, se, nous, vous, se).",
-    "Umiem odmieniać czasowniki zwrotne w czasie teraźniejszym (np. se lever).",
-    "Pamiętam o elizji zaimka zwrotnego przed samogłoską (np. m'appelle)."
+    "Dobieram zaimek zwrotny do osoby.",
+    "Odmieniam se laver, se lever, se coucher i s'appeler w présent.",
+    "Stosuję elizję m'/t'/s' przed samogłoską."
   ],
   "lessonSteps": ["lesson"],
   "exerciseFlow": ["lesson", "recognition", "guided", "production", "checkpoint", "summary"],
   "masteryCriteria": {
-    "requiredCorrectRate": 0.85,
-    "priorityWeakTagThreshold": 3
+    "requiredCorrectRate": 0.8,
+    "priorityWeakTagThreshold": 3,
+    "maxSeriousErrors": {
+      "reflexive_pronoun_wrong": 2,
+      "reflexive_elision_missing": 2,
+      "reflexive_wrong_verb_form": 2
+    }
   },
   "lesson": {
     "sections": [
       {
-        "titlePl": "Zaimki zwrotne (Les pronoms réfléchis)",
-        "contentPl": "Każda osoba ma przypisany swój zaimek zwrotny:\n- je **me** / **m'** (się / siebie)\n- tu **te** / **t'**\n- il/elle/on **se** / **s'**\n- nous **nous** (nas / się)\n- vous **vous** (was / się)\n- ils/elles **se** / **s'**\n\nPrzed samogłoską lub niemym h zaimki me, te, se skracają się do m', t', s'."
+        "titlePl": "Zaimek zwrotny pasuje do osoby",
+        "contentPl": "Przed czasownikiem zwrotnym stoi mały zaimek: je me, tu te, il/elle/on se, nous nous, vous vous, ils/elles se. Dlatego mówimy Je me lave i Nous nous lavons."
       },
       {
-        "titlePl": "Odmiana na przykładach",
-        "contentPl": "**se lever** (wstawać):\n- je me lève (ja wstaję)\n- tu te lèves\n- il se lève\n- nous nous levons\n- vous vous levez\n- ils se lèvent\n\n**s'appeler** (nazywać się):\n- je m'appelle\n- tu t'appelles\n- il s'appelle\n- nous nous appelons\n- vous vous appelez\n- ils s'appellent"
+        "titlePl": "Czasownik też się odmienia",
+        "contentPl": "Ćwiczymy cztery czasowniki w présent: se laver (myć się), se lever (wstawać), se coucher (kłaść się spać) i s'appeler (nazywać się). Przykłady: Tu te laves. Je me lève. Elle se couche."
+      },
+      {
+        "titlePl": "Elizja przed samogłoską",
+        "contentPl": "Przed samogłoską me, te i se skracają się do m', t' i s': Je m'appelle, Tu t'appelles, Il s'appelle."
+      },
+      {
+        "titlePl": "Zakres lekcji",
+        "contentPl": "Ćwiczymy tylko proste zdania twierdzące w czasie teraźniejszym. Nie ćwiczymy jeszcze negacji, pytań, passé composé ani połączeń z czasownikami modalnymi."
       }
     ],
     "examples": [
-      { "fr": "Je me lève à sept heures.", "pl": "Wstaję o siódmej godzinie.", "notePl": "Zaimek me przed czasownikiem." },
-      { "fr": "Comment tu t'appelles?", "pl": "Jak się nazywasz?", "notePl": "t' przed samogłoską." },
-      { "fr": "Nous nous habillons.", "pl": "Ubieramy się.", "notePl": "Pierwsze nous to podmiot, drugie nous to zaimek zwrotny." },
-      { "fr": "Ils se lavent.", "pl": "Oni się myją.", "notePl": "se przed czasownikiem." }
+      { "fr": "Je me lave.", "pl": "Myję się.", "notePl": "Zaimek me odpowiada osobie je." },
+      { "fr": "Nous nous lavons.", "pl": "Myjemy się.", "notePl": "Pierwsze nous jest podmiotem, drugie zaimkiem zwrotnym." },
+      { "fr": "Je me lève.", "pl": "Wstaję.", "notePl": "Czasownik główny jest odmieniony." },
+      { "fr": "Je m'appelle Damian.", "pl": "Nazywam się Damian.", "notePl": "Przed samogłoską występuje m'." }
     ],
     "warnings": [
-      {
-        "id": "reflexive-double-pronoun",
-        "textPl": "Dla nous i vous zaimki podmiotu i zwrotne brzmią tak samo (nous nous ..., vous vous ...). Nie pomijaj żadnego z nich!"
-      }
+      { "id": "reflexive-pronoun", "textPl": "Nie zamieniaj osoby zaimka: je me lave, nie je se lave." },
+      { "id": "reflexive-form", "textPl": "Nie zostawiaj bezokolicznika po podmiocie: je me lave, nie je me laver." },
+      { "id": "reflexive-elision", "textPl": "Przed appeler potrzebna jest elizja: je m'appelle, nie je me appelle." }
     ]
   },
   "rules": [
     {
-      "id": "reflexive-pronouns",
-      "titlePl": "Zaimki zwrotne",
-      "explanationPl": "Dopasowanie zaimka: me, te, se, nous, vous, se."
+      "id": "reflexive-pronoun-present",
+      "titlePl": "Podmiot + zaimek zwrotny + czasownik",
+      "explanationPl": "Zaimek zwrotny zależy od osoby, a czasownik przyjmuje formę présent."
     },
     {
-      "id": "reflexive-elision",
-      "titlePl": "Elizja zaimków zwrotnych",
-      "explanationPl": "Skrócenie me/te/se do m'/t'/s' przed samogłoską."
+      "id": "reflexive-elision-controlled",
+      "titlePl": "m', t', s' przed samogłoską",
+      "explanationPl": "W kontrolowanych formach s'appeler skracamy me/te/se przed appeler."
     }
   ]
 }

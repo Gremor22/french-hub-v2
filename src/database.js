@@ -105,7 +105,7 @@ const GRAMMAR_SOURCE_FILES = {
 
 // Modules outside this set are reference-ready, but not yet safe for the
 // learner flow: they still need checkpoint coverage and validator review.
-const VALIDATOR_READY_ACTIVE_MODULES = new Set(["subject-pronouns", "etre", "avoir", "simple-sentence", "er-verbs-present", "negation-ne-pas", "simple-questions", "indefinite-articles", "definite-articles", "partitive-articles", "contracted-forms"]);
+const VALIDATOR_READY_ACTIVE_MODULES = new Set(["subject-pronouns", "etre", "avoir", "simple-sentence", "er-verbs-present", "negation-ne-pas", "simple-questions", "indefinite-articles", "definite-articles", "partitive-articles", "contracted-forms", "noun-plurals", "feminine-adjectives", "adjective-position", "possessives", "demonstratives", "place-prepositions", "countries-cities-prepositions", "aller", "faire", "modal-verbs", "reflexive-verbs", "present-progressive", "futur-proche", "passe-recent", "imperatif", "passe-compose"]);
 
 const ROADMAP_SECTIONS = [
   {
@@ -139,9 +139,9 @@ const ROADMAP_SECTIONS = [
   {
     title: "A1 Verbs and Sentence Building",
     modules: [
-      ["aller", "Aller", "Czasownik iść/jechać oraz bliska przyszłość."],
+      ["aller", "Aller", "Nieregularny czasownik iść/jechać w présent."],
       ["faire", "Faire", "Czasownik robić i podstawowe wyrażenia."],
-      ["modal-verbs", "Vouloir / pouvoir / devoir / savoir", "Chcę, mogę, muszę, wiem/umiem."],
+      ["modal-verbs", "Pouvoir / vouloir / devoir", "Mogę, chcę lub muszę coś zrobić."],
       ["reflexive-verbs", "Czasowniki zwrotne", "se lever, s'appeler i podobne."],
       ["present-progressive", "Présent progressif", "être en train de."],
       ["futur-proche", "Futur proche", "aller + infinitif."],

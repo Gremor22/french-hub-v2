@@ -1,67 +1,58 @@
 {
   "id": "faire",
   "level": "A1",
-  "order": 202,
-  "status": "planned",
-  "prerequisites": ["subject-pronouns", "etre", "avoir"],
-  "titlePl": "Faire",
+  "order": 20,
+  "status": "active",
+  "prerequisites": ["subject-pronouns", "etre", "avoir", "simple-sentence", "er-verbs-present", "negation-ne-pas", "simple-questions", "indefinite-articles", "definite-articles", "partitive-articles", "contracted-forms", "noun-plurals", "feminine-adjectives", "adjective-position", "possessives", "demonstratives", "place-prepositions", "countries-cities-prepositions", "aller"],
+  "titlePl": "Czasownik faire - robić",
   "titleFr": "Le verbe faire",
-  "shortDescription": "Czasownik robić oraz pogoda.",
-  "descriptionPl": "Faire oznacza „robić” lub „tworzyć”. Jest kluczowym czasownikiem nieregularnym, używanym w wielu wyrażeniach dotyczących pogody, sportu i codziennych zajęć.",
+  "shortDescription": "Nieregularna odmiana faire w présent i proste dopełnienia.",
+  "descriptionPl": "Uczysz się sześciu form czasu teraźniejszego czasownika faire oraz prostych zdań z rodzajnikiem i rzeczownikiem.",
   "learningGoals": [
-    "Znam odmianę czasownika faire w czasie teraźniejszym.",
-    "Potrafię opisać pogodę za pomocą wyrażeń z faire (np. Il fait beau).",
-    "Używam faire z przyimkami ściągniętymi do opisywania sportów i hobby (np. faire du ski)."
+    "Odmieniam faire w czasie teraźniejszym.",
+    "Łączę formę faire z prostym dopełnieniem rzeczownikowym.",
+    "Rozpoznaję błędy formy czasownika i brak lub zły rodzajnik."
   ],
   "lessonSteps": ["lesson"],
   "exerciseFlow": ["lesson", "recognition", "guided", "production", "checkpoint", "summary"],
   "masteryCriteria": {
-    "requiredCorrectRate": 0.85,
-    "priorityWeakTagThreshold": 3
+    "requiredCorrectRate": 0.8,
+    "priorityWeakTagThreshold": 3,
+    "maxSeriousErrors": {
+      "faire_wrong_form": 2,
+      "faire_missing_article": 2,
+      "faire_wrong_article_gender": 2
+    }
   },
   "lesson": {
     "sections": [
       {
-        "titlePl": "Odmiana czasownika faire",
-        "contentPl": "Czasownik faire jest nieregularny:\n- je fais (ja robię)\n- tu fais (ty robisz)\n- il/elle/on fait (on/ona robi)\n- nous faisons (my robimy)\n- vous faites (wy robicie)\n- ils/elles font (oni/one robią)"
+        "titlePl": "Faire w présent",
+        "contentPl": "Faire znaczy robić albo wykonywać i jest nieregularny. Formy czasu teraźniejszego to: je fais, tu fais, il/elle/on fait, nous faisons, vous faites, ils/elles font."
       },
       {
-        "titlePl": "Opis pogody (Expressions météo)",
-        "contentPl": "Do opisu pogody używamy bezosobowego „Il fait”:\n- Il fait beau (Jest ładna pogoda)\n- Il fait mauvais (Jest brzydka pogoda)\n- Il fait froid (Jest zimno)\n- Il fait chaud (Jest ciepło)"
+        "titlePl": "Proste dopełnienie",
+        "contentPl": "W tej lekcji po faire stoi prosta znana grupa rzeczownikowa, na przykład: Je fais un exercice. Elle fait une photo. Nous faisons des exercices. Rodzajnik nadal pasuje do rodzaju i liczby rzeczownika."
       },
       {
-        "titlePl": "Sporty i aktywności",
-        "contentPl": "Konstrukcja: faire + du/de la/de l'/des + rzeczownik:\n- faire du sport (uprawiać sport)\n- faire du bateau (pływać łódką)\n- faire du ski (jeździć na nartach)\n- faire une promenade (spacerować)"
+        "titlePl": "Granice lekcji",
+        "contentPl": "Nie ćwiczymy tu pogody, idiomów, faire z bezokolicznikiem, czasu przeszłego ani trybu rozkazującego. Celem jest wyłącznie présent i proste dopełnienie."
       }
     ],
     "examples": [
-      { "fr": "Qu'est-ce que tu fais?", "pl": "Co robisz?", "notePl": "Standardowe pytanie." },
-      { "fr": "Il fait froid aujourd'hui.", "pl": "Jest dzisiaj zimno.", "notePl": "Opis pogody." },
-      { "fr": "Nous faisons du ski.", "pl": "Jeździmy na nartach.", "notePl": "faire du ski." },
-      { "fr": "Vous faites vos devoirs.", "pl": "Robicie swoje zadania domowe.", "notePl": "faire ses devoirs." }
+      { "fr": "Je fais un exercice.", "pl": "Robię ćwiczenie.", "notePl": "Je wymaga formy fais." },
+      { "fr": "Elle fait une photo.", "pl": "Ona robi zdjęcie.", "notePl": "Elle wymaga formy fait." },
+      { "fr": "Nous faisons des exercices.", "pl": "Robimy ćwiczenia.", "notePl": "Nous wymaga formy faisons." },
+      { "fr": "Vous faites un travail.", "pl": "Robicie pracę.", "notePl": "Vous wymaga formy faites." }
     ],
     "warnings": [
-      {
-        "id": "faire-irregular-vous",
-        "textPl": "Uważaj na formę vous: vous faites (nie: vous faisez) oraz ils font (nie: ils faisent)."
-      }
+      { "id": "faire-irregular-present", "textPl": "Nie piszemy je fait, nous font ani vous faisez; faire ma własne formy." },
+      { "id": "faire-controlled-complement", "textPl": "W zadaniach używamy tylko kontrolowanych grup rzeczownikowych z rodzajnikiem." }
     ]
   },
   "rules": [
-    {
-      "id": "faire-conjugation",
-      "titlePl": "Odmiana faire",
-      "explanationPl": "fais, fais, fait, faisons, faites, font."
-    },
-    {
-      "id": "faire-weather",
-      "titlePl": "Wyrażenia pogodowe",
-      "explanationPl": "Il fait beau / mauvais / chaud / froid."
-    },
-    {
-      "id": "faire-activities",
-      "titlePl": "Sporty i zajęcia z faire",
-      "explanationPl": "Użycie du/de la/des po czasowniku faire."
-    }
-  ]
+    { "id": "faire-present-forms", "titlePl": "Odmiana", "explanationPl": "fais, fais, fait, faisons, faites, font." },
+    { "id": "faire-controlled-object", "titlePl": "Dopełnienie", "explanationPl": "Po faire w tym module stoi rodzajnik i znany rzeczownik." }
+  ],
+  "mastery": { "requiredCorrectRate": 0.8, "requiredCheckpointRate": 0.8, "requiredDifferentDays": 1 }
 }

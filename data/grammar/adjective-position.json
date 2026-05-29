@@ -1,62 +1,79 @@
 {
   "id": "adjective-position",
   "level": "A1",
-  "order": 107,
-  "status": "planned",
-  "prerequisites": ["subject-pronouns", "etre", "avoir", "feminine-adjectives"],
+  "order": 14,
+  "status": "active",
+  "prerequisites": [
+    "subject-pronouns",
+    "etre",
+    "avoir",
+    "simple-sentence",
+    "er-verbs-present",
+    "negation-ne-pas",
+    "simple-questions",
+    "indefinite-articles",
+    "definite-articles",
+    "partitive-articles",
+    "contracted-forms",
+    "noun-plurals",
+    "feminine-adjectives"
+  ],
   "titlePl": "Miejsce przymiotnika",
   "titleFr": "La place de l'adjectif",
-  "shortDescription": "Przymiotniki przed i po rzeczowniku (BANGS).",
-  "descriptionPl": "Większość przymiotników we francuskim stawia się po rzeczowniku, ale grupa najpopularniejszych przymiotników stoi przed nim.",
+  "shortDescription": "Podstawowy szyk przymiotnika przy rzeczowniku.",
+  "descriptionPl": "Uczysz się, które proste przymiotniki stawiać po rzeczowniku, a które przed nim.",
   "learningGoals": [
-    "Rozumiem, że większość przymiotników we francuskim stawia się po rzeczowniku.",
-    "Znam i stosuję regułę BANGS (Beauty, Age, Numbers, Goodness, Size) określającą przymiotniki przed rzeczownikiem.",
-    "Wiem, że gdy przymiotnik stoi przed rzeczownikiem w l. mnogiej, des skraca się do de."
+    "Rozumiem, że większość przymiotników stoi po rzeczowniku.",
+    "Stawiam znane krótkie przymiotniki petit i grand przed rzeczownikiem.",
+    "Zachowuję poznaną zgodność rodzaju w prostych grupach rzeczownikowych."
   ],
   "lessonSteps": ["lesson"],
   "exerciseFlow": ["lesson", "recognition", "guided", "production", "checkpoint", "summary"],
   "masteryCriteria": {
     "requiredCorrectRate": 0.85,
-    "priorityWeakTagThreshold": 3
+    "requiredCheckpointRate": 0.8,
+    "priorityWeakTagThreshold": 3,
+    "maximumSeriousErrorCounts": {
+      "adjective_position_wrong_order": 2,
+      "adjective_position_wrong_agreement": 2
+    }
   },
   "lesson": {
     "sections": [
       {
-        "titlePl": "Zasada BANGS",
-        "contentPl": "Przymiotniki stojące PRZED rzeczownikiem można zapamiętać dzięki skrótowi BANGS:\n- B (Beauty - uroda): beau/belle, joli/jolie\n- A (Age - wiek): jeune, vieux/vieille, nouveau/nouvelle\n- N (Numbers - liczby): premier, deux (wszystkie liczebniki)\n- G (Goodness - dobroć): bon/bonne, mauvais/mauvaise\n- S (Size - wielkość): grand/grande, petit/petite, gros/grosse"
+        "titlePl": "Najczęstszy szyk",
+        "contentPl": "W języku francuskim wiele przymiotników stoi po rzeczowniku: une voiture rouge, un livre intéressant."
       },
       {
-        "titlePl": "Skracanie des -> de",
-        "contentPl": "Gdy przymiotnik stojący przed rzeczownikiem występuje w liczbie mnogiej, rodzajnik des skraca się do de:\n- des chiens -> de grands chiens."
+        "titlePl": "Częste krótkie przymiotniki",
+        "contentPl": "Niektóre bardzo częste krótkie przymiotniki stoją przed rzeczownikiem. W tej lekcji ćwiczymy petit/petite oraz grand/grande: une petite voiture, une grande maison."
+      },
+      {
+        "titlePl": "Zgodność nadal obowiązuje",
+        "contentPl": "Pozycja nie usuwa zgodności rodzaju: un petit livre, ale une petite voiture."
       }
     ],
     "examples": [
-      { "fr": "un tatou intelligent", "pl": "inteligentny pancernik", "notePl": "intelligent stoi PO rzeczowniku." },
-      { "fr": "un petit tatou", "pl": "mały pancernik", "notePl": "petit stoi PRZED rzeczownikiem (Size)." },
-      { "fr": "de beaux tableaux", "pl": "piękne obrazy", "notePl": "des zmienia się w de przed przymiotnikiem beaux." }
+      { "fr": "une voiture rouge", "pl": "czerwony samochód", "notePl": "Kolor stoi po rzeczowniku." },
+      { "fr": "un livre intéressant", "pl": "interesująca książka", "notePl": "Dłuższy opis stoi po rzeczowniku." },
+      { "fr": "une maison calme", "pl": "spokojny dom", "notePl": "Zwykły opis stoi po rzeczowniku." },
+      { "fr": "une petite voiture", "pl": "mały samochód", "notePl": "Petite stoi przed rzeczownikiem." },
+      { "fr": "une grande maison", "pl": "duży dom", "notePl": "Grande stoi przed rzeczownikiem." }
     ],
     "warnings": [
       {
-        "id": "bangs-warn",
-        "textPl": "Stawianie przymiotników typu grand czy petit po rzeczowniku jest poważnym błędem szyku."
+        "id": "adjective-position-controlled-scope",
+        "textPl": "W tej lekcji nie ćwiczymy pełnej listy wyjątków, zmiany znaczenia ani przymiotników w liczbie mnogiej."
       }
     ]
   },
   "rules": [
-    {
-      "id": "adjective-post-noun",
-      "titlePl": "Przymiotniki po rzeczowniku",
-      "explanationPl": "Większość przymiotników (narodowości, kolory, kształty, długie przymiotniki) stawia się po rzeczowniku."
-    },
-    {
-      "id": "adjective-pre-noun-bangs",
-      "titlePl": "Reguła BANGS",
-      "explanationPl": "Przymiotniki określające piękno (Beauty), wiek (Age), liczebniki (Numbers), jakość (Goodness) i wielkość (Size) stoją przed rzeczownikiem."
-    }
+    { "id": "adjective-after-noun-default", "titlePl": "Po rzeczowniku", "explanationPl": "Kolory i wiele zwykłych opisów stawiamy po rzeczowniku." },
+    { "id": "adjective-before-noun-common", "titlePl": "Przed rzeczownikiem", "explanationPl": "W kontrolowanych przykładach petit/petite i grand/grande stoją przed rzeczownikiem." }
   ],
   "mastery": {
     "requiredCorrectRate": 0.85,
     "requiredCheckpointRate": 0.8,
-    "requiredDifferentDays": 2
+    "requiredDifferentDays": 1
   }
 }

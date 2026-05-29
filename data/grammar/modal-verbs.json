@@ -1,59 +1,65 @@
 {
   "id": "modal-verbs",
   "level": "A1",
-  "order": 203,
-  "status": "planned",
-  "prerequisites": ["subject-pronouns", "etre", "avoir"],
-  "titlePl": "Czasowniki modalne",
-  "titleFr": "Les verbes modaux",
-  "shortDescription": "Chcę, mogę, muszę, wiem/umiem.",
-  "descriptionPl": "Czasowniki modalne (vouloir, pouvoir, devoir, savoir) pozwalają wyrazić chęć, możliwość, konieczność oraz umiejętność zrobienia czegoś. Są nieregularne i łączą się bezpośrednio z bezokolicznikiem.",
+  "order": 21,
+  "status": "active",
+  "prerequisites": ["subject-pronouns", "etre", "avoir", "simple-sentence", "er-verbs-present", "negation-ne-pas", "simple-questions", "indefinite-articles", "definite-articles", "partitive-articles", "contracted-forms", "noun-plurals", "feminine-adjectives", "adjective-position", "possessives", "demonstratives", "place-prepositions", "countries-cities-prepositions", "aller", "faire"],
+  "titlePl": "Czasowniki modalne: pouvoir, vouloir, devoir",
+  "titleFr": "Pouvoir, vouloir et devoir au présent",
+  "shortDescription": "Mogę, chcę i muszę coś zrobić.",
+  "descriptionPl": "Trzy częste czasowniki modalne w présent oraz prosty szyk: odmieniony czasownik modalny + bezokolicznik.",
   "learningGoals": [
-    "Znam odmianę vouloir (chcieć), pouvoir (móc), devoir (musieć) i savoir (wiedzieć/umieć).",
-    "Umiem zbudować zdanie z czasownikiem modalnym i bezokolicznikiem (np. Je veux manger).",
-    "Rozumiem różnicę między savoir (wiedzieć/umieć) a connaître (znać)."
+    "Odmieniam pouvoir, vouloir i devoir w présent.",
+    "Buduję proste zdanie: modalny + bezokolicznik.",
+    "Nie odmieniam drugiego czasownika po modalnym."
   ],
   "lessonSteps": ["lesson"],
   "exerciseFlow": ["lesson", "recognition", "guided", "production", "checkpoint", "summary"],
   "masteryCriteria": {
-    "requiredCorrectRate": 0.85,
-    "priorityWeakTagThreshold": 3
+    "requiredCorrectRate": 0.8,
+    "priorityWeakTagThreshold": 3,
+    "maxSeriousErrors": {
+      "modal_wrong_form": 2,
+      "modal_infinitive_required": 2,
+      "modal_subject_form_mismatch": 2
+    }
   },
   "lesson": {
     "sections": [
       {
-        "titlePl": "Vouloir, Pouvoir, Devoir",
-        "contentPl": "Oto ich odmiana w liczbie pojedynczej i mnogiej:\n- **vouloir** (chcieć): je veux, tu veux, il veut, nous voulons, vous voulez, ils veulent\n- **pouvoir** (móc): je peux, tu peux, il peut, nous pouvons, vous pouvez, ils peuvent\n- **devoir** (musieć): je dois, tu dois, il doit, nous devons, vous devez, ils doivent"
+        "titlePl": "Trzy czasowniki modalne",
+        "contentPl": "Pouvoir znaczy móc, vouloir znaczy chcieć, a devoir znaczy musieć. Są nieregularne: je peux / veux / dois; tu peux / veux / dois; il, elle, on peut / veut / doit; nous pouvons / voulons / devons; vous pouvez / voulez / devez; ils, elles peuvent / veulent / doivent."
       },
       {
-        "titlePl": "Savoir oraz Savoir vs Connaître",
-        "contentPl": "- **savoir** (wiedzieć/umieć): je sais, tu sais, il sait, nous savons, vous savez, ils savent\n\nRóżnica:\n- **Savoir** stosujemy, gdy mówimy o faktach lub umiejętnościach (np. Je sais parler français – Umiem mówić po francusku; po savoir stoi bezokolicznik lub spójnik np. que, où).\n- **Connaître** stosujemy, gdy znamy osobę, miejsce lub rzecz (np. Je connais Paris – Znam Paryż; po connaître stoi zawsze rzeczownik)."
+        "titlePl": "Modalny + bezokolicznik",
+        "contentPl": "Odmieniamy pierwszy czasownik, a drugi zostaje w bezokoliczniku: Je peux parler. Tu veux travailler. Il doit étudier. Nous pouvons regarder le film."
+      },
+      {
+        "titlePl": "Zakres tej lekcji",
+        "contentPl": "Ćwiczymy tylko présent i krótkie zdania twierdzące. Nie ćwiczymy jeszcze pytań, negacji, form grzecznościowych, czasów przeszłych ani innych znaczeń czasowników modalnych."
       }
     ],
     "examples": [
-      { "fr": "Je veux voyager.", "pl": "Chcę podróżować.", "notePl": "vouloir + bezokolicznik." },
-      { "fr": "Tu peux m'aider?", "pl": "Możesz mi pomóc?", "notePl": "pouvoir + bezokolicznik." },
-      { "fr": "Nous devons étudier.", "pl": "Musimy się uczyć.", "notePl": "devoir + bezokolicznik." },
-      { "fr": "Je sais nager.", "pl": "Umiem pływać.", "notePl": "savoir + bezokolicznik oznacza umiejętność." },
-      { "fr": "Elle connaît mon ami.", "pl": "Ona zna mojego przyjaciela.", "notePl": "connaître + rzeczownik." }
+      { "fr": "Je peux parler.", "pl": "Mogę mówić.", "notePl": "pouvoir + bezokolicznik." },
+      { "fr": "Tu veux travailler.", "pl": "Chcesz pracować.", "notePl": "vouloir + bezokolicznik." },
+      { "fr": "Il doit étudier.", "pl": "On musi studiować.", "notePl": "devoir + bezokolicznik." },
+      { "fr": "Nous pouvons regarder le film.", "pl": "Możemy oglądać film.", "notePl": "Drugi czasownik pozostaje w bezokoliczniku." }
     ],
     "warnings": [
-      {
-        "id": "modal-double-conjugation",
-        "textPl": "W zdaniach typu „chcę jeść” odmieniamy tylko czasownik modalny (veux), a drugi czasownik pozostaje w bezokoliczniku (manger): Je veux manger."
-      }
+      { "id": "modal-form", "textPl": "Uważaj na nieregularną formę czasownika modalnego: nie mów je peut ani ils doit." },
+      { "id": "modal-infinitive", "textPl": "Po modalnym nie odmieniaj drugiego czasownika: Je peux parler, nie Je peux parle." }
     ]
   },
   "rules": [
     {
-      "id": "modal-conjugation",
-      "titlePl": "Odmiana czasowników modalnych",
-      "explanationPl": "Właściwa odmiana vouloir, pouvoir, devoir, savoir."
+      "id": "modal-present-controlled",
+      "titlePl": "Pouvoir, vouloir, devoir w présent",
+      "explanationPl": "Forma czasownika modalnego zależy od osoby."
     },
     {
-      "id": "savoir-vs-connaitre",
-      "titlePl": "Savoir vs Connaître",
-      "explanationPl": "Savoir + bezokolicznik/zdanie podrzędne; Connaître + rzeczownik."
+      "id": "modal-plus-infinitive",
+      "titlePl": "Modalny + bezokolicznik",
+      "explanationPl": "Po odmienionym pouvoir, vouloir lub devoir drugi czasownik pozostaje w bezokoliczniku."
     }
   ]
 }

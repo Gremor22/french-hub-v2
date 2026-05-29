@@ -1,54 +1,83 @@
 {
   "id": "demonstratives",
   "level": "A1",
-  "order": 109,
-  "status": "planned",
-  "prerequisites": ["subject-pronouns", "etre", "avoir"],
-  "titlePl": "Zaimki wskazujące",
+  "order": 16,
+  "status": "active",
+  "prerequisites": [
+    "subject-pronouns",
+    "etre",
+    "avoir",
+    "simple-sentence",
+    "er-verbs-present",
+    "negation-ne-pas",
+    "simple-questions",
+    "indefinite-articles",
+    "definite-articles",
+    "partitive-articles",
+    "contracted-forms",
+    "noun-plurals",
+    "feminine-adjectives",
+    "adjective-position",
+    "possessives"
+  ],
+  "titlePl": "Przymiotniki wskazujące: ce, cet, cette, ces",
   "titleFr": "Les adjectifs démonstratifs",
-  "shortDescription": "Stosowanie ce, cet, cette, ces.",
-  "descriptionPl": "Zaimki wskazujące odpowiadają polskim słowom ten, ta, to, ci, te.",
+  "shortDescription": "Wybieranie ce, cet, cette i ces przed rzeczownikiem.",
+  "descriptionPl": "Uczysz się czterech podstawowych form wskazujących przed rzeczownikiem: ce, cet, cette i ces.",
   "learningGoals": [
-    "Rozpoznaję formy ce, cet, cette, ces.",
-    "Stosuję ce (r. męski), cette (r. żeński) oraz ces (l. mnoga).",
-    "Stosuję formę cet przed rzeczownikami rodzaju męskiego na samogłoskę."
+    "Dobieram ce do rzeczownika męskiego w liczbie pojedynczej przed spółgłoską.",
+    "Dobieram cet do rzeczownika męskiego przed samogłoską lub h niemym.",
+    "Dobieram cette do rzeczownika żeńskiego i ces do liczby mnogiej."
   ],
   "lessonSteps": ["lesson"],
   "exerciseFlow": ["lesson", "recognition", "guided", "production", "checkpoint", "summary"],
   "masteryCriteria": {
-    "requiredCorrectRate": 0.85,
-    "priorityWeakTagThreshold": 3
+    "requiredCorrectRate": 0.8,
+    "priorityWeakTagThreshold": 3,
+    "maxSeriousErrors": {
+      "demonstrative_wrong_gender": 2,
+      "demonstrative_wrong_number": 2,
+      "demonstrative_vowel_exception": 2
+    }
   },
   "lesson": {
     "sections": [
       {
-        "titlePl": "Formy zaimka wskazującego",
-        "contentPl": "Stosujemy:\n- ce: rodzaj męski l. pojedyncza przed spółgłoską, np. ce musée (to muzeum).\n- cet: rodzaj męski l. pojedyncza przed samogłoską lub h niemym, np. cet homme (ten człowiek).\n- cette: rodzaj żeński l. pojedyncza, np. cette table (ten stół / ta tabela), cette maison (ten dom).\n- ces: liczba mnoga dla obu rodzajów, np. ces étudiants (ci studenci)."
+        "titlePl": "Cztery formy przed rzeczownikiem",
+        "contentPl": "Francuskie formy wskazujące stoją przed rzeczownikiem i znaczą w przybliżeniu: ten, ta, te. Użyj ce przed męskim rzeczownikiem w liczbie pojedynczej zaczynającym się od spółgłoski: ce livre. Użyj cet przed męskim rzeczownikiem zaczynającym się od samogłoski lub h niemego: cet étudiant. Użyj cette przed rzeczownikiem żeńskim: cette voiture, cette école. Użyj ces przy liczbie mnogiej: ces livres, ces voitures."
+      },
+      {
+        "titlePl": "Czego tu jeszcze nie uczymy",
+        "contentPl": "Ten moduł dotyczy tylko form ce, cet, cette i ces stojących przed rzeczownikiem. Formy samodzielne, takie jak celui lub celle, oraz dodatki -ci i -là należą do późniejszego materiału."
+      },
+      {
+        "titlePl": "Typowe błędy",
+        "contentPl": "Nie mówimy ce étudiant, lecz cet étudiant, bo étudiant jest rodzaju męskiego i zaczyna się od samogłoski. Nie mówimy ce voiture, lecz cette voiture. Przy liczbie mnogiej używamy ces: ces livres."
       }
     ],
     "examples": [
-      { "fr": "ce musée", "pl": "to muzeum", "notePl": "ce przed spółgłoską męską." },
-      { "fr": "cet homme", "pl": "ten człowiek", "notePl": "cet przed h niemym." },
-      { "fr": "cette université", "pl": "ten uniwersytet", "notePl": "cette przed r. żeńskim." },
-      { "fr": "ces chaises", "pl": "te krzesła", "notePl": "ces w liczbie mnogiej." }
+      { "fr": "ce livre", "pl": "ta książka", "notePl": "Livre jest rodzaju męskiego i zaczyna się od spółgłoski." },
+      { "fr": "cet étudiant", "pl": "ten student", "notePl": "Étudiant jest rodzaju męskiego i zaczyna się od samogłoski." },
+      { "fr": "cette voiture", "pl": "ten samochód", "notePl": "Voiture jest rodzaju żeńskiego." },
+      { "fr": "ces livres", "pl": "te książki", "notePl": "Ces obsługuje liczbę mnogą." }
     ],
     "warnings": [
       {
-        "id": "demonstrative-cet-warn",
-        "textPl": "Pamiętaj o formie cet przed rzeczownikami męskimi na samogłoskę lub h nieme, np. cet ami, cet ordinateur."
+        "id": "demonstrative-scope",
+        "textPl": "Dobieraj formę do rodzaju, liczby i początku francuskiego rzeczownika, a nie do polskiego słowa ten/ta."
       }
     ]
   },
   "rules": [
     {
       "id": "demonstrative-forms",
-      "titlePl": "Formy wskazujące",
-      "explanationPl": "ce (m.), cet (m. przed samogłoską), cette (f.), ces (pl.)."
+      "titlePl": "Ce, cet, cette, ces",
+      "explanationPl": "Ce: męski przed spółgłoską; cet: męski przed samogłoską lub h niemym; cette: żeński; ces: liczba mnoga."
     }
   ],
   "mastery": {
-    "requiredCorrectRate": 0.85,
+    "requiredCorrectRate": 0.8,
     "requiredCheckpointRate": 0.8,
-    "requiredDifferentDays": 2
+    "requiredDifferentDays": 1
   }
 }

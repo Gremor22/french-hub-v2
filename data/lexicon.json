@@ -173,6 +173,61 @@
     "knownByDefault": true
   },
   {
+    "id": "progressive-en-train-de",
+    "pl": ["właśnie", "w trakcie"],
+    "plForms": ["właśnie", "w trakcie"],
+    "fr": "en train de",
+    "frForms": ["en train de", "en train d'"],
+    "pos": "grammar_expression",
+    "moduleIntroduced": "present-progressive",
+    "knownByDefault": false,
+    "notesPl": "Konstrukcja present progressif; ukrywana, gdy jest celem ćwiczenia."
+  },
+  {
+    "id": "futur-proche-construction",
+    "pl": ["bliska przyszłość", "zamiar"],
+    "plForms": ["bliska przyszłość", "zamiar", "będę", "będziesz", "będzie", "będziemy", "będziecie", "będą"],
+    "fr": "futur proche",
+    "frForms": ["futur proche", "aller + infinitif"],
+    "pos": "grammar_expression",
+    "moduleIntroduced": "futur-proche",
+    "knownByDefault": false,
+    "notesPl": "Konstrukcja futur proche; ukrywana, gdy jest celem ćwiczenia."
+  },
+  {
+    "id": "passe-recent-construction",
+    "pl": ["właśnie coś zrobić", "dopiero co coś zrobić", "bliska przeszłość"],
+    "plForms": ["właśnie", "dopiero co", "przed chwilą", "bliska przeszłość", "właśnie zrobiłem", "właśnie zrobiłam"],
+    "fr": "passé récent",
+    "frForms": ["passé récent", "venir de + infinitif", "venir de", "venir d'"],
+    "pos": "grammar_expression",
+    "moduleIntroduced": "passe-recent",
+    "knownByDefault": false,
+    "notesPl": "Konstrukcja passé récent; ukrywana, gdy jest celem ćwiczenia."
+  },
+  {
+    "id": "imperatif-construction",
+    "pl": ["tryb rozkazujący", "rozkaz", "polecenie", "instrukcja"],
+    "plForms": ["tryb rozkazujący", "rozkaz", "polecenie", "instrukcja", "prośba", "zachęta", "rozkazujący"],
+    "fr": "impératif",
+    "frForms": ["impératif", "imperatif"],
+    "pos": "grammar_expression",
+    "moduleIntroduced": "imperatif",
+    "knownByDefault": false,
+    "notesPl": "Konstrukcja impératif; ukrywana, gdy jest celem ćwiczenia."
+  },
+  {
+    "id": "imparfait-construction",
+    "pl": ["czas przeszły opisowy", "imparfait", "czas przeszły niedokonany"],
+    "plForms": ["czas przeszły opisowy", "czas przeszly opisowy", "czas przeszły niedokonany", "czas przeszly niedokonany", "nawyk w przeszłości", "tło w przeszłości"],
+    "fr": "imparfait",
+    "frForms": ["imparfait"],
+    "pos": "grammar_expression",
+    "moduleIntroduced": "imparfait",
+    "knownByDefault": false,
+    "notesPl": "Imparfait opisuje tło, stan lub nawyk w przeszłości."
+  },
+  {
     "id": "polish-female",
     "pl": ["Polką"],
     "plForms": ["Polką", "Polka", "polska", "polski"],
@@ -184,8 +239,8 @@
   },
   {
     "id": "coffee",
-    "pl": ["kawa", "kawę"],
-    "plForms": ["kawa", "kawę", "kawy"],
+    "pl": ["kawa", "kawę", "kawiarnia"],
+    "plForms": ["kawa", "kawę", "kawy", "kawiarnia", "kawiarni"],
     "fr": "café",
     "frPlural": "cafés",
     "frForms": ["café", "cafés", "un café", "des cafés", "le café"],
@@ -201,7 +256,7 @@
     "plForms": ["książka", "książkę", "książki"],
     "fr": "livre",
     "frPlural": "livres",
-    "frForms": ["livre", "livres", "un livre", "des livres"],
+    "frForms": ["livre", "livres", "un livre", "des livres", "le livre", "les livres"],
     "pos": "noun",
     "gender": "m",
     "moduleIntroduced": "avoir",
@@ -214,7 +269,7 @@
     "plForms": ["dom", "domu"],
     "fr": "maison",
     "frPlural": "maisons",
-    "frForms": ["maison", "maisons", "une maison", "des maisons"],
+    "frForms": ["maison", "maisons", "une maison", "des maisons", "la maison", "les maisons"],
     "pos": "noun",
     "gender": "f",
     "moduleIntroduced": "avoir",
@@ -249,6 +304,24 @@
     "notesPl": "Widoczna forma czasownika être: jest."
   },
   {
+    "id": "etre-je-suis",
+    "fr": "suis",
+    "frForms": ["suis"],
+    "pl": ["jestem"],
+    "plForms": ["jestem"],
+    "pos": "verb",
+    "notesPl": "Znana forma czasownika être dla je."
+  },
+  {
+    "id": "etre-tu-es",
+    "fr": "es",
+    "frForms": ["es"],
+    "pl": ["jesteś"],
+    "plForms": ["jesteś"],
+    "pos": "verb",
+    "notesPl": "Znana forma czasownika être dla tu."
+  },
+  {
     "id": "etre-vous-etes",
     "fr": "vous êtes",
     "pl": ["jesteście", "Pan jest", "Pani jest", "Państwo są"],
@@ -278,10 +351,10 @@
   {
     "id": "car",
     "pl": ["samochód", "samochodu"],
-    "plForms": ["samochód", "samochodu", "samochodem"],
+    "plForms": ["samochód", "samochodu", "samochodem", "samochody"],
     "fr": "voiture",
     "frPlural": "voitures",
-    "frForms": ["voiture", "voitures", "une voiture", "des voitures"],
+    "frForms": ["voiture", "voitures", "une voiture", "des voitures", "la voiture", "les voitures"],
     "pos": "noun",
     "gender": "f",
     "moduleIntroduced": "avoir",
@@ -294,7 +367,7 @@
     "plForms": ["szkoła", "szkołę", "szkoły"],
     "fr": "école",
     "frPlural": "écoles",
-    "frForms": ["école", "écoles"],
+    "frForms": ["école", "écoles", "l'école", "l’école", "les écoles"],
     "pos": "noun",
     "gender": "f",
     "moduleIntroduced": "definite-articles",
@@ -316,7 +389,7 @@
     "pl": ["mówić", "rozmawiać"],
     "plForms": ["mówić", "mówię", "mówisz", "mówi", "mówimy", "mówicie", "mówią", "rozmawiać", "rozmawiam", "rozmawiasz", "rozmawia", "rozmawiamy", "rozmawiacie", "rozmawiają"],
     "fr": "parler",
-    "frForms": ["parler", "parle", "parles", "parlons", "parlez", "parlent"],
+    "frForms": ["parler", "parle", "parles", "parlons", "parlez", "parlent", "parlé", "parlais", "parlait", "parlions", "parliez", "parlaient"],
     "pos": "verb",
     "moduleIntroduced": "er-verbs-present",
     "knownByDefault": false
@@ -336,7 +409,7 @@
     "pl": ["oglądać"],
     "plForms": ["oglądać", "oglądam", "oglądasz", "ogląda", "oglądamy", "oglądacie", "oglądają"],
     "fr": "regarder",
-    "frForms": ["regarder", "regarde", "regardes", "regardons", "regardez", "regardent"],
+    "frForms": ["regarder", "regarde", "regardes", "regardons", "regardez", "regardent", "regardé", "regardais", "regardait", "regardions", "regardiez", "regardaient"],
     "pos": "verb",
     "moduleIntroduced": "er-verbs-present",
     "knownByDefault": false
@@ -356,7 +429,7 @@
     "pl": ["pracować"],
     "plForms": ["pracować", "pracuję", "pracujesz", "pracuje", "pracujemy", "pracujecie", "pracują"],
     "fr": "travailler",
-    "frForms": ["travailler", "travaille", "travailles", "travaillons", "travaillez", "travaillent"],
+    "frForms": ["travailler", "travaille", "travailles", "travaillons", "travaillez", "travaillent", "travaillé", "travaillais", "travaillait", "travaillions", "travailliez", "travaillaient"],
     "pos": "verb",
     "moduleIntroduced": "er-verbs-present",
     "knownByDefault": false
@@ -366,7 +439,7 @@
     "pl": ["mieszkać"],
     "plForms": ["mieszkać", "mieszkam", "mieszkasz", "mieszka", "mieszkamy", "mieszkacie", "mieszkają"],
     "fr": "habiter",
-    "frForms": ["habiter", "habite", "habites", "habitons", "habitez", "habitent"],
+    "frForms": ["habiter", "habite", "habites", "habitons", "habitez", "habitent", "habité", "habitais", "habitait", "habitions", "habitiez", "habitaient"],
     "pos": "verb",
     "moduleIntroduced": "er-verbs-present",
     "knownByDefault": false
@@ -376,7 +449,7 @@
     "pl": ["lubić", "kochać"],
     "plForms": ["lubić", "kochać", "lubię", "lubisz", "lubi", "lubimy", "lubicie", "lubią", "kocham", "kochasz", "kocha", "kochamy", "kochacie", "kochają"],
     "fr": "aimer",
-    "frForms": ["aimer", "aime", "aimes", "aimons", "aimez", "aiment"],
+    "frForms": ["aimer", "aime", "aimes", "aimons", "aimez", "aiment", "aimé"],
     "pos": "verb",
     "moduleIntroduced": "er-verbs-present",
     "knownByDefault": false
@@ -386,7 +459,7 @@
     "pl": ["studiować"],
     "plForms": ["studiować", "studiuję", "studiujesz", "studiuje", "studiujemy", "studiujecie", "studiują"],
     "fr": "étudier",
-    "frForms": ["étudier", "étudie", "étudies", "étudions", "étudiez", "étudient"],
+    "frForms": ["étudier", "étudie", "étudies", "étudions", "étudiez", "étudient", "étudié", "étudiais", "étudiait", "étudiions", "étudiiez", "étudiaient"],
     "pos": "verb",
     "moduleIntroduced": "er-verbs-present",
     "knownByDefault": false
@@ -659,6 +732,42 @@
     "pos": "preposition"
   },
   {
+    "id": "place-a-cote-de",
+    "fr": "à côté de",
+    "expressionForms": ["à côté de"],
+    "pl": ["obok"],
+    "plForms": ["obok"],
+    "pos": "preposition",
+    "notesPl": "Wyrażenie miejsca wymagające de."
+  },
+  {
+    "id": "place-pres-de",
+    "fr": "près de",
+    "expressionForms": ["près de"],
+    "pl": ["blisko"],
+    "plForms": ["blisko"],
+    "pos": "preposition",
+    "notesPl": "Wyrażenie miejsca wymagające de."
+  },
+  {
+    "id": "place-loin-de",
+    "fr": "loin de",
+    "expressionForms": ["loin de"],
+    "pl": ["daleko od"],
+    "plForms": ["daleko od"],
+    "pos": "preposition",
+    "notesPl": "Wyrażenie miejsca wymagające de."
+  },
+  {
+    "id": "place-chez-moi",
+    "fr": "chez moi",
+    "expressionForms": ["chez moi", "chez toi"],
+    "pl": ["u siebie", "u mnie", "u ciebie"],
+    "plForms": ["u siebie", "u mnie", "u ciebie"],
+    "pos": "expression",
+    "notesPl": "Kontrolowany zwrot miejsca."
+  },
+  {
     "id": "city-paris",
     "fr": "Paris",
     "frForms": ["Paris"],
@@ -675,6 +784,33 @@
     "pos": "location"
   },
   {
+    "id": "city-varsovie",
+    "fr": "Varsovie",
+    "frForms": ["Varsovie"],
+    "pl": ["Warszawa", "Warszawie"],
+    "plForms": ["Warszawa", "Warszawie"],
+    "pos": "location",
+    "notesPl": "Miasto."
+  },
+  {
+    "id": "city-cracovie",
+    "fr": "Cracovie",
+    "frForms": ["Cracovie"],
+    "pl": ["Kraków", "Krakowie"],
+    "plForms": ["Kraków", "Krakowie"],
+    "pos": "location",
+    "notesPl": "Miasto."
+  },
+  {
+    "id": "city-marseille",
+    "fr": "Marseille",
+    "frForms": ["Marseille"],
+    "pl": ["Marsylia", "Marsylii"],
+    "plForms": ["Marsylia", "Marsylii"],
+    "pos": "location",
+    "notesPl": "Miasto."
+  },
+  {
     "id": "country-france",
     "fr": "la France",
     "frForms": ["France", "la France"],
@@ -683,12 +819,42 @@
     "pos": "location"
   },
   {
+    "id": "country-pologne",
+    "fr": "Pologne",
+    "frForms": ["Pologne"],
+    "pl": ["Polska", "Polsce"],
+    "plForms": ["Polska", "Polsce"],
+    "pos": "location",
+    "gender": "f",
+    "notesPl": "Kraj rodzaju żeńskiego w kontrolowanej liście."
+  },
+  {
+    "id": "country-italie",
+    "fr": "Italie",
+    "frForms": ["Italie"],
+    "pl": ["Włochy", "Włoszech"],
+    "plForms": ["Włochy", "Włoszech"],
+    "pos": "location",
+    "gender": "f",
+    "notesPl": "Kraj rodzaju żeńskiego w kontrolowanej liście."
+  },
+  {
     "id": "country-canada",
     "fr": "le Canada",
     "frForms": ["Canada", "le Canada"],
     "pl": ["Kanada", "Kanadzie", "Kanady"],
     "plForms": ["Kanada", "Kanadzie", "Kanady"],
     "pos": "location"
+  },
+  {
+    "id": "country-japon",
+    "fr": "Japon",
+    "frForms": ["Japon"],
+    "pl": ["Japonia", "Japonii"],
+    "plForms": ["Japonia", "Japonii"],
+    "pos": "location",
+    "gender": "m",
+    "notesPl": "Kraj rodzaju męskiego w kontrolowanej liście."
   },
   {
     "id": "country-usa",
@@ -925,10 +1091,28 @@
   {
     "id": "noun-table",
     "fr": "table",
-    "frForms": ["table", "tables"],
+    "frForms": ["table", "tables", "la table", "les tables"],
     "pl": ["stół", "stołu", "stole"],
     "plForms": ["stół", "stołu", "stole"],
     "pos": "noun"
+  },
+  {
+    "id": "noun-parc",
+    "fr": "parc",
+    "frForms": ["parc", "parcs", "le parc", "les parcs"],
+    "pl": ["park"],
+    "plForms": ["park", "parku"],
+    "pos": "noun",
+    "gender": "m"
+  },
+  {
+    "id": "noun-gare",
+    "fr": "gare",
+    "frForms": ["gare", "gares", "la gare", "les gares"],
+    "pl": ["dworzec"],
+    "plForms": ["dworzec", "dworca"],
+    "pos": "noun",
+    "gender": "f"
   },
   {
     "id": "noun-sac",
@@ -945,6 +1129,23 @@
     "frForms": ["intelligent", "intelligente", "intelligents", "intelligentes"],
     "pl": ["inteligentny", "inteligentna", "inteligentni"],
     "plForms": ["inteligentny", "inteligentna", "inteligentni"],
+    "pos": "adjective"
+  },
+  {
+    "id": "adj-rouge",
+    "fr": "rouge",
+    "frForms": ["rouge"],
+    "pl": ["czerwony", "czerwona"],
+    "plForms": ["czerwony", "czerwona"],
+    "pos": "adjective"
+  },
+  {
+    "id": "adj-interessant",
+    "fr": "intéressant",
+    "frFeminine": "intéressante",
+    "frForms": ["intéressant", "intéressante"],
+    "pl": ["interesujący", "interesująca"],
+    "plForms": ["interesujący", "interesująca"],
     "pos": "adjective"
   },
   {
@@ -1046,7 +1247,7 @@
   {
     "id": "do-faire",
     "fr": "faire",
-    "frForms": ["faire", "fais", "fait", "faisons", "faites", "font"],
+    "frForms": ["faire", "fais", "fait", "faisons", "faites", "font", "faisais", "faisait", "faisions", "faisiez", "faisaient"],
     "pl": ["robić", "czynić"],
     "plForms": ["robić", "czynić", "robię", "robisz", "robi", "robimy", "robicie", "robią"],
     "pos": "verb"
@@ -1097,6 +1298,22 @@
     "frForms": ["s'appeler", "m'appelle", "t'appelles", "s'appelle", "nous appelons", "vous appelez", "s'appellent"],
     "pl": ["nazywać się"],
     "plForms": ["nazywać się", "nazywam się", "nazywasz się", "nazywa się", "nazywamy się", "nazywacie się", "nazywają się"],
+    "pos": "verb"
+  },
+  {
+    "id": "wash-se-laver",
+    "fr": "se laver",
+    "frForms": ["se laver", "me lave", "te laves", "se lave", "nous lavons", "vous lavez", "se lavent"],
+    "pl": ["myć się"],
+    "plForms": ["myć się", "myję się", "myjesz się", "myje się", "myjemy się", "myjecie się", "myją się"],
+    "pos": "verb"
+  },
+  {
+    "id": "sleep-se-coucher",
+    "fr": "se coucher",
+    "frForms": ["se coucher", "me couche", "te couches", "se couche", "nous couchons", "vous couchez", "se couchent"],
+    "pl": ["kłaść się spać"],
+    "plForms": ["kłaść się spać", "kładę się spać", "kładziesz się spać", "kładzie się spać", "kładziemy się spać", "kładziecie się spać", "kładą się spać"],
     "pos": "verb"
   },
   {
@@ -1318,6 +1535,30 @@
     "pos": "noun"
   },
   {
+    "id": "noun-exercice",
+    "fr": "exercice",
+    "frPlural": "exercices",
+    "frForms": ["exercice", "exercices", "un exercice", "des exercices"],
+    "pl": ["ćwiczenie", "ćwiczenia"],
+    "plForms": ["ćwiczenie", "ćwiczenia"],
+    "pos": "noun",
+    "gender": "m",
+    "moduleIntroduced": "faire",
+    "notesPl": "Rzeczownik męski; forma mnoga: exercices."
+  },
+  {
+    "id": "noun-photo",
+    "fr": "photo",
+    "frPlural": "photos",
+    "frForms": ["photo", "photos", "une photo", "des photos"],
+    "pl": ["zdjęcie", "zdjęcia"],
+    "plForms": ["zdjęcie", "zdjęcia"],
+    "pos": "noun",
+    "gender": "f",
+    "moduleIntroduced": "faire",
+    "notesPl": "Rzeczownik żeński; forma mnoga: photos."
+  },
+  {
     "id": "noun-cadeau",
     "fr": "cadeau",
     "frForms": ["cadeau", "cadeaux"],
@@ -1529,5 +1770,16 @@
     "pl": ["zmęczony"],
     "plForms": ["zmęczony", "zmęczona", "zmęczeni", "zmęczone"],
     "pos": "adjective"
+  },
+  {
+    "id": "passe-compose-construction",
+    "fr": "passé composé",
+    "frForms": ["passé composé", "participe passé"],
+    "pl": ["czas przeszły złożony", "zakończona czynność w przeszłości"],
+    "plForms": ["czas przeszły złożony", "czas przeszly zlozony", "zakończona czynność", "zakonczona czynnosc", "imiesłów czasu przeszłego", "imieslow czasu przeszlego"],
+    "pos": "grammarTerm",
+    "moduleIntroduced": "passe-compose",
+    "knownByDefault": false,
+    "notesPl": "W tym module: avoir w présent + participe passé regularnego czasownika -er."
   }
 ]

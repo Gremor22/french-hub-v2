@@ -802,8 +802,8 @@ export async function runAdaptiveTests() {
   ));
   tests.push(assert(
     "audit: tylko moduły z gotowym lokalnym flow są aktywne",
-    ["avoir", "contracted-forms", "definite-articles", "er-verbs-present", "etre", "indefinite-articles", "negation-ne-pas", "partitive-articles", "simple-questions", "simple-sentence", "subject-pronouns"].every((id) => activeModuleIds.includes(id)) &&
-      activeModuleIds.length === 11
+    ["adjective-position", "aller", "avoir", "contracted-forms", "countries-cities-prepositions", "definite-articles", "demonstratives", "er-verbs-present", "etre", "faire", "feminine-adjectives", "futur-proche", "imperatif", "indefinite-articles", "modal-verbs", "negation-ne-pas", "noun-plurals", "partitive-articles", "passe-compose", "passe-recent", "place-prepositions", "possessives", "present-progressive", "reflexive-verbs", "simple-questions", "simple-sentence", "subject-pronouns"].every((id) => activeModuleIds.includes(id)) &&
+      activeModuleIds.length === 27
   ));
   tests.push(assert(
     "audit: definite-articles jest jedną aktywną definicją, a nie planned duplikatem",
@@ -821,8 +821,97 @@ export async function runAdaptiveTests() {
       loadedModules.filter((module) => module.id === "contracted-forms").length === 1
   ));
   tests.push(assert(
-    "audit: moduł po contracted-forms pozostaje planned",
-    loadedDatabase.modules["noun-plurals"]?.status === "planned"
+    "audit: noun-plurals jest jedną aktywną definicją",
+    loadedDatabase.modules["noun-plurals"]?.status === "active" &&
+      loadedModules.filter((module) => module.id === "noun-plurals").length === 1
+  ));
+  tests.push(assert(
+    "audit: feminine-adjectives jest jedną aktywną definicją",
+    loadedDatabase.modules["feminine-adjectives"]?.status === "active" &&
+      loadedModules.filter((module) => module.id === "feminine-adjectives").length === 1
+  ));
+  tests.push(assert(
+    "audit: adjective-position jest jedną aktywną definicją",
+    loadedDatabase.modules["adjective-position"]?.status === "active" &&
+      loadedModules.filter((module) => module.id === "adjective-position").length === 1
+  ));
+  tests.push(assert(
+    "audit: possessives jest jedną aktywną definicją",
+    loadedDatabase.modules.possessives?.status === "active" &&
+      loadedModules.filter((module) => module.id === "possessives").length === 1
+  ));
+  tests.push(assert(
+    "audit: demonstratives jest jedną aktywną definicją",
+    loadedDatabase.modules.demonstratives?.status === "active" &&
+      loadedModules.filter((module) => module.id === "demonstratives").length === 1
+  ));
+  tests.push(assert(
+    "audit: place-prepositions jest jedną aktywną definicją",
+    loadedDatabase.modules["place-prepositions"]?.status === "active" &&
+      loadedModules.filter((module) => module.id === "place-prepositions").length === 1
+  ));
+  tests.push(assert(
+    "audit: countries-cities-prepositions jest jedną aktywną definicją",
+    loadedDatabase.modules["countries-cities-prepositions"]?.status === "active" &&
+      loadedModules.filter((module) => module.id === "countries-cities-prepositions").length === 1
+  ));
+  tests.push(assert(
+    "audit: aller jest jedną aktywną definicją",
+    loadedDatabase.modules.aller?.status === "active" &&
+      loadedModules.filter((module) => module.id === "aller").length === 1
+  ));
+  tests.push(assert(
+    "audit: faire jest jedną aktywną definicją",
+    loadedDatabase.modules.faire?.status === "active" &&
+      loadedModules.filter((module) => module.id === "faire").length === 1
+  ));
+  tests.push(assert(
+    "audit: modal-verbs jest jedną aktywną definicją",
+    loadedDatabase.modules["modal-verbs"]?.status === "active" &&
+      loadedModules.filter((module) => module.id === "modal-verbs").length === 1
+  ));
+  tests.push(assert(
+    "audit: reflexive-verbs jest jedną aktywną definicją",
+    loadedDatabase.modules["reflexive-verbs"]?.status === "active" &&
+      loadedModules.filter((module) => module.id === "reflexive-verbs").length === 1
+  ));
+  tests.push(assert(
+    "audit: present-progressive jest jedną aktywną definicją",
+    loadedDatabase.modules["present-progressive"]?.status === "active" &&
+      loadedModules.filter((module) => module.id === "present-progressive").length === 1
+  ));
+  tests.push(assert(
+    "audit: futur-proche jest jedną aktywną definicją",
+    loadedDatabase.modules["futur-proche"]?.status === "active" &&
+      loadedModules.filter((module) => module.id === "futur-proche").length === 1
+  ));
+  tests.push(assert(
+    "audit: passe-recent jest jedną aktywną definicją",
+    loadedDatabase.modules["passe-recent"]?.status === "active" &&
+      loadedModules.filter((module) => module.id === "passe-recent").length === 1
+  ));
+  tests.push(assert(
+    "audit: imperatif jest jedną aktywną definicją",
+    loadedDatabase.modules.imperatif?.status === "active" &&
+      loadedModules.filter((module) => module.id === "imperatif").length === 1
+  ));
+  tests.push(assert(
+    "audit: passe-compose jest jedną aktywną definicją",
+    loadedDatabase.modules["passe-compose"]?.status === "active" &&
+      loadedModules.filter((module) => module.id === "passe-compose").length === 1
+  ));
+  tests.push(assert(
+    "audit: imparfait pozostaje jedną planned definicją po przygotowaniu do smoke testu",
+    loadedDatabase.modules.imparfait?.status === "planned" &&
+      loadedModules.filter((module) => module.id === "imparfait").length === 1
+  ));
+  tests.push(assert(
+    "audit: imparfait i kolejne moduły pozostają planned",
+    loadedDatabase.modules.imparfait?.status === "planned" &&
+      loadedDatabase.modules["passe-compose-vs-imparfait"]?.status === "planned" &&
+      loadedDatabase.modules["conditionnel-present"]?.status === "planned" &&
+      loadedDatabase.modules["subjonctif-present"]?.status === "planned" &&
+      loadedDatabase.modules["futur-simple"]?.status === "planned"
   ));
   tests.push(assert(
     "audit: każdy aktywny moduł ma lekcję i komplet faz ćwiczeń",

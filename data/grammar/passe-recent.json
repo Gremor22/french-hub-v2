@@ -1,58 +1,106 @@
 {
   "id": "passe-recent",
   "level": "A1",
-  "order": 207,
-  "status": "planned",
-  "prerequisites": ["subject-pronouns"],
-  "titlePl": "Passé récent",
+  "order": 25,
+  "status": "active",
+  "prerequisites": [
+    "subject-pronouns",
+    "etre",
+    "avoir",
+    "simple-sentence",
+    "er-verbs-present",
+    "negation-ne-pas",
+    "simple-questions",
+    "indefinite-articles",
+    "definite-articles",
+    "partitive-articles",
+    "contracted-forms",
+    "noun-plurals",
+    "feminine-adjectives",
+    "adjective-position",
+    "possessives",
+    "demonstratives",
+    "place-prepositions",
+    "countries-cities-prepositions",
+    "aller",
+    "faire",
+    "modal-verbs",
+    "reflexive-verbs",
+    "present-progressive",
+    "futur-proche"
+  ],
+  "titlePl": "Passé récent: venir de + infinitif",
   "titleFr": "Le passé récent",
-  "shortDescription": "venir de + infinitif i bliska przeszłość.",
-  "descriptionPl": "Czas przeszły bliski (le passé récent) wyraża czynność, która wydarzyła się przed chwilą (dosłownie „właśnie co się stało”). Tworzy się go za pomocą odmienionego czasownika venir, przyimka de oraz bezokolicznika.",
+  "shortDescription": "Właśnie coś zrobiłem: venir w présent + de/d' + bezokolicznik.",
+  "descriptionPl": "Passé récent mówi o czynności zakończonej przed chwilą. Tworzymy go przez odmienione venir, de albo d' i bezokolicznik.",
   "learningGoals": [
-    "Znam odmianę czasownika venir w czasie teraźniejszym.",
-    "Rozumiem budowę konstrukcji venir de + bezokolicznik.",
-    "Potrafię stosować elizję de -> d' przed samogłoską (np. venir d'arriver)."
+    "Znam formy venir potrzebne w passé récent.",
+    "Buduję zdanie: podmiot + venir + de/d' + bezokolicznik.",
+    "Używam d' przed bezokolicznikiem zaczynającym się od samogłoski."
+  ],
+  "sourceRefs": [
+    {
+      "file": "/Users/damiangronkowski/Desktop/French HUB/grammar/passe_recent_fr_a1.json",
+      "sections": ["passe-recent-core", "passe-recent-venir-forms"]
+    }
   ],
   "lessonSteps": ["lesson"],
   "exerciseFlow": ["lesson", "recognition", "guided", "production", "checkpoint", "summary"],
   "masteryCriteria": {
-    "requiredCorrectRate": 0.85,
-    "priorityWeakTagThreshold": 3
+    "requiredCorrectRate": 0.8,
+    "maxSeriousErrors": {
+      "passe_recent_wrong_venir": 2,
+      "passe_recent_missing_de": 2,
+      "passe_recent_infinitive_required": 2,
+      "passe_recent_de_elision_required": 2
+    }
   },
   "lesson": {
     "sections": [
       {
-        "titlePl": "Odmiana czasownika venir",
-        "contentPl": "Czasownik venir jest nieregularny:\n- je viens (ja przychodzę/pochodzę)\n- tu viens\n- il/elle/on vient\n- nous venons\n- vous venez\n- ils/elles viennent"
+        "titlePl": "Co znaczy passé récent?",
+        "contentPl": "Passé récent oznacza, że coś wydarzyło się przed chwilą: „właśnie coś zrobiłem / dopiero co coś zrobiłem”."
       },
       {
-        "titlePl": "Budowa passé récent",
-        "contentPl": "Konstrukcja wygląda tak:\n\n**[Podmiot] + [odmienione venir] + de / d' + [bezokolicznik]**\n\nPrzykłady:\n- Je viens de manger. (Właśnie zjadłem / Przed chwilą jadłem).\n- Il vient d'arriver. (On właśnie przyjechał / Przed chwilą przyjechał)."
+        "titlePl": "Budowa",
+        "contentPl": "Schemat jest stały: podmiot + venir w czasie teraźniejszym + de/d' + bezokolicznik.\n\nJe viens de parler.\nTu viens de travailler.\nIl vient de regarder le film.\nElle vient d'étudier."
+      },
+      {
+        "titlePl": "Formy venir",
+        "contentPl": "je viens, tu viens, il/elle/on vient, nous venons, vous venez, ils/elles viennent.\n\nOdmieniamy tylko venir. Drugi czasownik zostaje w bezokoliczniku."
+      },
+      {
+        "titlePl": "de czy d'?",
+        "contentPl": "Przed bezokolicznikiem zaczynającym się od samogłoski de skraca się do d': Elle vient d'étudier. Przed spółgłoską zostaje de: Je viens de parler."
+      },
+      {
+        "titlePl": "Czego tu nie ćwiczymy",
+        "contentPl": "Ten moduł nie uczy passé composé, imparfait, pytań, przeczeń ani czasowników zwrotnych w passé récent."
       }
     ],
     "examples": [
-      { "fr": "Je viens de parler.", "pl": "Właśnie mówiłem.", "notePl": "Czynność zakończona przed chwilą." },
-      { "fr": "Nous venons de finir les devoirs.", "pl": "Właśnie skończyliśmy zadania domowe.", "notePl": "venons de + finir." },
-      { "fr": "Ils viennent de danser.", "pl": "Oni przed chwilą tańczyli.", "notePl": "viennent de + danser." },
-      { "fr": "Elle vient d'écouter la radio.", "pl": "Ona właśnie słuchała radia.", "notePl": "d' przed samogłoską é." }
+      { "fr": "Je viens de parler.", "pl": "Właśnie mówiłem/mówiłam.", "notePl": "viens + de + bezokolicznik" },
+      { "fr": "Elle vient d'étudier.", "pl": "Ona właśnie się uczyła.", "notePl": "d' przed samogłoską" },
+      { "fr": "Nous venons de parler français.", "pl": "Właśnie mówiliśmy po francusku.", "notePl": "venons + de + bezokolicznik" },
+      { "fr": "Ils viennent de travailler.", "pl": "Oni właśnie pracowali.", "notePl": "viennent + de + bezokolicznik" }
     ],
     "warnings": [
       {
-        "id": "recent-past-de-obligatory",
-        "textPl": "Nie zapominaj o przyimku de (lub d') między venir a bezokolicznikiem! Je viens manger oznacza „przychodzę jeść”, a Je viens de manger oznacza „właśnie zjadłem”."
+        "id": "passe-recent-common-errors",
+        "textPl": "Typowe błędy: je vient de parler, je viens parler, je viens de parle, elle vient de étudier."
       }
     ]
   },
   "rules": [
     {
-      "id": "venir-conjugation",
-      "titlePl": "Odmiana venir",
-      "explanationPl": "viens, viens, vient, venons, venez, viennent."
+      "id": "passe-recent-venir-de-infinitive",
+      "titlePl": "venir de + bezokolicznik",
+      "explanationPl": "Passé récent tworzymy przez venir w présent + de/d' + bezokolicznik."
     },
     {
-      "id": "passe-recent-structure",
-      "titlePl": "Konstrukcja passé récent",
-      "explanationPl": "podmiot + venir + de + bezokolicznik."
+      "id": "passe-recent-de-elision",
+      "titlePl": "Elizja de",
+      "explanationPl": "Przed samogłoską de zmienia się w d': d'étudier."
     }
   ]
 }

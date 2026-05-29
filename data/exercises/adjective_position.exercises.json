@@ -1,281 +1,128 @@
 [
   {
-    "id": "adjective-position-rec-001",
-    "moduleId": "adjective-position",
-    "phase": "recognition",
-    "type": "multiple_choice",
-    "difficulty": 1,
-    "promptPl": "Co znaczy „un petit tatou”?",
-    "instructionPl": "Wybierz poprawne tłumaczenie.",
-    "miniRulePl": "petit stoi przed rzeczownikiem (Size).",
-    "targetGrammar": ["adjective-position", "adjective-pre-noun-bangs"],
-    "requires": [],
-    "options": ["mały pancernik", "inteligentny pancernik", "duży pancernik", "młody pancernik"],
-    "expectedAnswer": "mały pancernik",
-    "acceptedAnswers": ["mały pancernik"],
-    "feedbackCorrectPl": "Dobrze. un petit tatou = mały pancernik.",
-    "feedbackWrongPl": "Nie. un petit tatou znaczy mały pancernik.",
-    "errorTags": ["adjective-position-meaning"],
-    "correctAnswer": "mały pancernik",
-    "preAttemptHintPl": "petit to 'mały', stoi przed rzeczownikiem.",
-    "postAttemptExplanationPl": "un petit tatou = mały pancernik.",
-    "teachingNotePl": "un petit tatou = mały pancernik.",
-    "errorFocus": ["adjective-position-meaning", "adjective-position"]
+    "id": "adj-pos-rec-001", "moduleId": "adjective-position", "phase": "recognition", "type": "multiple_choice", "difficulty": 1, "generated": false,
+    "promptPl": "Wybierz poprawny szyk: voiture / rouge.", "targetGrammar": ["adjective-position"], "grammarTargets": ["adjective_after_noun_default"], "grammarFocus": "adjective_after_noun_default", "errorFocus": ["adjective_position_after_noun_expected"], "glossItems": [{"surface": "voiture", "lexiconId": "car", "translationPl": "samochód"}],
+    "options": ["une voiture rouge", "une rouge voiture"], "expectedAnswer": "une voiture rouge", "correctAnswer": "une voiture rouge", "acceptedAnswers": ["une voiture rouge"],
+    "preAttemptHintPl": "Większość francuskich przymiotników stoi po rzeczowniku.", "postAttemptExplanationPl": "Kolor stoi po rzeczowniku: une voiture rouge.", "feedbackCorrectPl": "Dobrze.", "feedbackWrongPl": "Nie. Sprawdź typowy szyk opisu.", "errorTags": ["adjective_position_after_noun_expected"]
   },
   {
-    "id": "adjective-position-rec-002",
-    "moduleId": "adjective-position",
-    "phase": "recognition",
-    "type": "multiple_choice",
-    "difficulty": 1,
-    "promptPl": "Co znaczy „un tatou intelligent”?",
-    "instructionPl": "Wybierz poprawne tłumaczenie.",
-    "miniRulePl": "intelligent stoi po rzeczowniku (brak w BANGS).",
-    "targetGrammar": ["adjective-position", "adjective-post-noun"],
-    "requires": [],
-    "options": ["inteligentny pancernik", "mały pancernik", "zły pancernik", "ładny pancernik"],
-    "expectedAnswer": "inteligentny pancernik",
-    "acceptedAnswers": ["inteligentny pancernik"],
-    "feedbackCorrectPl": "Dobrze. un tatou intelligent = inteligentny pancernik.",
-    "feedbackWrongPl": "Nie. un tatou intelligent znaczy inteligentny pancernik.",
-    "errorTags": ["adjective-position-meaning"],
-    "correctAnswer": "inteligentny pancernik",
-    "preAttemptHintPl": "intelligent to 'inteligentny', większość przymiotników stoi po rzeczowniku.",
-    "postAttemptExplanationPl": "un tatou intelligent = inteligentny pancernik.",
-    "teachingNotePl": "un tatou intelligent = inteligentny pancernik.",
-    "errorFocus": ["adjective-position-meaning", "adjective-position"]
+    "id": "adj-pos-rec-002", "moduleId": "adjective-position", "phase": "recognition", "type": "multiple_choice", "difficulty": 1, "generated": false,
+    "promptPl": "Wybierz poprawny szyk: livre / intéressant.", "targetGrammar": ["adjective-position"], "grammarTargets": ["adjective_after_noun_default"], "grammarFocus": "adjective_after_noun_default", "errorFocus": ["adjective_position_after_noun_expected"], "glossItems": [{"surface": "livre", "lexiconId": "book", "translationPl": "książka"}],
+    "options": ["un livre intéressant", "un intéressant livre"], "expectedAnswer": "un livre intéressant", "correctAnswer": "un livre intéressant", "acceptedAnswers": ["un livre intéressant"],
+    "preAttemptHintPl": "Zwykły opis najczęściej umieszczamy po rzeczowniku.", "postAttemptExplanationPl": "W tym opisie mówimy: un livre intéressant.", "feedbackCorrectPl": "Dobrze.", "feedbackWrongPl": "Nie. Sprawdź typowy szyk opisu.", "errorTags": ["adjective_position_after_noun_expected"]
   },
   {
-    "id": "adjective-position-rec-003",
-    "moduleId": "adjective-position",
-    "phase": "recognition",
-    "type": "multiple_choice",
-    "difficulty": 2,
-    "promptPl": "Co znaczy „de beaux tableaux”?",
-    "instructionPl": "Wybierz poprawne tłumaczenie.",
-    "miniRulePl": "des zmienia się w de przed przymiotnikiem poprzedzającym rzeczownik.",
-    "targetGrammar": ["adjective-position", "adjective-pre-noun-bangs"],
-    "requires": [],
-    "options": ["piękne obrazy", "małe obrazy", "piękny obraz", "nowe obrazy"],
-    "expectedAnswer": "piękne obrazy",
-    "acceptedAnswers": ["piękne obrazy"],
-    "feedbackCorrectPl": "Dobrze. de beaux tableaux = piękne obrazy.",
-    "feedbackWrongPl": "Nie. de beaux tableaux znaczy piękne obrazy.",
-    "errorTags": ["adjective-position-meaning"],
-    "correctAnswer": "piękne obrazy",
-    "preAttemptHintPl": "beaux to 'piękne' (r. męski liczba mnoga), stojące przed tableaux.",
-    "postAttemptExplanationPl": "de beaux tableaux = piękne obrazy.",
-    "teachingNotePl": "de beaux tableaux = piękne obrazy.",
-    "errorFocus": ["adjective-position-meaning", "adjective-position"]
+    "id": "adj-pos-rec-003", "moduleId": "adjective-position", "phase": "recognition", "type": "multiple_choice", "difficulty": 1, "generated": false,
+    "promptPl": "Wybierz poprawny szyk: petite / voiture.", "targetGrammar": ["adjective-position"], "grammarTargets": ["adjective_before_noun_common"], "grammarFocus": "adjective_before_noun_common", "errorFocus": ["adjective_position_before_noun_expected"], "glossItems": [{"surface": "petite", "lexiconId": "adj-petit", "translationPl": "mała"}],
+    "options": ["une petite voiture", "une voiture petite"], "expectedAnswer": "une petite voiture", "correctAnswer": "une petite voiture", "acceptedAnswers": ["une petite voiture"],
+    "preAttemptHintPl": "Niektóre krótkie, częste przymiotniki stoją przed rzeczownikiem.", "postAttemptExplanationPl": "Petite w tym podstawowym wzorcu stoi przed rzeczownikiem: une petite voiture.", "feedbackCorrectPl": "Dobrze.", "feedbackWrongPl": "Nie. Sprawdź szyk częstego krótkiego przymiotnika.", "errorTags": ["adjective_position_before_noun_expected"]
   },
   {
-    "id": "adjective-position-guided-001",
-    "moduleId": "adjective-position",
-    "phase": "guided",
-    "type": "short_answer",
-    "difficulty": 2,
-    "promptPl": "Uzupełnij: J'ai un ___ (grand) chien.",
-    "instructionPl": "Wpisz przymiotnik grand w odpowiedniej formie przed rzeczownikiem.",
-    "miniRulePl": "grand (Size) stoi przed rzeczownikiem.",
-    "targetGrammar": ["adjective-position", "adjective-pre-noun-bangs"],
-    "grammarTargets": ["un grand chien"],
-    "glossItems": [
-      {
-        "surface": "un chien",
-        "lexiconId": "dog",
-        "translationPl": "pies",
-        "notePl": "Rzeczownik r. męskiego."
-      }
-    ],
-    "requires": [],
-    "options": [],
-    "expectedAnswer": "grand",
-    "acceptedAnswers": ["grand"],
-    "feedbackCorrectPl": "Dobrze. J'ai un grand chien.",
-    "feedbackWrongPl": "Nie. Poprawna forma przed chien to 'grand'.",
-    "errorTags": ["wrong_adjective_position"],
-    "correctAnswer": "grand",
-    "preAttemptHintPl": "grand pasuje przed chien bez zmian, bo to rodzaj męski.",
-    "postAttemptExplanationPl": "J'ai un grand chien = Mam dużego psa.",
-    "teachingNotePl": "un grand chien = duży pies.",
-    "errorFocus": ["wrong_adjective_position", "adjective-position"]
+    "id": "adj-pos-rec-004", "moduleId": "adjective-position", "phase": "recognition", "type": "multiple_choice", "difficulty": 1, "generated": false,
+    "promptPl": "Wybierz poprawny szyk: grande / maison.", "targetGrammar": ["adjective-position"], "grammarTargets": ["adjective_before_noun_common"], "grammarFocus": "adjective_before_noun_common", "errorFocus": ["adjective_position_before_noun_expected"], "glossItems": [{"surface": "grande", "lexiconId": "adj-grand", "translationPl": "duża"}],
+    "options": ["une grande maison", "une maison grande"], "expectedAnswer": "une grande maison", "correctAnswer": "une grande maison", "acceptedAnswers": ["une grande maison"],
+    "preAttemptHintPl": "Niektóre krótkie, częste przymiotniki stoją przed rzeczownikiem.", "postAttemptExplanationPl": "Grande stoi przed rzeczownikiem w tym wzorcu: une grande maison.", "feedbackCorrectPl": "Dobrze.", "feedbackWrongPl": "Nie. Sprawdź szyk częstego krótkiego przymiotnika.", "errorTags": ["adjective_position_before_noun_expected"]
   },
   {
-    "id": "adjective-position-guided-002",
-    "moduleId": "adjective-position",
-    "phase": "guided",
-    "type": "short_answer",
-    "difficulty": 2,
-    "promptPl": "Uzupełnij: J'ai des ordinateurs ___ (intelligent).",
-    "instructionPl": "Wpisz przymiotnik intelligent w odpowiedniej formie w liczbie mnogiej.",
-    "miniRulePl": "intelligent (brak w BANGS) stoi po rzeczowniku i otrzymuje końcówkę -s w l. mnogiej.",
-    "targetGrammar": ["adjective-position", "adjective-post-noun"],
-    "grammarTargets": ["ordinateurs intelligents"],
-    "glossItems": [
-      {
-        "surface": "des ordinateurs",
-        "lexiconId": "noun-ordinateur",
-        "translationPl": "komputery",
-        "notePl": "Liczba mnoga."
-      }
-    ],
-    "requires": [],
-    "options": [],
-    "expectedAnswer": "intelligents",
-    "acceptedAnswers": ["intelligents"],
-    "feedbackCorrectPl": "Dobrze. J'ai des ordinateurs intelligents.",
-    "feedbackWrongPl": "Nie. intelligent stoi po rzeczowniku i w l. mnogiej brzmi 'intelligents'.",
-    "errorTags": ["wrong_adjective_position"],
-    "correctAnswer": "intelligents",
-    "preAttemptHintPl": "Dodaj -s na końcu intelligent.",
-    "postAttemptExplanationPl": "J'ai des ordinateurs intelligents = Mam inteligentne komputery.",
-    "teachingNotePl": "ordinateurs intelligents = inteligentne komputery.",
-    "errorFocus": ["wrong_adjective_position", "adjective-position"]
+    "id": "adj-pos-guided-001", "moduleId": "adjective-position", "phase": "guided", "type": "short_answer", "difficulty": 2, "generated": false,
+    "promptPl": "Ułóż poprawnie: une / voiture / rouge.", "targetGrammar": ["adjective-position"], "grammarTargets": ["adjective_after_noun_default", "adjective_position_with_article"], "grammarFocus": "adjective_after_noun_default", "errorFocus": ["adjective_position_wrong_order"],
+    "expectedAnswer": "une voiture rouge", "correctAnswer": "une voiture rouge", "acceptedAnswers": ["une voiture rouge"],
+    "preAttemptHintPl": "Większość francuskich przymiotników stoi po rzeczowniku.", "postAttemptExplanationPl": "Poprawny szyk to une voiture rouge.", "feedbackCorrectPl": "Dobrze.", "feedbackWrongPl": "Nie. Popraw pozycję przymiotnika.", "errorTags": ["adjective_position_wrong_order"]
   },
   {
-    "id": "adjective-position-guided-003",
-    "moduleId": "adjective-position",
-    "phase": "guided",
-    "type": "short_answer",
-    "difficulty": 2,
-    "promptPl": "Uzupełnij: C'est un ___ (bon) livre.",
-    "instructionPl": "Wpisz przymiotnik bon w odpowiedniej formie.",
-    "miniRulePl": "bon (Goodness) stoi przed rzeczownikiem.",
-    "targetGrammar": ["adjective-position", "adjective-pre-noun-bangs"],
-    "grammarTargets": ["un bon livre"],
-    "glossItems": [
-      {
-        "surface": "livre",
-        "lexiconId": "book",
-        "translationPl": "książka",
-        "notePl": "Rzeczownik r. męskiego."
-      }
-    ],
-    "requires": [],
-    "options": [],
-    "expectedAnswer": "bon",
-    "acceptedAnswers": ["bon"],
-    "feedbackCorrectPl": "Dobrze. C'est un bon livre.",
-    "feedbackWrongPl": "Nie. bon stoi przed livre i w rodzaju męskim to 'bon'.",
-    "errorTags": ["wrong_adjective_position"],
-    "correctAnswer": "bon",
-    "preAttemptHintPl": "Wpisz bon.",
-    "postAttemptExplanationPl": "C'est un bon livre = To jest dobra książka.",
-    "teachingNotePl": "un bon livre = dobra książka.",
-    "errorFocus": ["wrong_adjective_position", "adjective-position"]
+    "id": "adj-pos-guided-002", "moduleId": "adjective-position", "phase": "guided", "type": "short_answer", "difficulty": 2, "generated": false,
+    "promptPl": "Ułóż poprawnie: un / livre / intéressant.", "targetGrammar": ["adjective-position"], "grammarTargets": ["adjective_after_noun_default", "adjective_position_with_article"], "grammarFocus": "adjective_after_noun_default", "errorFocus": ["adjective_position_wrong_order"], "glossItems": [{"surface": "livre", "lexiconId": "book", "translationPl": "książka"}],
+    "expectedAnswer": "un livre intéressant", "correctAnswer": "un livre intéressant", "acceptedAnswers": ["un livre intéressant"],
+    "preAttemptHintPl": "Zwykły opis najczęściej stoi po rzeczowniku.", "postAttemptExplanationPl": "Poprawny szyk to un livre intéressant.", "feedbackCorrectPl": "Dobrze.", "feedbackWrongPl": "Nie. Popraw pozycję przymiotnika.", "errorTags": ["adjective_position_wrong_order"]
   },
   {
-    "id": "adjective-position-prod-001",
-    "moduleId": "adjective-position",
-    "phase": "production",
-    "type": "short_answer",
-    "difficulty": 3,
-    "promptPl": "Napisz po francusku: Mam małego psa.",
-    "instructionPl": "Napisz całe zdanie.",
-    "miniRulePl": "mały pies = un petit chien (petit stoi przed rzeczownikiem).",
-    "targetGrammar": ["adjective-position", "adjective-pre-noun-bangs"],
-    "grammarTargets": ["j'ai un petit chien"],
-    "lexicalItems": [
-      {
-        "plText": "Mam",
-        "lexiconId": "avoir",
-        "requiredForm": "J'ai",
-        "role": "support_vocab"
-      },
-      {
-        "plText": "małego psa",
-        "lexiconId": "adj-petit",
-        "requiredForm": "un petit chien",
-        "role": "support_vocab"
-      }
-    ],
-    "requires": [],
-    "options": [],
-    "expectedAnswer": "J'ai un petit chien.",
-    "acceptedAnswers": ["J'ai un petit chien", "j'ai un petit chien", "J’ai un petit chien", "j’ai un petit chien", "J'ai un petit chien.", "j'ai un petit chien."],
-    "feedbackCorrectPl": "Dobrze. J'ai un petit chien.",
-    "feedbackWrongPl": "Nie. Poprawnie: J'ai un petit chien.",
-    "errorTags": ["adjective-position-production"],
-    "correctAnswer": "J'ai un petit chien.",
-    "preAttemptHintPl": "Przymiotnik 'petit' stoi przed rzeczownikiem.",
-    "postAttemptExplanationPl": "J'ai un petit chien = Mam małego psa.",
-    "teachingNotePl": "un petit chien = mały pies.",
-    "errorFocus": ["adjective-position-production", "adjective-position"]
+    "id": "adj-pos-guided-003", "moduleId": "adjective-position", "phase": "guided", "type": "short_answer", "difficulty": 2, "generated": false,
+    "promptPl": "Ułóż poprawnie: une / petite / voiture.", "targetGrammar": ["adjective-position"], "grammarTargets": ["adjective_before_noun_common", "adjective_position_with_article"], "grammarFocus": "adjective_before_noun_common", "errorFocus": ["adjective_position_wrong_order"],
+    "expectedAnswer": "une petite voiture", "correctAnswer": "une petite voiture", "acceptedAnswers": ["une petite voiture"],
+    "preAttemptHintPl": "Niektóre krótkie, częste przymiotniki stoją przed rzeczownikiem.", "postAttemptExplanationPl": "Poprawny szyk to une petite voiture.", "feedbackCorrectPl": "Dobrze.", "feedbackWrongPl": "Nie. Popraw pozycję przymiotnika.", "errorTags": ["adjective_position_wrong_order"]
   },
   {
-    "id": "adjective-position-prod-002",
-    "moduleId": "adjective-position",
-    "phase": "production",
-    "type": "short_answer",
-    "difficulty": 3,
-    "promptPl": "Napisz po francusku: Oglądamy inteligentnego psa.",
-    "instructionPl": "Napisz całe zdanie.",
-    "miniRulePl": "inteligentny pies = un chien intelligent (intelligent stoi po rzeczowniku).",
-    "targetGrammar": ["adjective-position", "adjective-post-noun"],
-    "grammarTargets": ["nous regardons un chien intelligent"],
-    "lexicalItems": [
-      {
-        "plText": "Oglądamy",
-        "lexiconId": "watch-regarder",
-        "requiredForm": "Nous regardons",
-        "role": "support_vocab"
-      },
-      {
-        "plText": "inteligentnego psa",
-        "lexiconId": "adj-intelligent",
-        "requiredForm": "un chien intelligent",
-        "role": "support_vocab"
-      }
-    ],
-    "requires": [],
-    "options": [],
-    "expectedAnswer": "Nous regardons un chien intelligent.",
-    "acceptedAnswers": ["Nous regardons un chien intelligent", "nous regardons un chien intelligent", "Nous regardons un chien intelligent.", "nous regardons un chien intelligent."],
-    "feedbackCorrectPl": "Dobrze. Nous regardons un chien intelligent.",
-    "feedbackWrongPl": "Nie. Poprawnie: Nous regardons un chien intelligent.",
-    "errorTags": ["adjective-position-production"],
-    "correctAnswer": "Nous regardons un chien intelligent.",
-    "preAttemptHintPl": "Przymiotnik 'intelligent' stoi po rzeczowniku.",
-    "postAttemptExplanationPl": "Nous regardons un chien intelligent = Oglądamy inteligentnego psa.",
-    "teachingNotePl": "un chien intelligent = inteligentny pies.",
-    "errorFocus": ["adjective-position-production", "adjective-position"]
+    "id": "adj-pos-guided-004", "moduleId": "adjective-position", "phase": "guided", "type": "short_answer", "difficulty": 2, "generated": false,
+    "promptPl": "Ułóż poprawnie: une / grande / maison.", "targetGrammar": ["adjective-position"], "grammarTargets": ["adjective_before_noun_common", "adjective_position_with_article"], "grammarFocus": "adjective_before_noun_common", "errorFocus": ["adjective_position_wrong_order"], "glossItems": [{"surface": "maison", "lexiconId": "house", "translationPl": "dom"}],
+    "expectedAnswer": "une grande maison", "correctAnswer": "une grande maison", "acceptedAnswers": ["une grande maison"],
+    "preAttemptHintPl": "Sprawdź, czy opis należy do znanych krótkich przymiotników.", "postAttemptExplanationPl": "Poprawny szyk to une grande maison.", "feedbackCorrectPl": "Dobrze.", "feedbackWrongPl": "Nie. Popraw pozycję przymiotnika.", "errorTags": ["adjective_position_wrong_order"]
   },
   {
-    "id": "adjective-position-prod-003",
-    "moduleId": "adjective-position",
-    "phase": "production",
-    "type": "short_answer",
-    "difficulty": 4,
-    "promptPl": "Napisz po francusku: Mam piękne książki.",
-    "instructionPl": "Napisz całe zdanie.",
-    "miniRulePl": "rodzajnik des zmienia się w de przed przymiotnikiem poprzedzającym rzeczownik: de beaux livres.",
-    "targetGrammar": ["adjective-position", "adjective-pre-noun-bangs"],
-    "grammarTargets": ["j'ai de beaux livres"],
-    "lexicalItems": [
-      {
-        "plText": "Mam",
-        "lexiconId": "avoir",
-        "requiredForm": "J'ai",
-        "role": "support_vocab"
-      },
-      {
-        "plText": "piękne książki",
-        "lexiconId": "adj-beau",
-        "requiredForm": "de beaux livres",
-        "role": "support_vocab"
-      }
-    ],
-    "requires": [],
-    "options": [],
-    "expectedAnswer": "J'ai de beaux livres.",
-    "acceptedAnswers": ["J'ai de beaux livres", "j'ai de beaux livres", "J’ai de beaux livres", "j’ai de beaux livres", "J'ai de beaux livres.", "j'ai de beaux livres."],
-    "feedbackCorrectPl": "Dobrze. J'ai de beaux livres.",
-    "feedbackWrongPl": "Nie. Poprawnie: J'ai de beaux livres.",
-    "errorTags": ["adjective-position-production"],
-    "correctAnswer": "J'ai de beaux livres.",
-    "preAttemptHintPl": "beaux (piękne) to przymiotnik z BANGS, który skraca 'des' do 'de'.",
-    "postAttemptExplanationPl": "J'ai de beaux livres = Mam piękne książki.",
-    "teachingNotePl": "de beaux livres = piękne książki.",
-    "errorFocus": ["adjective-position-production", "adjective-position"]
+    "id": "adj-pos-guided-005", "moduleId": "adjective-position", "phase": "guided", "type": "short_answer", "difficulty": 3, "generated": false,
+    "promptPl": "Popraw zdanie: une rouge voiture.", "targetGrammar": ["adjective-position"], "grammarTargets": ["adjective_after_noun_default", "adjective_position_wrong_order"], "grammarFocus": "adjective_after_noun_default", "errorFocus": ["adjective_position_after_noun_expected"],
+    "expectedAnswer": "une voiture rouge", "correctAnswer": "une voiture rouge", "acceptedAnswers": ["une voiture rouge"],
+    "preAttemptHintPl": "Zastosuj typowy szyk rzeczownika i opisu.", "postAttemptExplanationPl": "Rouge opisuje kolor i stoi po rzeczowniku: une voiture rouge.", "feedbackCorrectPl": "Dobrze poprawione.", "feedbackWrongPl": "Nie. Popraw szyk.", "errorTags": ["adjective_position_wrong_order"]
+  },
+  {
+    "id": "adj-pos-guided-006", "moduleId": "adjective-position", "phase": "guided", "type": "short_answer", "difficulty": 3, "generated": false,
+    "promptPl": "Popraw zdanie: une petit voiture.", "targetGrammar": ["adjective-position"], "grammarTargets": ["adjective_before_noun_common", "adjective_position_and_basic_agreement"], "grammarFocus": "adjective_position_and_basic_agreement", "errorFocus": ["adjective_position_wrong_agreement"],
+    "expectedAnswer": "une petite voiture", "correctAnswer": "une petite voiture", "acceptedAnswers": ["une petite voiture"],
+    "preAttemptHintPl": "Pozycja i poznana zgodność rodzaju muszą być poprawne.", "postAttemptExplanationPl": "Przy voiture używamy formy żeńskiej petite: une petite voiture.", "feedbackCorrectPl": "Dobrze poprawione.", "feedbackWrongPl": "Nie. Sprawdź zgodność i szyk.", "errorTags": ["adjective_position_wrong_agreement"]
+  },
+  {
+    "id": "adj-pos-prod-001", "moduleId": "adjective-position", "phase": "production", "type": "short_answer", "difficulty": 3, "generated": false,
+    "promptPl": "Napisz po francusku: czerwony samochód.", "targetGrammar": ["adjective-position"], "grammarTargets": ["adjective_after_noun_default"], "grammarFocus": "adjective_after_noun_default", "errorFocus": ["adjective_position_wrong_order"],
+    "lexicalItems": [{"plText": "czerwony", "lexiconId": "adj-rouge", "requiredForm": "rouge", "translationFr": "rouge", "role": "support_vocab"}, {"plText": "samochód", "lexiconId": "car", "requiredForm": "voiture", "translationFr": "voiture", "role": "support_vocab"}],
+    "expectedAnswer": "une voiture rouge", "correctAnswer": "une voiture rouge", "acceptedAnswers": ["une voiture rouge"],
+    "preAttemptHintPl": "Zbuduj grupę z rodzajnikiem i typowym szykiem opisu.", "postAttemptExplanationPl": "Kolor umieszczamy po rzeczowniku: une voiture rouge.", "feedbackCorrectPl": "Dobrze.", "feedbackWrongPl": "Nie. Sprawdź szyk opisu.", "errorTags": ["adjective_position_wrong_order"]
+  },
+  {
+    "id": "adj-pos-prod-002", "moduleId": "adjective-position", "phase": "production", "type": "short_answer", "difficulty": 3, "generated": false,
+    "promptPl": "Napisz po francusku: interesująca książka.", "targetGrammar": ["adjective-position"], "grammarTargets": ["adjective_after_noun_default"], "grammarFocus": "adjective_after_noun_default", "errorFocus": ["adjective_position_wrong_order"],
+    "lexicalItems": [{"plText": "interesująca", "lexiconId": "adj-interessant", "requiredForm": "intéressant", "translationFr": "intéressant", "role": "support_vocab"}, {"plText": "książka", "lexiconId": "book", "requiredForm": "livre", "translationFr": "livre", "role": "support_vocab"}],
+    "expectedAnswer": "un livre intéressant", "correctAnswer": "un livre intéressant", "acceptedAnswers": ["un livre intéressant"],
+    "preAttemptHintPl": "Zbuduj grupę z rodzajnikiem i typowym szykiem opisu.", "postAttemptExplanationPl": "Intéressant stoi po rzeczowniku: un livre intéressant.", "feedbackCorrectPl": "Dobrze.", "feedbackWrongPl": "Nie. Sprawdź szyk opisu.", "errorTags": ["adjective_position_wrong_order"]
+  },
+  {
+    "id": "adj-pos-prod-003", "moduleId": "adjective-position", "phase": "production", "type": "short_answer", "difficulty": 3, "generated": false,
+    "promptPl": "Napisz po francusku: mały samochód.", "targetGrammar": ["adjective-position"], "grammarTargets": ["adjective_before_noun_common", "adjective_position_and_basic_agreement"], "grammarFocus": "adjective_before_noun_common", "errorFocus": ["adjective_position_wrong_order", "adjective_position_wrong_agreement"],
+    "lexicalItems": [{"plText": "mały", "lexiconId": "adj-petit", "requiredForm": "petit", "translationFr": "petit", "notePl": "Dopasuj formę i miejsce samodzielnie.", "role": "support_vocab"}, {"plText": "samochód", "lexiconId": "car", "requiredForm": "voiture", "translationFr": "voiture", "role": "support_vocab"}],
+    "expectedAnswer": "une petite voiture", "correctAnswer": "une petite voiture", "acceptedAnswers": ["une petite voiture"],
+    "preAttemptHintPl": "Pamiętaj o szyku i poznanej zgodności rodzaju.", "postAttemptExplanationPl": "Dla voiture mówimy: une petite voiture.", "feedbackCorrectPl": "Dobrze.", "feedbackWrongPl": "Nie. Sprawdź szyk i zgodność.", "errorTags": ["adjective_position_wrong_order", "adjective_position_wrong_agreement"]
+  },
+  {
+    "id": "adj-pos-prod-004", "moduleId": "adjective-position", "phase": "production", "type": "short_answer", "difficulty": 3, "generated": false,
+    "promptPl": "Napisz po francusku: duży dom.", "targetGrammar": ["adjective-position"], "grammarTargets": ["adjective_before_noun_common", "adjective_position_and_basic_agreement"], "grammarFocus": "adjective_before_noun_common", "errorFocus": ["adjective_position_wrong_order", "adjective_position_wrong_agreement"],
+    "lexicalItems": [{"plText": "duży", "lexiconId": "adj-grand", "requiredForm": "grand", "translationFr": "grand", "notePl": "Dopasuj formę i miejsce samodzielnie.", "role": "support_vocab"}, {"plText": "dom", "lexiconId": "house", "requiredForm": "maison", "translationFr": "maison", "role": "support_vocab"}],
+    "expectedAnswer": "une grande maison", "correctAnswer": "une grande maison", "acceptedAnswers": ["une grande maison"],
+    "preAttemptHintPl": "Pamiętaj o szyku i poznanej zgodności rodzaju.", "postAttemptExplanationPl": "Dla maison mówimy: une grande maison.", "feedbackCorrectPl": "Dobrze.", "feedbackWrongPl": "Nie. Sprawdź szyk i zgodność.", "errorTags": ["adjective_position_wrong_order", "adjective_position_wrong_agreement"]
+  },
+  {
+    "id": "adj-pos-prod-005", "moduleId": "adjective-position", "phase": "production", "type": "short_answer", "difficulty": 3, "generated": false,
+    "promptPl": "Napisz po francusku: Mam mały samochód.", "targetGrammar": ["adjective-position"], "grammarTargets": ["adjective_before_noun_common", "adjective_position_with_article"], "grammarFocus": "adjective_before_noun_common", "errorFocus": ["adjective_position_wrong_order"],
+    "lexicalItems": [{"plText": "mały", "lexiconId": "adj-petit", "requiredForm": "petit", "translationFr": "petit", "notePl": "Dopasuj formę i miejsce samodzielnie.", "role": "support_vocab"}, {"plText": "samochód", "lexiconId": "car", "requiredForm": "voiture", "translationFr": "voiture", "role": "support_vocab"}],
+    "expectedAnswer": "J'ai une petite voiture.", "correctAnswer": "J'ai une petite voiture.", "acceptedAnswers": ["J'ai une petite voiture.", "J’ai une petite voiture.", "j'ai une petite voiture"],
+    "preAttemptHintPl": "Użyj znanego zdania z avoir oraz właściwego szyku opisu.", "postAttemptExplanationPl": "Poprawnie: J'ai une petite voiture.", "feedbackCorrectPl": "Dobrze.", "feedbackWrongPl": "Nie. Sprawdź szyk grupy rzeczownikowej.", "errorTags": ["adjective_position_wrong_order"]
+  },
+  {
+    "id": "adj-pos-check-001", "moduleId": "adjective-position", "phase": "checkpoint", "type": "multiple_choice", "difficulty": 3, "generated": false,
+    "promptPl": "Wybierz poprawny szyk: maison / calme.", "targetGrammar": ["adjective-position"], "grammarTargets": ["adjective_after_noun_default"], "grammarFocus": "adjective_after_noun_default", "errorFocus": ["adjective_position_after_noun_expected"], "glossItems": [{"surface": "maison", "lexiconId": "house", "translationPl": "dom"}],
+    "options": ["une maison calme", "une calme maison"], "expectedAnswer": "une maison calme", "correctAnswer": "une maison calme", "acceptedAnswers": ["une maison calme"],
+    "preAttemptHintPl": "Zwykły opis najczęściej stoi po rzeczowniku.", "postAttemptExplanationPl": "W kontrolowanym wzorcu mówimy: une maison calme.", "feedbackCorrectPl": "Dobrze.", "feedbackWrongPl": "Nie. Sprawdź pozycję opisu.", "errorTags": ["adjective_position_wrong_order"]
+  },
+  {
+    "id": "adj-pos-check-002", "moduleId": "adjective-position", "phase": "checkpoint", "type": "short_answer", "difficulty": 3, "generated": false,
+    "promptPl": "Ułóż poprawnie: un / petit / livre.", "targetGrammar": ["adjective-position"], "grammarTargets": ["adjective_before_noun_common", "adjective_position_with_article"], "grammarFocus": "adjective_before_noun_common", "errorFocus": ["adjective_position_wrong_order"], "glossItems": [{"surface": "livre", "lexiconId": "book", "translationPl": "książka"}],
+    "expectedAnswer": "un petit livre", "correctAnswer": "un petit livre", "acceptedAnswers": ["un petit livre"],
+    "preAttemptHintPl": "Sprawdź szyk częstego krótkiego przymiotnika.", "postAttemptExplanationPl": "Poprawnie: un petit livre.", "feedbackCorrectPl": "Dobrze.", "feedbackWrongPl": "Nie. Popraw szyk.", "errorTags": ["adjective_position_wrong_order"]
+  },
+  {
+    "id": "adj-pos-check-003", "moduleId": "adjective-position", "phase": "checkpoint", "type": "short_answer", "difficulty": 4, "generated": false,
+    "promptPl": "Popraw zdanie: un intéressant livre.", "targetGrammar": ["adjective-position"], "grammarTargets": ["adjective_after_noun_default", "adjective_position_wrong_order"], "grammarFocus": "adjective_after_noun_default", "errorFocus": ["adjective_position_after_noun_expected"], "glossItems": [{"surface": "livre", "lexiconId": "book", "translationPl": "książka"}],
+    "expectedAnswer": "un livre intéressant", "correctAnswer": "un livre intéressant", "acceptedAnswers": ["un livre intéressant"],
+    "preAttemptHintPl": "Zastosuj typowy szyk rzeczownika i opisu.", "postAttemptExplanationPl": "Intéressant stoi po rzeczowniku: un livre intéressant.", "feedbackCorrectPl": "Dobrze poprawione.", "feedbackWrongPl": "Nie. Popraw szyk.", "errorTags": ["adjective_position_wrong_order"]
+  },
+  {
+    "id": "adj-pos-check-004", "moduleId": "adjective-position", "phase": "checkpoint", "type": "short_answer", "difficulty": 4, "generated": false,
+    "promptPl": "Napisz po francusku: Mam mały samochód.", "targetGrammar": ["adjective-position"], "grammarTargets": ["adjective_before_noun_common", "adjective_position_with_article"], "grammarFocus": "adjective_before_noun_common", "errorFocus": ["adjective_position_wrong_order"],
+    "lexicalItems": [{"plText": "mały", "lexiconId": "adj-petit", "requiredForm": "petit", "translationFr": "petit", "notePl": "Dopasuj formę i miejsce samodzielnie.", "role": "support_vocab"}, {"plText": "samochód", "lexiconId": "car", "requiredForm": "voiture", "translationFr": "voiture", "role": "support_vocab"}],
+    "expectedAnswer": "J'ai une petite voiture.", "correctAnswer": "J'ai une petite voiture.", "acceptedAnswers": ["J'ai une petite voiture.", "J’ai une petite voiture.", "j'ai une petite voiture"],
+    "preAttemptHintPl": "Użyj znanego zdania i właściwego szyku przymiotnika.", "postAttemptExplanationPl": "Poprawnie: J'ai une petite voiture.", "feedbackCorrectPl": "Dobrze.", "feedbackWrongPl": "Nie. Sprawdź szyk grupy.", "errorTags": ["adjective_position_wrong_order"]
+  },
+  {
+    "id": "adj-pos-check-005", "moduleId": "adjective-position", "phase": "checkpoint", "type": "short_answer", "difficulty": 4, "generated": false,
+    "promptPl": "Popraw zdanie: une voiture petit.", "targetGrammar": ["adjective-position"], "grammarTargets": ["adjective_before_noun_common", "adjective_position_and_basic_agreement"], "grammarFocus": "adjective_position_and_basic_agreement", "errorFocus": ["adjective_position_wrong_order", "adjective_position_wrong_agreement"],
+    "expectedAnswer": "une petite voiture", "correctAnswer": "une petite voiture", "acceptedAnswers": ["une petite voiture"],
+    "preAttemptHintPl": "Zastosuj poznane zasady szyku oraz zgodności.", "postAttemptExplanationPl": "Przy voiture potrzebujemy formy żeńskiej przed rzeczownikiem: une petite voiture.", "feedbackCorrectPl": "Dobrze poprawione.", "feedbackWrongPl": "Nie. Sprawdź pozycję i zgodność.", "errorTags": ["adjective_position_wrong_order", "adjective_position_wrong_agreement"]
   }
 ]

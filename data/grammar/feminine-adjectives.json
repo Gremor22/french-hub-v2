@@ -1,57 +1,78 @@
 {
   "id": "feminine-adjectives",
   "level": "A1",
-  "order": 106,
-  "status": "planned",
-  "prerequisites": ["subject-pronouns", "etre", "avoir"],
+  "order": 13,
+  "status": "active",
+  "prerequisites": [
+    "subject-pronouns",
+    "etre",
+    "avoir",
+    "simple-sentence",
+    "er-verbs-present",
+    "negation-ne-pas",
+    "simple-questions",
+    "indefinite-articles",
+    "definite-articles",
+    "partitive-articles",
+    "contracted-forms",
+    "noun-plurals"
+  ],
   "titlePl": "Rodzaj żeński przymiotników",
   "titleFr": "Le féminin des adjectifs",
-  "shortDescription": "Uzgadnianie przymiotników w rodzaju żeńskim.",
-  "descriptionPl": "Przymiotniki w języku francuskim zmieniają swoją formę (rodzaj i liczbę) w zależności od rzeczownika, który określają.",
+  "shortDescription": "Podstawowa zgodność przymiotnika z osobą żeńską.",
+  "descriptionPl": "Uczysz się dobierać prostą formę przymiotnika po il i elle.",
   "learningGoals": [
-    "Rozumiem, że przymiotniki we francuskim uzgadniają się z rodzajem rzeczownika.",
-    "Wiem, jak utworzyć rodzaj żeński przymiotnika przez dodanie końcówki -e.",
-    "Wiem, że przymiotniki kończące się już na -e w rodzaju męskim nie zmieniają formy."
+    "Rozumiem, że przymiotnik zgadza się z osobą, którą opisuje.",
+    "Tworzę najczęstszą formę żeńską przez dodanie pisanego -e.",
+    "Rozpoznaję bezpieczny przypadek bez zmiany: calme."
   ],
   "lessonSteps": ["lesson"],
   "exerciseFlow": ["lesson", "recognition", "guided", "production", "checkpoint", "summary"],
   "masteryCriteria": {
     "requiredCorrectRate": 0.85,
-    "priorityWeakTagThreshold": 3
+    "requiredCheckpointRate": 0.8,
+    "priorityWeakTagThreshold": 3,
+    "maximumSeriousErrorCounts": {
+      "adjective_feminine_missing_e": 2,
+      "adjective_wrong_gender": 2
+    }
   },
   "lesson": {
     "sections": [
       {
-        "titlePl": "Tworzenie rodzaju żeńskiego",
-        "contentPl": "Zasadą ogólną jest dodanie końcówki -e do przymiotnika w rodzaju męskim:\n- intelligent -> intelligente\n- grand -> grande\n- petit -> petite"
+        "titlePl": "Zgodność z osobą",
+        "contentPl": "Przymiotnik opisujący osobę musi pasować do jej rodzaju: il est content, ale elle est contente."
       },
       {
-        "titlePl": "Przymiotniki zakończone na -e",
-        "contentPl": "Przymiotniki, które w formie męskiej kończą się już na literę -e, mają identyczną formę w rodzaju żeńskim:\n- aimable -> aimable\n- jeune -> jeune"
+        "titlePl": "Najczęstsza forma żeńska",
+        "contentPl": "W podstawowym schemacie forma żeńska dostaje pisane -e: petit → petite, grand → grande, intelligent → intelligente."
+      },
+      {
+        "titlePl": "Gdy forma już kończy się na -e",
+        "contentPl": "Prosty przypadek bez zmiany to calme: il est calme oraz elle est calme."
       }
     ],
     "examples": [
-      { "fr": "un étudiant intelligent / une étudiante intelligente", "pl": "inteligentny student / inteligentna studentka", "notePl": "Dodajemy -e." },
-      { "fr": "il est grand / elle est grande", "pl": "on jest wysoki / ona jest wysoka", "notePl": "Dodajemy -e." },
-      { "fr": "un ami aimable / une amie aimable", "pl": "sympatyczny przyjaciel / sympatyczna przyjaciółka", "notePl": "Brak zmian (kończy się na -e)." }
+      { "fr": "Il est content. → Elle est contente.", "pl": "On jest zadowolony. → Ona jest zadowolona.", "notePl": "Forma żeńska otrzymuje -e." },
+      { "fr": "Il est petit. → Elle est petite.", "pl": "On jest mały. → Ona jest mała.", "notePl": "Forma żeńska otrzymuje -e." },
+      { "fr": "Il est grand. → Elle est grande.", "pl": "On jest wysoki. → Ona jest wysoka.", "notePl": "Forma żeńska otrzymuje -e." },
+      { "fr": "Il est intelligent. → Elle est intelligente.", "pl": "On jest inteligentny. → Ona jest inteligentna.", "notePl": "Forma żeńska otrzymuje -e." },
+      { "fr": "Il est calme. → Elle est calme.", "pl": "On jest spokojny. → Ona jest spokojna.", "notePl": "Calme nie zmienia formy." }
     ],
     "warnings": [
       {
-        "id": "fem-adj-warn",
-        "textPl": "Zawsze sprawdzaj rodzaj rzeczownika, zanim dobierzesz formę przymiotnika."
+        "id": "feminine-adjectives-controlled-scope",
+        "textPl": "W tej lekcji nie ćwiczymy liczby mnogiej, miejsca przymiotnika ani nieregularnych form."
       }
     ]
   },
   "rules": [
-    {
-      "id": "feminine-e",
-      "titlePl": "Dodanie -e",
-      "explanationPl": "Dodaj -e, aby utworzyć rodzaj żeński przymiotnika (chyba że już kończy się na -e)."
-    }
+    { "id": "feminine-regular-e", "titlePl": "Regularne -e", "explanationPl": "Najczęściej do formy męskiej dopisujemy -e." },
+    { "id": "feminine-no-change-e", "titlePl": "Forma bez zmiany", "explanationPl": "Przymiotnik calme ma tę samą formę z il i elle." }
   ],
   "mastery": {
     "requiredCorrectRate": 0.85,
     "requiredCheckpointRate": 0.8,
-    "requiredDifferentDays": 2
+    "requiredDifferentDays": 1
   }
 }

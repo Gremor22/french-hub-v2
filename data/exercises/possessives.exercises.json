@@ -1,287 +1,127 @@
 [
   {
-    "id": "possessives-rec-001",
-    "moduleId": "possessives",
-    "phase": "recognition",
-    "type": "multiple_choice",
-    "difficulty": 1,
-    "promptPl": "Co znaczy „mon livre”?",
-    "instructionPl": "Wybierz poprawne tłumaczenie.",
-    "miniRulePl": "mon = mój (r. męski pojedynczy).",
-    "targetGrammar": ["possessives"],
-    "requires": [],
-    "options": ["moja książka", "twoja książka", "jego książka", "ich książka"],
-    "expectedAnswer": "moja książka",
-    "acceptedAnswers": ["moja książka", "książka"],
-    "feedbackCorrectPl": "Dobrze. mon livre = moja książka (we francuskim livre to rodzaj męski).",
-    "feedbackWrongPl": "Nie. mon livre znaczy moja książka.",
-    "errorTags": ["possessives-meaning"],
-    "correctAnswer": "moja książka",
-    "preAttemptHintPl": "mon pasuje do rzeczowników r. męskiego, takich jak livre.",
-    "postAttemptExplanationPl": "mon livre = moja książka.",
-    "teachingNotePl": "mon livre = moja książka.",
-    "errorFocus": ["possessives-meaning", "possessives"]
+    "id": "poss-rec-001", "moduleId": "possessives", "phase": "recognition", "type": "multiple_choice", "difficulty": 1, "generated": false,
+    "promptPl": "Wybierz brakującą formę: ___ livre. (je)", "targetGrammar": ["possessives"], "grammarTargets": ["possessive_mon_ma_mes", "possessive_agrees_with_noun"], "errorFocus": ["possessive_wrong_gender"],
+    "options": ["mon", "ma", "mes"], "expectedAnswer": "mon", "correctAnswer": "mon", "acceptedAnswers": ["mon"],
+    "preAttemptHintPl": "Dobierz formę dzierżawczą do rodzaju i liczby rzeczownika.", "postAttemptExplanationPl": "Livre jest rzeczownikiem męskim w liczbie pojedynczej: mon livre.", "feedbackCorrectPl": "Dobrze.", "feedbackWrongPl": "Nie. Sprawdź rzeczownik.", "errorTags": ["possessive_wrong_gender"]
   },
   {
-    "id": "possessives-rec-002",
-    "moduleId": "possessives",
-    "phase": "recognition",
-    "type": "multiple_choice",
-    "difficulty": 1,
-    "promptPl": "Co znaczy „sa maison”?",
-    "instructionPl": "Wybierz poprawne tłumaczenie.",
-    "miniRulePl": "sa = jego/jej (r. żeński pojedynczy).",
-    "targetGrammar": ["possessives"],
-    "requires": [],
-    "options": ["jego/jej dom", "mój dom", "twój dom", "nasz dom"],
-    "expectedAnswer": "jego/jej dom",
-    "acceptedAnswers": ["jego/jej dom", "dom"],
-    "feedbackCorrectPl": "Dobrze. sa maison = jego/jej dom (maison to r. żeński).",
-    "feedbackWrongPl": "Nie. sa maison znaczy jego/jej dom.",
-    "errorTags": ["possessives-meaning"],
-    "correctAnswer": "jego/jej dom",
-    "preAttemptHintPl": "sa pasuje do rzeczowników r. żeńskiego, takich jak maison.",
-    "postAttemptExplanationPl": "sa maison = jego/jej dom.",
-    "teachingNotePl": "sa maison = jego/jej dom.",
-    "errorFocus": ["possessives-meaning", "possessives"]
+    "id": "poss-rec-002", "moduleId": "possessives", "phase": "recognition", "type": "multiple_choice", "difficulty": 1, "generated": false,
+    "promptPl": "Wybierz brakującą formę: ___ voiture. (je)", "targetGrammar": ["possessives"], "grammarTargets": ["possessive_mon_ma_mes", "possessive_agrees_with_noun"], "errorFocus": ["possessive_wrong_gender"],
+    "options": ["mon", "ma", "mes"], "expectedAnswer": "ma", "correctAnswer": "ma", "acceptedAnswers": ["ma"],
+    "preAttemptHintPl": "Dobierz formę dzierżawczą do rzeczownika, nie do właściciela.", "postAttemptExplanationPl": "Voiture jest rzeczownikiem żeńskim w liczbie pojedynczej: ma voiture.", "feedbackCorrectPl": "Dobrze.", "feedbackWrongPl": "Nie. Sprawdź rzeczownik.", "errorTags": ["possessive_wrong_gender"]
   },
   {
-    "id": "possessives-rec-003",
-    "moduleId": "possessives",
-    "phase": "recognition",
-    "type": "multiple_choice",
-    "difficulty": 2,
-    "promptPl": "Co znaczy „mon amie”?",
-    "instructionPl": "Wybierz poprawne tłumaczenie.",
-    "miniRulePl": "mon zastępuje ma przed samogłoską.",
-    "targetGrammar": ["possessives", "possessives-vowel-elision"],
-    "requires": [],
-    "options": ["moja przyjaciółka", "mój przyjaciel", "twoja przyjaciółka", "ich przyjaciółka"],
-    "expectedAnswer": "moja przyjaciółka",
-    "acceptedAnswers": ["moja przyjaciółka"],
-    "feedbackCorrectPl": "Dobrze. mon amie = moja przyjaciółka (amie to rodzaj żeński, ale zaczyna się od samogłoski).",
-    "feedbackWrongPl": "Nie. mon amie znaczy moja przyjaciółka.",
-    "errorTags": ["possessives-meaning"],
-    "correctAnswer": "moja przyjaciółka",
-    "preAttemptHintPl": "amie kończy się na -e (rodzaj żeński), ale zaczyna od samogłoski a.",
-    "postAttemptExplanationPl": "mon amie = moja przyjaciółka.",
-    "teachingNotePl": "mon amie = moja przyjaciółka.",
-    "errorFocus": ["possessives-meaning", "possessives"]
+    "id": "poss-rec-003", "moduleId": "possessives", "phase": "recognition", "type": "multiple_choice", "difficulty": 1, "generated": false,
+    "promptPl": "Wybierz brakującą formę: ___ livres. (je)", "targetGrammar": ["possessives"], "grammarTargets": ["possessive_mon_ma_mes", "possessive_plural_noun"], "errorFocus": ["possessive_wrong_number"],
+    "options": ["mon", "ma", "mes"], "expectedAnswer": "mes", "correctAnswer": "mes", "acceptedAnswers": ["mes"],
+    "preAttemptHintPl": "Sprawdź, czy rzeczownik jest w liczbie pojedynczej czy mnogiej.", "postAttemptExplanationPl": "Livres jest w liczbie mnogiej: mes livres.", "feedbackCorrectPl": "Dobrze.", "feedbackWrongPl": "Nie. Sprawdź liczbę rzeczownika.", "errorTags": ["possessive_wrong_number"]
   },
   {
-    "id": "possessives-guided-001",
-    "moduleId": "possessives",
-    "phase": "guided",
-    "type": "short_answer",
-    "difficulty": 2,
-    "promptPl": "Uzupełnij: J'aime ___ (mój) chien.",
-    "instructionPl": "Wpisz zaimek dzierżawczy dla 'mój' (rodzaj męski).",
-    "miniRulePl": "chien jest rodzaju męskiego.",
-    "targetGrammar": ["possessives"],
-    "grammarTargets": ["mon chien"],
-    "glossItems": [
-      {
-        "surface": "J'aime",
-        "lexiconId": "love-aimer",
-        "translationPl": "Lubię / Kocham",
-        "notePl": "Czasownik."
-      },
-      {
-        "surface": "chien",
-        "lexiconId": "dog",
-        "translationPl": "pies",
-        "notePl": "Rzeczownik."
-      }
-    ],
-    "requires": [],
-    "options": [],
-    "expectedAnswer": "mon",
-    "acceptedAnswers": ["mon"],
-    "feedbackCorrectPl": "Dobrze. J'aime mon chien.",
-    "feedbackWrongPl": "Nie. Poprawny zaimek przed chien to 'mon'.",
-    "errorTags": ["wrong_possessive"],
-    "correctAnswer": "mon",
-    "preAttemptHintPl": "mój dla psa (r. męski) to mon.",
-    "postAttemptExplanationPl": "J'aime mon chien = Kocham mojego psa.",
-    "teachingNotePl": "mon chien = mój pies.",
-    "errorFocus": ["wrong_possessive", "possessives"]
+    "id": "poss-rec-004", "moduleId": "possessives", "phase": "recognition", "type": "multiple_choice", "difficulty": 2, "generated": false,
+    "promptPl": "Wybierz brakującą formę: ___ école. (je)", "targetGrammar": ["possessives"], "grammarTargets": ["possessive_vowel_exception", "possessive_mon_ma_mes"], "errorFocus": ["possessive_vowel_exception"],
+    "options": ["mon", "ma", "mes"], "expectedAnswer": "mon", "correctAnswer": "mon", "acceptedAnswers": ["mon"],
+    "preAttemptHintPl": "Przed rzeczownikiem żeńskim zaczynającym się od samogłoski używa się specjalnej formy.", "postAttemptExplanationPl": "École jest żeńskie, lecz zaczyna się od samogłoski: mon école.", "feedbackCorrectPl": "Dobrze.", "feedbackWrongPl": "Nie. Zastosuj regułę samogłoski.", "errorTags": ["possessive_vowel_exception"]
   },
   {
-    "id": "possessives-guided-002",
-    "moduleId": "possessives",
-    "phase": "guided",
-    "type": "short_answer",
-    "difficulty": 2,
-    "promptPl": "Uzupełnij: J'aime ___ (moje) amies.",
-    "instructionPl": "Wpisz zaimek dzierżawczy dla 'moje' (liczba mnoga).",
-    "miniRulePl": "Liczba mnoga to mes dla obu rodzajów.",
-    "targetGrammar": ["possessives"],
-    "grammarTargets": ["mes amies"],
-    "glossItems": [
-      {
-        "surface": "amies",
-        "lexiconId": "friend",
-        "translationPl": "przyjaciółki",
-        "notePl": "Liczba mnoga."
-      }
-    ],
-    "requires": [],
-    "options": [],
-    "expectedAnswer": "mes",
-    "acceptedAnswers": ["mes"],
-    "feedbackCorrectPl": "Dobrze. J'aime mes amies.",
-    "feedbackWrongPl": "Nie. Poprawny zaimek w liczbie mnogiej to 'mes'.",
-    "errorTags": ["wrong_possessive"],
-    "correctAnswer": "mes",
-    "preAttemptHintPl": "moje przyjaciółki (l. mnoga) wymaga mes.",
-    "postAttemptExplanationPl": "J'aime mes amies = Lubię moje przyjaciółki.",
-    "teachingNotePl": "mes amies = moje przyjaciółki.",
-    "errorFocus": ["wrong_possessive", "possessives"]
+    "id": "poss-guided-001", "moduleId": "possessives", "phase": "guided", "type": "short_answer", "difficulty": 2, "generated": false,
+    "promptPl": "Uzupełnij: ___ café. (tu)", "targetGrammar": ["possessives"], "grammarTargets": ["possessive_ton_ta_tes", "possessive_singular_noun"], "errorFocus": ["possessive_wrong_gender"], "possessiveOwner": "tu", "possessiveNoun": "café",
+    "expectedAnswer": "ton", "correctAnswer": "ton", "acceptedAnswers": ["ton"],
+    "preAttemptHintPl": "Dobierz formę do rodzaju i liczby rzeczownika.", "postAttemptExplanationPl": "Café jest męskie: ton café.", "feedbackCorrectPl": "Dobrze.", "feedbackWrongPl": "Nie. Dobierz formę do rzeczownika.", "errorTags": ["possessive_wrong_gender"]
   },
   {
-    "id": "possessives-guided-003",
-    "moduleId": "possessives",
-    "phase": "guided",
-    "type": "short_answer",
-    "difficulty": 3,
-    "promptPl": "Uzupełnij: C'est ___ (jej) amie.",
-    "instructionPl": "Wpisz zaimek dzierżawczy dla 'jej' przed samogłoską.",
-    "miniRulePl": "przed samogłoską używamy son zamiast sa.",
-    "targetGrammar": ["possessives", "possessives-vowel-elision"],
-    "grammarTargets": ["son amie"],
-    "glossItems": [
-      {
-        "surface": "amie",
-        "lexiconId": "friend",
-        "translationPl": "przyjaciółka",
-        "notePl": "Rzeczownik r. żeńskiego na samogłoskę."
-      }
-    ],
-    "requires": [],
-    "options": [],
-    "expectedAnswer": "son",
-    "acceptedAnswers": ["son"],
-    "feedbackCorrectPl": "Dobrze. C'est son amie.",
-    "feedbackWrongPl": "Nie. Przed 'amie' (samogłoska) zaimek 'sa' zamienia się na 'son'.",
-    "errorTags": ["wrong_possessive"],
-    "correctAnswer": "son",
-    "preAttemptHintPl": "amie to rodzaj żeński na samogłoskę, więc 'jej' to son.",
-    "postAttemptExplanationPl": "C'est son amie = To jest jej przyjaciółka.",
-    "teachingNotePl": "son amie = jej przyjaciółka.",
-    "errorFocus": ["wrong_possessive", "possessives"]
+    "id": "poss-guided-002", "moduleId": "possessives", "phase": "guided", "type": "short_answer", "difficulty": 2, "generated": false,
+    "promptPl": "Uzupełnij: ___ maison. (tu)", "targetGrammar": ["possessives"], "grammarTargets": ["possessive_ton_ta_tes", "possessive_singular_noun"], "errorFocus": ["possessive_wrong_gender"], "possessiveOwner": "tu", "possessiveNoun": "maison",
+    "expectedAnswer": "ta", "correctAnswer": "ta", "acceptedAnswers": ["ta"],
+    "preAttemptHintPl": "Dobierz formę do rodzaju i liczby rzeczownika.", "postAttemptExplanationPl": "Maison jest żeńskie: ta maison.", "feedbackCorrectPl": "Dobrze.", "feedbackWrongPl": "Nie. Dobierz formę do rzeczownika.", "errorTags": ["possessive_wrong_gender"]
   },
   {
-    "id": "possessives-prod-001",
-    "moduleId": "possessives",
-    "phase": "production",
-    "type": "short_answer",
-    "difficulty": 3,
-    "promptPl": "Napisz po francusku: Kocham mojego psa.",
-    "instructionPl": "Napisz całe zdanie.",
-    "miniRulePl": "mój pies = mon chien.",
-    "targetGrammar": ["possessives"],
-    "grammarTargets": ["j'aime mon chien"],
-    "lexicalItems": [
-      {
-        "plText": "Kocham",
-        "lexiconId": "love-aimer",
-        "requiredForm": "J'aime",
-        "role": "support_vocab"
-      },
-      {
-        "plText": "mojego psa",
-        "lexiconId": "possessives-my",
-        "requiredForm": "mon chien",
-        "role": "support_vocab"
-      }
-    ],
-    "requires": [],
-    "options": [],
-    "expectedAnswer": "J'aime mon chien.",
-    "acceptedAnswers": ["J'aime mon chien", "j'aime mon chien", "J’aime mon chien", "j’aime mon chien", "J'aime mon chien.", "j'aime mon chien."],
-    "feedbackCorrectPl": "Dobrze. J'aime mon chien.",
-    "feedbackWrongPl": "Nie. Poprawnie: J'aime mon chien.",
-    "errorTags": ["possessives-production"],
-    "correctAnswer": "J'aime mon chien.",
-    "preAttemptHintPl": "Użyj 'J'aime' + 'mon chien'.",
-    "postAttemptExplanationPl": "J'aime mon chien = Kocham mojego psa.",
-    "teachingNotePl": "j'aime mon chien = kocham mojego psa.",
-    "errorFocus": ["possessives-production", "possessives"]
+    "id": "poss-guided-003", "moduleId": "possessives", "phase": "guided", "type": "short_answer", "difficulty": 2, "generated": false,
+    "promptPl": "Uzupełnij: ___ films. (elle)", "targetGrammar": ["possessives"], "grammarTargets": ["possessive_son_sa_ses", "possessive_plural_noun"], "errorFocus": ["possessive_wrong_number"], "possessiveOwner": "elle", "possessiveNoun": "films",
+    "expectedAnswer": "ses", "correctAnswer": "ses", "acceptedAnswers": ["ses"],
+    "preAttemptHintPl": "Płeć właściciela nie określa formy; spójrz na rzecz.", "postAttemptExplanationPl": "Films jest w liczbie mnogiej: ses films.", "feedbackCorrectPl": "Dobrze.", "feedbackWrongPl": "Nie. Sprawdź liczbę rzeczownika.", "errorTags": ["possessive_wrong_number"]
   },
   {
-    "id": "possessives-prod-002",
-    "moduleId": "possessives",
-    "phase": "production",
-    "type": "short_answer",
-    "difficulty": 3,
-    "promptPl": "Napisz po francusku: Masz swoją książkę.",
-    "instructionPl": "Napisz całe zdanie.",
-    "miniRulePl": "twoja książka = ton livre.",
-    "targetGrammar": ["possessives"],
-    "grammarTargets": ["tu as ton livre"],
-    "lexicalItems": [
-      {
-        "plText": "Masz",
-        "lexiconId": "avoir",
-        "requiredForm": "Tu as",
-        "role": "support_vocab"
-      },
-      {
-        "plText": "swoją książkę",
-        "lexiconId": "possessives-your",
-        "requiredForm": "ton livre",
-        "role": "support_vocab"
-      }
-    ],
-    "requires": [],
-    "options": [],
-    "expectedAnswer": "Tu as ton livre.",
-    "acceptedAnswers": ["Tu as ton livre", "tu as ton livre", "Tu as ton livre.", "tu as ton livre."],
-    "feedbackCorrectPl": "Dobrze. Tu as ton livre.",
-    "feedbackWrongPl": "Nie. Poprawnie: Tu as ton livre.",
-    "errorTags": ["possessives-production"],
-    "correctAnswer": "Tu as ton livre.",
-    "preAttemptHintPl": "Własność odnosi się do 'tu' (ty), więc użyj 'ton livre'.",
-    "postAttemptExplanationPl": "Tu as ton livre = Masz swoją/twoją książkę.",
-    "teachingNotePl": "tu as ton livre = masz swoją książkę.",
-    "errorFocus": ["possessives-production", "possessives"]
+    "id": "poss-guided-004", "moduleId": "possessives", "phase": "guided", "type": "short_answer", "difficulty": 2, "generated": false,
+    "promptPl": "Uzupełnij: ___ maison. (nous)", "targetGrammar": ["possessives"], "grammarTargets": ["possessive_notre_nos", "possessive_singular_noun"], "errorFocus": ["possessive_wrong_number"], "possessiveOwner": "nous", "possessiveNoun": "maison",
+    "expectedAnswer": "notre", "correctAnswer": "notre", "acceptedAnswers": ["notre"],
+    "preAttemptHintPl": "Sprawdź, czy posiadana rzecz jest jedna czy liczna.", "postAttemptExplanationPl": "Jedna maison wymaga notre: notre maison.", "feedbackCorrectPl": "Dobrze.", "feedbackWrongPl": "Nie. Sprawdź liczbę.", "errorTags": ["possessive_wrong_number"]
   },
   {
-    "id": "possessives-prod-003",
-    "moduleId": "possessives",
-    "phase": "production",
-    "type": "short_answer",
-    "difficulty": 4,
-    "promptPl": "Napisz po francusku: Oglądają swój telewizor.",
-    "instructionPl": "Napisz całe zdanie.",
-    "miniRulePl": "ich telewizor = leur télévision.",
-    "targetGrammar": ["possessives"],
-    "grammarTargets": ["ils regardent leur télévision"],
-    "lexicalItems": [
-      {
-        "plText": "Oglądają",
-        "lexiconId": "watch-regarder",
-        "requiredForm": "Ils regardent",
-        "role": "support_vocab"
-      },
-      {
-        "plText": "swój telewizor",
-        "lexiconId": "possessives-their",
-        "requiredForm": "leur télévision",
-        "role": "support_vocab"
-      }
-    ],
-    "requires": [],
-    "options": [],
-    "expectedAnswer": "Ils regardent leur télévision.",
-    "acceptedAnswers": ["Ils regardent leur télévision", "ils regardent leur télévision", "Ils regardent leur tele", "ils regardent leur tele", "Ils regardent leur télévision.", "ils regardent leur télévision."],
-    "feedbackCorrectPl": "Dobrze. Ils regardent leur télévision.",
-    "feedbackWrongPl": "Nie. Poprawnie: Ils regardent leur télévision.",
-    "errorTags": ["possessives-production"],
-    "correctAnswer": "Ils regardent leur télévision.",
-    "preAttemptHintPl": "Własność odnosi się do 'ils' (oni), telewizor to 'leur télévision'.",
-    "postAttemptExplanationPl": "Ils regardent leur télévision = Oglądają swój telewizor.",
-    "teachingNotePl": "leur télévision = ich telewizor.",
-    "errorFocus": ["possessives-production", "possessives"]
+    "id": "poss-guided-005", "moduleId": "possessives", "phase": "guided", "type": "short_answer", "difficulty": 2, "generated": false,
+    "promptPl": "Uzupełnij: ___ voitures. (vous)", "targetGrammar": ["possessives"], "grammarTargets": ["possessive_votre_vos", "possessive_plural_noun"], "errorFocus": ["possessive_wrong_number"], "possessiveOwner": "vous", "possessiveNoun": "voitures",
+    "expectedAnswer": "vos", "correctAnswer": "vos", "acceptedAnswers": ["vos"],
+    "preAttemptHintPl": "Sprawdź liczbę posiadanych rzeczy.", "postAttemptExplanationPl": "Voitures jest w liczbie mnogiej: vos voitures.", "feedbackCorrectPl": "Dobrze.", "feedbackWrongPl": "Nie. Sprawdź liczbę.", "errorTags": ["possessive_wrong_number"]
+  },
+  {
+    "id": "poss-guided-006", "moduleId": "possessives", "phase": "guided", "type": "short_answer", "difficulty": 3, "generated": false,
+    "promptPl": "Popraw wyrażenie: ma école.", "targetGrammar": ["possessives"], "grammarTargets": ["possessive_vowel_exception"], "errorFocus": ["possessive_vowel_exception"], "possessiveOwner": "je", "possessiveNoun": "école",
+    "expectedAnswer": "mon école", "correctAnswer": "mon école", "acceptedAnswers": ["mon école"],
+    "preAttemptHintPl": "Zastosuj specjalną regułę dla rzeczownika żeńskiego na samogłoskę.", "postAttemptExplanationPl": "Przed école mówimy mon école, a nie ma école.", "feedbackCorrectPl": "Dobrze poprawione.", "feedbackWrongPl": "Nie. Zastosuj regułę samogłoski.", "errorTags": ["possessive_vowel_exception"]
+  },
+  {
+    "id": "poss-guided-007", "moduleId": "possessives", "phase": "guided", "type": "short_answer", "difficulty": 3, "generated": false,
+    "promptPl": "Popraw wyrażenie: leurs maison.", "targetGrammar": ["possessives"], "grammarTargets": ["possessive_leur_leurs", "possessive_singular_noun"], "errorFocus": ["possessive_wrong_number"], "possessiveOwner": "ils", "possessiveNoun": "maison",
+    "expectedAnswer": "leur maison", "correctAnswer": "leur maison", "acceptedAnswers": ["leur maison"],
+    "preAttemptHintPl": "Sprawdź liczbę posiadanych rzeczy.", "postAttemptExplanationPl": "Jedna maison wymaga leur: leur maison.", "feedbackCorrectPl": "Dobrze poprawione.", "feedbackWrongPl": "Nie. Sprawdź liczbę.", "errorTags": ["possessive_wrong_number"]
+  },
+  {
+    "id": "poss-prod-001", "moduleId": "possessives", "phase": "production", "type": "short_answer", "difficulty": 3, "generated": false,
+    "promptPl": "Napisz po francusku: moja książka.", "targetGrammar": ["possessives"], "grammarTargets": ["possessive_mon_ma_mes", "possessive_agrees_with_noun"], "errorFocus": ["possessive_wrong_gender"], "possessiveOwner": "je", "possessiveNoun": "livre",
+    "lexicalItems": [{"plText": "książka", "lexiconId": "book", "requiredForm": "livre", "translationFr": "livre", "role": "support_vocab"}],
+    "expectedAnswer": "mon livre", "correctAnswer": "mon livre", "acceptedAnswers": ["mon livre"],
+    "preAttemptHintPl": "Dobierz formę dzierżawczą do rzeczownika.", "postAttemptExplanationPl": "Livre jest męskie: mon livre.", "feedbackCorrectPl": "Dobrze.", "feedbackWrongPl": "Nie. Sprawdź formę dzierżawczą.", "errorTags": ["possessive_wrong_gender"]
+  },
+  {
+    "id": "poss-prod-002", "moduleId": "possessives", "phase": "production", "type": "short_answer", "difficulty": 3, "generated": false,
+    "promptPl": "Napisz po francusku: moja szkoła.", "targetGrammar": ["possessives"], "grammarTargets": ["possessive_vowel_exception", "possessive_mon_ma_mes"], "errorFocus": ["possessive_vowel_exception"], "possessiveOwner": "je", "possessiveNoun": "école",
+    "lexicalItems": [{"plText": "szkoła", "lexiconId": "school-ecole", "requiredForm": "école", "translationFr": "école", "role": "support_vocab"}],
+    "expectedAnswer": "mon école", "correctAnswer": "mon école", "acceptedAnswers": ["mon école"],
+    "preAttemptHintPl": "Przed żeńskim rzeczownikiem zaczynającym się od samogłoski obowiązuje specjalna forma.", "postAttemptExplanationPl": "Przed école używamy mon: mon école.", "feedbackCorrectPl": "Dobrze.", "feedbackWrongPl": "Nie. Zastosuj regułę samogłoski.", "errorTags": ["possessive_vowel_exception"]
+  },
+  {
+    "id": "poss-prod-003", "moduleId": "possessives", "phase": "production", "type": "short_answer", "difficulty": 3, "generated": false,
+    "promptPl": "Napisz po francusku: nasze książki.", "targetGrammar": ["possessives"], "grammarTargets": ["possessive_notre_nos", "possessive_plural_noun"], "errorFocus": ["possessive_wrong_number"], "possessiveOwner": "nous", "possessiveNoun": "livres",
+    "lexicalItems": [{"plText": "książki", "lexiconId": "book", "requiredForm": "livres", "translationFr": "livres", "role": "support_vocab"}],
+    "expectedAnswer": "nos livres", "correctAnswer": "nos livres", "acceptedAnswers": ["nos livres"],
+    "preAttemptHintPl": "Sprawdź liczbę posiadanych rzeczy.", "postAttemptExplanationPl": "Liczba mnoga wymaga nos: nos livres.", "feedbackCorrectPl": "Dobrze.", "feedbackWrongPl": "Nie. Sprawdź liczbę.", "errorTags": ["possessive_wrong_number"]
+  },
+  {
+    "id": "poss-prod-004", "moduleId": "possessives", "phase": "production", "type": "short_answer", "difficulty": 3, "generated": false,
+    "promptPl": "Napisz po francusku: ich domy.", "targetGrammar": ["possessives"], "grammarTargets": ["possessive_leur_leurs", "possessive_plural_noun"], "errorFocus": ["possessive_wrong_number"], "possessiveOwner": "ils", "possessiveNoun": "maisons",
+    "lexicalItems": [{"plText": "domy", "lexiconId": "house", "requiredForm": "maisons", "translationFr": "maisons", "role": "support_vocab"}],
+    "expectedAnswer": "leurs maisons", "correctAnswer": "leurs maisons", "acceptedAnswers": ["leurs maisons"],
+    "preAttemptHintPl": "Sprawdź, czy posiadana rzecz jest jedna czy liczna.", "postAttemptExplanationPl": "Wiele maisons wymaga leurs: leurs maisons.", "feedbackCorrectPl": "Dobrze.", "feedbackWrongPl": "Nie. Sprawdź liczbę.", "errorTags": ["possessive_wrong_number"]
+  },
+  {
+    "id": "poss-check-001", "moduleId": "possessives", "phase": "checkpoint", "type": "multiple_choice", "difficulty": 3, "generated": false,
+    "promptPl": "Wybierz brakującą formę: ___ voiture. (elle)", "targetGrammar": ["possessives"], "grammarTargets": ["possessive_son_sa_ses", "possessive_agrees_with_noun"], "errorFocus": ["possessive_wrong_gender"],
+    "options": ["son", "sa", "ses"], "expectedAnswer": "sa", "correctAnswer": "sa", "acceptedAnswers": ["sa"],
+    "preAttemptHintPl": "Dobierz formę do rzeczownika, nie do płci właściciela.", "postAttemptExplanationPl": "Voiture jest żeńskie: sa voiture.", "feedbackCorrectPl": "Dobrze.", "feedbackWrongPl": "Nie. Dobierz formę do rzeczy.", "errorTags": ["possessive_wrong_gender"]
+  },
+  {
+    "id": "poss-check-002", "moduleId": "possessives", "phase": "checkpoint", "type": "short_answer", "difficulty": 3, "generated": false,
+    "promptPl": "Uzupełnij: ___ maisons. (ils)", "targetGrammar": ["possessives"], "grammarTargets": ["possessive_leur_leurs", "possessive_plural_noun"], "errorFocus": ["possessive_wrong_number"], "possessiveOwner": "ils", "possessiveNoun": "maisons",
+    "expectedAnswer": "leurs", "correctAnswer": "leurs", "acceptedAnswers": ["leurs"],
+    "preAttemptHintPl": "Zwróć uwagę na liczbę rzeczownika.", "postAttemptExplanationPl": "Maisons jest w liczbie mnogiej: leurs maisons.", "feedbackCorrectPl": "Dobrze.", "feedbackWrongPl": "Nie. Sprawdź liczbę.", "errorTags": ["possessive_wrong_number"]
+  },
+  {
+    "id": "poss-check-003", "moduleId": "possessives", "phase": "checkpoint", "type": "short_answer", "difficulty": 4, "generated": false,
+    "promptPl": "Napisz po francusku: twoja szkoła.", "targetGrammar": ["possessives"], "grammarTargets": ["possessive_vowel_exception", "possessive_ton_ta_tes"], "errorFocus": ["possessive_vowel_exception"], "possessiveOwner": "tu", "possessiveNoun": "école",
+    "lexicalItems": [{"plText": "szkoła", "lexiconId": "school-ecole", "requiredForm": "école", "translationFr": "école", "role": "support_vocab"}],
+    "expectedAnswer": "ton école", "correctAnswer": "ton école", "acceptedAnswers": ["ton école"],
+    "preAttemptHintPl": "Zastosuj regułę dla żeńskiego rzeczownika na samogłoskę.", "postAttemptExplanationPl": "Przed école używamy ton: ton école.", "feedbackCorrectPl": "Dobrze.", "feedbackWrongPl": "Nie. Zastosuj regułę samogłoski.", "errorTags": ["possessive_vowel_exception"]
+  },
+  {
+    "id": "poss-check-004", "moduleId": "possessives", "phase": "checkpoint", "type": "short_answer", "difficulty": 4, "generated": false,
+    "promptPl": "Uzupełnij: ___ livres. (nous)", "targetGrammar": ["possessives"], "grammarTargets": ["possessive_notre_nos", "possessive_plural_noun"], "errorFocus": ["possessive_wrong_number"], "possessiveOwner": "nous", "possessiveNoun": "livres",
+    "expectedAnswer": "nos", "correctAnswer": "nos", "acceptedAnswers": ["nos"],
+    "preAttemptHintPl": "Sprawdź liczbę posiadanych rzeczy.", "postAttemptExplanationPl": "Livres jest w liczbie mnogiej: Nous avons nos livres.", "feedbackCorrectPl": "Dobrze.", "feedbackWrongPl": "Nie. Sprawdź liczbę.", "errorTags": ["possessive_wrong_number"]
+  },
+  {
+    "id": "poss-check-005", "moduleId": "possessives", "phase": "checkpoint", "type": "short_answer", "difficulty": 4, "generated": false,
+    "promptPl": "Popraw zdanie: Ils ont leur voitures.", "targetGrammar": ["possessives"], "grammarTargets": ["possessive_leur_leurs", "possessive_plural_noun"], "errorFocus": ["possessive_wrong_number"], "possessiveOwner": "ils", "possessiveNoun": "voitures",
+    "expectedAnswer": "Ils ont leurs voitures.", "correctAnswer": "Ils ont leurs voitures.", "acceptedAnswers": ["Ils ont leurs voitures.", "ils ont leurs voitures"],
+    "preAttemptHintPl": "Sprawdź liczbę posiadanych rzeczy.", "postAttemptExplanationPl": "Voitures jest w liczbie mnogiej: Ils ont leurs voitures.", "feedbackCorrectPl": "Dobrze poprawione.", "feedbackWrongPl": "Nie. Sprawdź formę przy liczbie mnogiej.", "errorTags": ["possessive_wrong_number"]
   }
 ]

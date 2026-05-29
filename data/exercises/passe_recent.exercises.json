@@ -1,203 +1,779 @@
 [
   {
-    "id": "recent-rec-001",
+    "id": "passe-recent-rec-001",
     "moduleId": "passe-recent",
     "phase": "recognition",
     "type": "multiple_choice",
     "difficulty": 1,
-    "promptPl": "Co znaczy „Je viens de manger”?",
-    "instructionPl": "Wybierz poprawne tłumaczenie.",
-    "miniRulePl": "venir de + bezokolicznik = właśnie coś zrobić.",
-    "targetGrammar": ["passe-recent-structure"],
-    "requires": [],
-    "options": ["Właśnie zjadłem", "Idę jeść", "Chcę jeść", "Będę jeść"],
-    "expectedAnswer": "Właśnie zjadłem",
-    "acceptedAnswers": ["Właśnie zjadłem"],
-    "feedbackCorrectPl": "Doskonale! Je viens de manger = Właśnie zjadłem.",
-    "feedbackWrongPl": "Nie. Je viens de manger = Właśnie zjadłem.",
-    "errorTags": ["recent-meaning"],
-    "correctAnswer": "Właśnie zjadłem",
-    "preAttemptHintPl": "venir de wyraża czynność, która zakończyła się przed chwilą.",
-    "postAttemptExplanationPl": "Je viens de manger = Właśnie zjadłem.",
-    "teachingNotePl": "Je viens de manger.",
-    "errorFocus": ["recent-meaning"]
+    "promptPl": "Które zdanie znaczy: „Właśnie mówiłem/mówiłam”?",
+    "options": [
+      "Je viens de parler.",
+      "Je vais parler.",
+      "Je parle.",
+      "Je suis en train de parler."
+    ],
+    "expectedAnswer": "Je viens de parler.",
+    "correctAnswer": "Je viens de parler.",
+    "acceptedAnswers": [
+      "Je viens de parler."
+    ],
+    "targetGrammar": [
+      "passe-recent"
+    ],
+    "grammarTargets": [
+      "passe_recent_venir_de_infinitive",
+      "passe_recent_recent_past_meaning"
+    ],
+    "preAttemptHintPl": "Porównaj znaczenie i strukturę z lekcji.",
+    "postAttemptExplanationPl": "Je viens de parler używa venir + de + bezokolicznika i znaczy „właśnie mówiłem/mówiłam”.",
+    "errorFocus": [
+      "passe_recent_wrong_structure"
+    ],
+    "errorTags": [
+      "passe_recent_wrong_structure"
+    ]
   },
   {
-    "id": "recent-rec-002",
+    "id": "passe-recent-rec-002",
     "moduleId": "passe-recent",
     "phase": "recognition",
     "type": "multiple_choice",
     "difficulty": 1,
-    "promptPl": "Co znaczy „Il vient d'arriver”?",
-    "instructionPl": "Wybierz poprawne tłumaczenie.",
-    "miniRulePl": "de -> d' przed samogłoską.",
-    "targetGrammar": ["passe-recent-structure"],
-    "requires": [],
-    "options": ["On właśnie przyjechał", "On chce przyjechać", "On właśnie przychodzi", "On przyjedzie za chwilę"],
-    "expectedAnswer": "On właśnie przyjechał",
-    "acceptedAnswers": ["On właśnie przyjechał"],
-    "feedbackCorrectPl": "Brawo! Il vient d'arriver = On właśnie przyjechał.",
-    "feedbackWrongPl": "Nie. Il vient d'arriver = On właśnie przyjechał.",
-    "errorTags": ["recent-meaning"],
-    "correctAnswer": "On właśnie przyjechał",
-    "preAttemptHintPl": "arriver to przyjechać/przybyć.",
-    "postAttemptExplanationPl": "Il vient d'arriver = On właśnie przyjechał.",
-    "teachingNotePl": "Il vient d'arriver.",
-    "errorFocus": ["recent-meaning"]
-  },
-  {
-    "id": "recent-rec-003",
-    "moduleId": "passe-recent",
-    "phase": "recognition",
-    "type": "multiple_choice",
-    "difficulty": 1,
-    "promptPl": "Co znaczy „Nous venons de finir les devoirs”?",
-    "instructionPl": "Wybierz poprawne tłumaczenie.",
-    "miniRulePl": "finir = kończyć.",
-    "targetGrammar": ["passe-recent-structure"],
-    "requires": [],
-    "options": ["Właśnie skończyliśmy zadania domowe", "Musimy skończyć zadania domowe", "Chcemy skończyć zadania domowe", "Zaraz skończymy zadania domowe"],
-    "expectedAnswer": "Właśnie skończyliśmy zadania domowe",
-    "acceptedAnswers": ["Właśnie skończyliśmy zadania domowe"],
-    "feedbackCorrectPl": "Wspaniale! Nous venons de finir les devoirs = Właśnie skończyliśmy zadania domowe.",
-    "feedbackWrongPl": "Nie. Poprawne tłumaczenie: Właśnie skończyliśmy zadania domowe.",
-    "errorTags": ["recent-meaning"],
-    "correctAnswer": "Właśnie skończyliśmy zadania domowe",
-    "preAttemptHintPl": "venons to forma venir; de finir = właśnie skończyć.",
-    "postAttemptExplanationPl": "Nous venons de finir les devoirs = Właśnie skończyliśmy zadania domowe.",
-    "teachingNotePl": "Nous venons de finir.",
-    "errorFocus": ["recent-meaning"]
-  },
-  {
-    "id": "recent-gui-004",
-    "moduleId": "passe-recent",
-    "phase": "guided",
-    "type": "cloze",
-    "difficulty": 1,
-    "promptPl": "Uzupełnij zdanie: „Właśnie mówiłem.” -> „Je ___ de parler.”",
-    "instructionPl": "Wpisz odpowiednią formę czasownika venir.",
-    "miniRulePl": "Je viens = Ja przychodzę / właśnie.",
-    "targetGrammar": ["venir-conjugation"],
-    "requires": [],
-    "expectedAnswer": "viens",
-    "acceptedAnswers": ["viens"],
-    "feedbackCorrectPl": "Wspaniale! Je viens de parler.",
-    "feedbackWrongPl": "Nie. Odmiana venir dla je to: viens.",
-    "errorTags": ["venir-conjugation"],
-    "correctAnswer": "viens",
-    "preAttemptHintPl": "Odmień venir dla 1. osoby liczby pojedynczej.",
-    "postAttemptExplanationPl": "Je viens de parler.",
-    "teachingNotePl": "Je viens.",
-    "errorFocus": ["venir-conjugation"]
-  },
-  {
-    "id": "recent-gui-005",
-    "moduleId": "passe-recent",
-    "phase": "guided",
-    "type": "cloze",
-    "difficulty": 1,
-    "promptPl": "Uzupełnij zdanie: „My właśnie skończyliśmy.” -> „Nous ___ de finir.”",
-    "instructionPl": "Wpisz odpowiednią formę czasownika venir.",
-    "miniRulePl": "Nous venons = My przychodzimy / właśnie.",
-    "targetGrammar": ["venir-conjugation"],
-    "requires": [],
+    "promptPl": "Która forma venir pasuje do „nous”?",
+    "options": [
+      "venons",
+      "viens",
+      "vient",
+      "viennent"
+    ],
     "expectedAnswer": "venons",
-    "acceptedAnswers": ["venons"],
-    "feedbackCorrectPl": "Świetnie! Nous venons de finir.",
-    "feedbackWrongPl": "Nie. Odmiana venir dla nous to: venons.",
-    "errorTags": ["venir-conjugation"],
     "correctAnswer": "venons",
-    "preAttemptHintPl": "Wpisz formę venir dla nous.",
-    "postAttemptExplanationPl": "Nous venons de finir.",
-    "teachingNotePl": "Nous venons.",
-    "errorFocus": ["venir-conjugation"]
+    "acceptedAnswers": [
+      "venons"
+    ],
+    "targetGrammar": [
+      "passe-recent"
+    ],
+    "grammarTargets": [
+      "passe_recent_venir_agreement"
+    ],
+    "preAttemptHintPl": "Porównaj znaczenie i strukturę z lekcji.",
+    "postAttemptExplanationPl": "Dla nous używamy venons: Nous venons de parler.",
+    "errorFocus": [
+      "passe_recent_wrong_venir"
+    ],
+    "errorTags": [
+      "passe_recent_wrong_venir"
+    ]
   },
   {
-    "id": "recent-gui-006",
+    "id": "passe-recent-rec-003",
+    "moduleId": "passe-recent",
+    "phase": "recognition",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "promptPl": "Wybierz poprawną konstrukcję passé récent z „étudier”.",
+    "options": [
+      "Elle vient d'étudier.",
+      "Elle vient de étudier.",
+      "Elle vient étudier.",
+      "Elle va étudier."
+    ],
+    "expectedAnswer": "Elle vient d'étudier.",
+    "correctAnswer": "Elle vient d'étudier.",
+    "acceptedAnswers": [
+      "Elle vient d'étudier."
+    ],
+    "targetGrammar": [
+      "passe-recent"
+    ],
+    "grammarTargets": [
+      "passe_recent_de_elision",
+      "passe_recent_de_plus_infinitive"
+    ],
+    "preAttemptHintPl": "Porównaj znaczenie i strukturę z lekcji.",
+    "postAttemptExplanationPl": "Étudier zaczyna się od samogłoski, dlatego de skraca się do d': Elle vient d'étudier.",
+    "errorFocus": [
+      "passe_recent_de_elision_required"
+    ],
+    "errorTags": [
+      "passe_recent_de_elision_required"
+    ]
+  },
+  {
+    "id": "passe-recent-rec-004",
+    "moduleId": "passe-recent",
+    "phase": "recognition",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "promptPl": "Które zdanie ma poprawny bezokolicznik po venir de?",
+    "options": [
+      "Il vient de regarder le film.",
+      "Il vient de regarde le film.",
+      "Il viens de regarder le film.",
+      "Il vient regarder le film."
+    ],
+    "expectedAnswer": "Il vient de regarder le film.",
+    "correctAnswer": "Il vient de regarder le film.",
+    "acceptedAnswers": [
+      "Il vient de regarder le film."
+    ],
+    "targetGrammar": [
+      "passe-recent"
+    ],
+    "grammarTargets": [
+      "passe_recent_infinitive_after_de",
+      "passe_recent_word_order"
+    ],
+    "preAttemptHintPl": "Porównaj znaczenie i strukturę z lekcji.",
+    "postAttemptExplanationPl": "Poprawnie: Il vient de regarder le film. Regarder zostaje w bezokoliczniku.",
+    "errorFocus": [
+      "passe_recent_infinitive_required"
+    ],
+    "errorTags": [
+      "passe_recent_infinitive_required"
+    ]
+  },
+  {
+    "id": "passe-recent-gui-005",
+    "moduleId": "passe-recent",
+    "phase": "guided",
+    "type": "cloze",
+    "difficulty": 1,
+    "promptPl": "Uzupełnij: Je ___ de parler.",
+    "expectedAnswer": "viens",
+    "correctAnswer": "viens",
+    "acceptedAnswers": [
+      "viens"
+    ],
+    "targetGrammar": [
+      "passe-recent"
+    ],
+    "grammarTargets": [
+      "passe_recent_venir_agreement"
+    ],
+    "recentSubject": "je",
+    "recentInfinitive": "parler",
+    "preAttemptHintPl": "Dopasuj brakujący element do osoby i początku kolejnego słowa.",
+    "postAttemptExplanationPl": "Dla je forma venir to viens: Je viens de parler.",
+    "errorFocus": [
+      "passe_recent_wrong_venir"
+    ],
+    "errorTags": [
+      "passe_recent_wrong_venir"
+    ]
+  },
+  {
+    "id": "passe-recent-gui-006",
+    "moduleId": "passe-recent",
+    "phase": "guided",
+    "type": "cloze",
+    "difficulty": 1,
+    "promptPl": "Uzupełnij: Tu ___ de travailler.",
+    "expectedAnswer": "viens",
+    "correctAnswer": "viens",
+    "acceptedAnswers": [
+      "viens"
+    ],
+    "targetGrammar": [
+      "passe-recent"
+    ],
+    "grammarTargets": [
+      "passe_recent_venir_agreement"
+    ],
+    "recentSubject": "tu",
+    "recentInfinitive": "travailler",
+    "preAttemptHintPl": "Dopasuj brakujący element do osoby i początku kolejnego słowa.",
+    "postAttemptExplanationPl": "Dla tu forma venir to viens: Tu viens de travailler.",
+    "errorFocus": [
+      "passe_recent_wrong_venir"
+    ],
+    "errorTags": [
+      "passe_recent_wrong_venir"
+    ]
+  },
+  {
+    "id": "passe-recent-gui-007",
+    "moduleId": "passe-recent",
+    "phase": "guided",
+    "type": "cloze",
+    "difficulty": 1,
+    "promptPl": "Uzupełnij: Il ___ de regarder le film.",
+    "expectedAnswer": "vient",
+    "correctAnswer": "vient",
+    "acceptedAnswers": [
+      "vient"
+    ],
+    "targetGrammar": [
+      "passe-recent"
+    ],
+    "grammarTargets": [
+      "passe_recent_venir_agreement"
+    ],
+    "recentSubject": "il",
+    "recentInfinitive": "regarder",
+    "preAttemptHintPl": "Dopasuj brakujący element do osoby i początku kolejnego słowa.",
+    "postAttemptExplanationPl": "Dla il używamy vient: Il vient de regarder le film.",
+    "errorFocus": [
+      "passe_recent_wrong_venir"
+    ],
+    "errorTags": [
+      "passe_recent_wrong_venir"
+    ]
+  },
+  {
+    "id": "passe-recent-gui-008",
+    "moduleId": "passe-recent",
+    "phase": "guided",
+    "type": "cloze",
+    "difficulty": 1,
+    "promptPl": "Uzupełnij: Nous ___ de parler français.",
+    "expectedAnswer": "venons",
+    "correctAnswer": "venons",
+    "acceptedAnswers": [
+      "venons"
+    ],
+    "targetGrammar": [
+      "passe-recent"
+    ],
+    "grammarTargets": [
+      "passe_recent_venir_agreement"
+    ],
+    "recentSubject": "nous",
+    "recentInfinitive": "parler",
+    "preAttemptHintPl": "Dopasuj brakujący element do osoby i początku kolejnego słowa.",
+    "postAttemptExplanationPl": "Dla nous używamy venons: Nous venons de parler français.",
+    "errorFocus": [
+      "passe_recent_wrong_venir"
+    ],
+    "errorTags": [
+      "passe_recent_wrong_venir"
+    ]
+  },
+  {
+    "id": "passe-recent-gui-009",
+    "moduleId": "passe-recent",
+    "phase": "guided",
+    "type": "cloze",
+    "difficulty": 1,
+    "promptPl": "Uzupełnij: Vous ___ de regarder la voiture.",
+    "expectedAnswer": "venez",
+    "correctAnswer": "venez",
+    "acceptedAnswers": [
+      "venez"
+    ],
+    "targetGrammar": [
+      "passe-recent"
+    ],
+    "grammarTargets": [
+      "passe_recent_venir_agreement"
+    ],
+    "recentSubject": "vous",
+    "recentInfinitive": "regarder",
+    "preAttemptHintPl": "Dopasuj brakujący element do osoby i początku kolejnego słowa.",
+    "postAttemptExplanationPl": "Dla vous używamy venez: Vous venez de regarder la voiture.",
+    "errorFocus": [
+      "passe_recent_wrong_venir"
+    ],
+    "errorTags": [
+      "passe_recent_wrong_venir"
+    ]
+  },
+  {
+    "id": "passe-recent-gui-010",
+    "moduleId": "passe-recent",
+    "phase": "guided",
+    "type": "cloze",
+    "difficulty": 1,
+    "promptPl": "Uzupełnij: Ils ___ de travailler.",
+    "expectedAnswer": "viennent",
+    "correctAnswer": "viennent",
+    "acceptedAnswers": [
+      "viennent"
+    ],
+    "targetGrammar": [
+      "passe-recent"
+    ],
+    "grammarTargets": [
+      "passe_recent_venir_agreement"
+    ],
+    "recentSubject": "ils",
+    "recentInfinitive": "travailler",
+    "preAttemptHintPl": "Dopasuj brakujący element do osoby i początku kolejnego słowa.",
+    "postAttemptExplanationPl": "Dla ils używamy viennent: Ils viennent de travailler.",
+    "errorFocus": [
+      "passe_recent_wrong_venir"
+    ],
+    "errorTags": [
+      "passe_recent_wrong_venir"
+    ]
+  },
+  {
+    "id": "passe-recent-gui-011",
     "moduleId": "passe-recent",
     "phase": "guided",
     "type": "cloze",
     "difficulty": 2,
-    "promptPl": "Uzupełnij zdanie: „Oni przed chwilą przyjechali.” -> „Ils viennent ___ arriver.”",
-    "instructionPl": "Wpisz brakujący skrócony przyimek (przed samogłoską).",
-    "miniRulePl": "de -> d' przed samogłoską.",
-    "targetGrammar": ["passe-recent-structure"],
-    "requires": [],
+    "promptPl": "Uzupełnij: Elle vient ___ étudier.",
     "expectedAnswer": "d'",
-    "acceptedAnswers": ["d'", "d’"],
-    "feedbackCorrectPl": "Brawo! Ils viennent d'arriver.",
-    "feedbackWrongPl": "Nie. Przed samogłoską przyimek de skraca się do: d'.",
-    "errorTags": ["passe-recent-structure"],
     "correctAnswer": "d'",
-    "preAttemptHintPl": "arriver zaczyna się na samogłoskę a.",
-    "postAttemptExplanationPl": "Ils viennent d'arriver.",
-    "teachingNotePl": "d' przed samogłoską.",
-    "errorFocus": ["passe-recent-structure"]
+    "acceptedAnswers": [
+      "d'",
+      "d’"
+    ],
+    "targetGrammar": [
+      "passe-recent"
+    ],
+    "grammarTargets": [
+      "passe_recent_de_elision"
+    ],
+    "recentSubject": "elle",
+    "recentInfinitive": "étudier",
+    "preAttemptHintPl": "Dopasuj brakujący element do osoby i początku kolejnego słowa.",
+    "postAttemptExplanationPl": "Przed étudier de skraca się do d': Elle vient d'étudier.",
+    "errorFocus": [
+      "passe_recent_de_elision_required"
+    ],
+    "errorTags": [
+      "passe_recent_de_elision_required"
+    ]
   },
   {
-    "id": "recent-prod-007",
+    "id": "passe-recent-gui-012",
+    "moduleId": "passe-recent",
+    "phase": "guided",
+    "type": "cloze",
+    "difficulty": 2,
+    "promptPl": "Uzupełnij: Je viens ___ parler.",
+    "expectedAnswer": "de",
+    "correctAnswer": "de",
+    "acceptedAnswers": [
+      "de"
+    ],
+    "targetGrammar": [
+      "passe-recent"
+    ],
+    "grammarTargets": [
+      "passe_recent_de_plus_infinitive"
+    ],
+    "recentSubject": "je",
+    "recentInfinitive": "parler",
+    "preAttemptHintPl": "Dopasuj brakujący element do osoby i początku kolejnego słowa.",
+    "postAttemptExplanationPl": "Przed parler używamy pełnego de: Je viens de parler.",
+    "errorFocus": [
+      "passe_recent_missing_de"
+    ],
+    "errorTags": [
+      "passe_recent_missing_de"
+    ]
+  },
+  {
+    "id": "passe-recent-prod-013",
     "moduleId": "passe-recent",
     "phase": "production",
     "type": "short_answer",
     "difficulty": 2,
-    "promptPl": "Przetłumacz na francuski: „Właśnie mówiłem.” (użyj „Je” i „parler”)",
-    "instructionPl": "Napisz całe zdanie po francusku.",
-    "miniRulePl": "Je viens de parler.",
-    "targetGrammar": ["passe-recent-structure"],
-    "requires": [],
-    "expectedAnswer": "Je viens de parler",
-    "acceptedAnswers": ["Je viens de parler", "je viens de parler", "Je viens de parler."],
-    "feedbackCorrectPl": "Wspaniale! Je viens de parler.",
-    "feedbackWrongPl": "Nie. Poprawne tłumaczenie: Je viens de parler.",
-    "errorTags": ["passe-recent-structure"],
-    "correctAnswer": "Je viens de parler",
-    "preAttemptHintPl": "Właśnie co zrobiłem = Je viens de; mówić = parler.",
-    "postAttemptExplanationPl": "Je viens de parler.",
-    "teachingNotePl": "Je viens de parler.",
-    "errorFocus": ["passe-recent-structure"]
+    "promptPl": "Napisz po francusku: Właśnie mówiłem/mówiłam.",
+    "expectedAnswer": "Je viens de parler.",
+    "correctAnswer": "Je viens de parler.",
+    "acceptedAnswers": [
+      "Je viens de parler.",
+      "Je viens de parler",
+      "je viens de parler"
+    ],
+    "targetGrammar": [
+      "passe-recent"
+    ],
+    "grammarTargets": [
+      "passe_recent_venir_de_infinitive",
+      "passe_recent_venir_agreement"
+    ],
+    "recentSubject": "je",
+    "recentInfinitive": "parler",
+    "preAttemptHintPl": "Zastosuj schemat z lekcji i sprawdź formę czasownika oraz kolejność słów.",
+    "postAttemptExplanationPl": "Poprawnie: Je viens de parler. Po viens stoi de + bezokolicznik.",
+    "errorFocus": [
+      "passe_recent_wrong_venir",
+      "passe_recent_missing_de",
+      "passe_recent_infinitive_required"
+    ],
+    "errorTags": [
+      "passe_recent_wrong_venir",
+      "passe_recent_missing_de",
+      "passe_recent_infinitive_required"
+    ]
   },
   {
-    "id": "recent-prod-008",
+    "id": "passe-recent-prod-014",
     "moduleId": "passe-recent",
     "phase": "production",
     "type": "short_answer",
     "difficulty": 2,
-    "promptPl": "Przetłumacz na francuski: „Właśnie skończyliśmy.” (użyj „Nous” i „finir”)",
-    "instructionPl": "Napisz całe zdanie po francusku.",
-    "miniRulePl": "Nous venons de finir.",
-    "targetGrammar": ["passe-recent-structure"],
-    "requires": [],
-    "expectedAnswer": "Nous venons de finir",
-    "acceptedAnswers": ["Nous venons de finir", "nous venons de finir", "Nous venons de finir."],
-    "feedbackCorrectPl": "Doskonale! Nous venons de finir.",
-    "feedbackWrongPl": "Nie. Poprawne tłumaczenie: Nous venons de finir.",
-    "errorTags": ["passe-recent-structure"],
-    "correctAnswer": "Nous venons de finir",
-    "preAttemptHintPl": "My właśnie co zrobiliśmy = Nous venons de; skończyć = finir.",
-    "postAttemptExplanationPl": "Nous venons de finir.",
-    "teachingNotePl": "Nous venons de finir.",
-    "errorFocus": ["passe-recent-structure"]
+    "promptPl": "Napisz po francusku: Właśnie pracowałeś/pracowałaś.",
+    "expectedAnswer": "Tu viens de travailler.",
+    "correctAnswer": "Tu viens de travailler.",
+    "acceptedAnswers": [
+      "Tu viens de travailler.",
+      "Tu viens de travailler",
+      "tu viens de travailler"
+    ],
+    "targetGrammar": [
+      "passe-recent"
+    ],
+    "grammarTargets": [
+      "passe_recent_venir_de_infinitive",
+      "passe_recent_venir_agreement"
+    ],
+    "recentSubject": "tu",
+    "recentInfinitive": "travailler",
+    "preAttemptHintPl": "Zastosuj schemat z lekcji i sprawdź formę czasownika oraz kolejność słów.",
+    "postAttemptExplanationPl": "Poprawnie: Tu viens de travailler.",
+    "errorFocus": [
+      "passe_recent_wrong_venir",
+      "passe_recent_missing_de",
+      "passe_recent_infinitive_required"
+    ],
+    "errorTags": [
+      "passe_recent_wrong_venir",
+      "passe_recent_missing_de",
+      "passe_recent_infinitive_required"
+    ]
   },
   {
-    "id": "recent-prod-009",
+    "id": "passe-recent-prod-015",
     "moduleId": "passe-recent",
     "phase": "production",
     "type": "short_answer",
     "difficulty": 2,
-    "promptPl": "Przetłumacz na francuski: „Oni przed chwilą jedli.” (użyj „Ils” i „manger”)",
-    "instructionPl": "Napisz całe zdanie po francusku.",
-    "miniRulePl": "Ils viennent de manger.",
-    "targetGrammar": ["passe-recent-structure"],
-    "requires": [],
-    "expectedAnswer": "Ils viennent de manger",
-    "acceptedAnswers": ["Ils viennent de manger", "ils viennent de manger", "Ils viennent de manger."],
-    "feedbackCorrectPl": "Brawo! Ils viennent de manger.",
-    "feedbackWrongPl": "Nie. Poprawne tłumaczenie: Ils viennent de manger.",
-    "errorTags": ["passe-recent-structure"],
-    "correctAnswer": "Ils viennent de manger",
-    "preAttemptHintPl": "Oni właśnie co zrobili = Ils viennent de; jeść = manger.",
-    "postAttemptExplanationPl": "Ils viennent de manger.",
-    "teachingNotePl": "Ils viennent de manger.",
-    "errorFocus": ["passe-recent-structure"]
+    "promptPl": "Napisz po francusku: On właśnie oglądał film.",
+    "expectedAnswer": "Il vient de regarder le film.",
+    "correctAnswer": "Il vient de regarder le film.",
+    "acceptedAnswers": [
+      "Il vient de regarder le film.",
+      "Il vient de regarder le film",
+      "il vient de regarder le film"
+    ],
+    "targetGrammar": [
+      "passe-recent"
+    ],
+    "grammarTargets": [
+      "passe_recent_venir_de_infinitive",
+      "passe_recent_infinitive_after_de"
+    ],
+    "recentSubject": "il",
+    "recentInfinitive": "regarder",
+    "preAttemptHintPl": "Zastosuj schemat z lekcji i sprawdź formę czasownika oraz kolejność słów.",
+    "postAttemptExplanationPl": "Poprawnie: Il vient de regarder le film.",
+    "errorFocus": [
+      "passe_recent_wrong_venir",
+      "passe_recent_missing_de",
+      "passe_recent_infinitive_required"
+    ],
+    "errorTags": [
+      "passe_recent_wrong_venir",
+      "passe_recent_missing_de",
+      "passe_recent_infinitive_required"
+    ]
+  },
+  {
+    "id": "passe-recent-prod-016",
+    "moduleId": "passe-recent",
+    "phase": "production",
+    "type": "short_answer",
+    "difficulty": 2,
+    "promptPl": "Napisz po francusku: Ona właśnie się uczyła.",
+    "expectedAnswer": "Elle vient d'étudier.",
+    "correctAnswer": "Elle vient d'étudier.",
+    "acceptedAnswers": [
+      "Elle vient d'étudier.",
+      "Elle vient d’étudier.",
+      "Elle vient d'étudier",
+      "elle vient d'étudier"
+    ],
+    "targetGrammar": [
+      "passe-recent"
+    ],
+    "grammarTargets": [
+      "passe_recent_de_elision",
+      "passe_recent_infinitive_after_de"
+    ],
+    "recentSubject": "elle",
+    "recentInfinitive": "étudier",
+    "preAttemptHintPl": "Zastosuj schemat z lekcji i sprawdź formę czasownika oraz kolejność słów.",
+    "postAttemptExplanationPl": "Poprawnie: Elle vient d'étudier. Przed étudier używamy d'.",
+    "errorFocus": [
+      "passe_recent_de_elision_required",
+      "passe_recent_infinitive_required"
+    ],
+    "errorTags": [
+      "passe_recent_de_elision_required",
+      "passe_recent_infinitive_required"
+    ]
+  },
+  {
+    "id": "passe-recent-prod-017",
+    "moduleId": "passe-recent",
+    "phase": "production",
+    "type": "short_answer",
+    "difficulty": 2,
+    "promptPl": "Napisz po francusku: Właśnie mówiliśmy po francusku.",
+    "expectedAnswer": "Nous venons de parler français.",
+    "correctAnswer": "Nous venons de parler français.",
+    "acceptedAnswers": [
+      "Nous venons de parler français.",
+      "Nous venons de parler français",
+      "nous venons de parler français"
+    ],
+    "targetGrammar": [
+      "passe-recent"
+    ],
+    "grammarTargets": [
+      "passe_recent_venir_agreement",
+      "passe_recent_infinitive_after_de"
+    ],
+    "recentSubject": "nous",
+    "recentInfinitive": "parler",
+    "preAttemptHintPl": "Zastosuj schemat z lekcji i sprawdź formę czasownika oraz kolejność słów.",
+    "postAttemptExplanationPl": "Poprawnie: Nous venons de parler français.",
+    "errorFocus": [
+      "passe_recent_wrong_venir",
+      "passe_recent_infinitive_required"
+    ],
+    "errorTags": [
+      "passe_recent_wrong_venir",
+      "passe_recent_infinitive_required"
+    ]
+  },
+  {
+    "id": "passe-recent-prod-018",
+    "moduleId": "passe-recent",
+    "phase": "production",
+    "type": "short_answer",
+    "difficulty": 2,
+    "promptPl": "Napisz po francusku: Wy właśnie oglądaliście samochód.",
+    "expectedAnswer": "Vous venez de regarder la voiture.",
+    "correctAnswer": "Vous venez de regarder la voiture.",
+    "acceptedAnswers": [
+      "Vous venez de regarder la voiture.",
+      "Vous venez de regarder la voiture",
+      "vous venez de regarder la voiture"
+    ],
+    "targetGrammar": [
+      "passe-recent"
+    ],
+    "grammarTargets": [
+      "passe_recent_venir_agreement",
+      "passe_recent_infinitive_after_de"
+    ],
+    "recentSubject": "vous",
+    "recentInfinitive": "regarder",
+    "preAttemptHintPl": "Zastosuj schemat z lekcji i sprawdź formę czasownika oraz kolejność słów.",
+    "postAttemptExplanationPl": "Poprawnie: Vous venez de regarder la voiture.",
+    "errorFocus": [
+      "passe_recent_wrong_venir",
+      "passe_recent_infinitive_required"
+    ],
+    "errorTags": [
+      "passe_recent_wrong_venir",
+      "passe_recent_infinitive_required"
+    ]
+  },
+  {
+    "id": "passe-recent-prod-019",
+    "moduleId": "passe-recent",
+    "phase": "production",
+    "type": "short_answer",
+    "difficulty": 2,
+    "promptPl": "Napisz po francusku: Oni właśnie pracowali.",
+    "expectedAnswer": "Ils viennent de travailler.",
+    "correctAnswer": "Ils viennent de travailler.",
+    "acceptedAnswers": [
+      "Ils viennent de travailler.",
+      "Ils viennent de travailler",
+      "ils viennent de travailler"
+    ],
+    "targetGrammar": [
+      "passe-recent"
+    ],
+    "grammarTargets": [
+      "passe_recent_venir_agreement",
+      "passe_recent_infinitive_after_de"
+    ],
+    "recentSubject": "ils",
+    "recentInfinitive": "travailler",
+    "preAttemptHintPl": "Zastosuj schemat z lekcji i sprawdź formę czasownika oraz kolejność słów.",
+    "postAttemptExplanationPl": "Poprawnie: Ils viennent de travailler.",
+    "errorFocus": [
+      "passe_recent_wrong_venir",
+      "passe_recent_infinitive_required"
+    ],
+    "errorTags": [
+      "passe_recent_wrong_venir",
+      "passe_recent_infinitive_required"
+    ]
+  },
+  {
+    "id": "passe-recent-prod-020",
+    "moduleId": "passe-recent",
+    "phase": "production",
+    "type": "short_answer",
+    "difficulty": 2,
+    "promptPl": "Popraw błąd: Je vient de parler.",
+    "expectedAnswer": "Je viens de parler.",
+    "correctAnswer": "Je viens de parler.",
+    "acceptedAnswers": [
+      "Je viens de parler.",
+      "Je viens de parler",
+      "je viens de parler"
+    ],
+    "targetGrammar": [
+      "passe-recent"
+    ],
+    "grammarTargets": [
+      "passe_recent_venir_agreement"
+    ],
+    "recentSubject": "je",
+    "recentInfinitive": "parler",
+    "preAttemptHintPl": "Zastosuj schemat z lekcji i sprawdź formę czasownika oraz kolejność słów.",
+    "postAttemptExplanationPl": "Dla je używamy viens: Je viens de parler.",
+    "errorFocus": [
+      "passe_recent_wrong_venir"
+    ],
+    "errorTags": [
+      "passe_recent_wrong_venir"
+    ]
+  },
+  {
+    "id": "passe-recent-prod-021",
+    "moduleId": "passe-recent",
+    "phase": "production",
+    "type": "short_answer",
+    "difficulty": 2,
+    "promptPl": "Popraw błąd: Il vient de regarde le film.",
+    "expectedAnswer": "Il vient de regarder le film.",
+    "correctAnswer": "Il vient de regarder le film.",
+    "acceptedAnswers": [
+      "Il vient de regarder le film.",
+      "Il vient de regarder le film",
+      "il vient de regarder le film"
+    ],
+    "targetGrammar": [
+      "passe-recent"
+    ],
+    "grammarTargets": [
+      "passe_recent_infinitive_after_de"
+    ],
+    "recentSubject": "il",
+    "recentInfinitive": "regarder",
+    "preAttemptHintPl": "Zastosuj schemat z lekcji i sprawdź formę czasownika oraz kolejność słów.",
+    "postAttemptExplanationPl": "Po de potrzebny jest bezokolicznik: regarder.",
+    "errorFocus": [
+      "passe_recent_infinitive_required"
+    ],
+    "errorTags": [
+      "passe_recent_infinitive_required"
+    ]
+  },
+  {
+    "id": "passe-recent-check-022",
+    "moduleId": "passe-recent",
+    "phase": "checkpoint",
+    "type": "short_answer",
+    "difficulty": 2,
+    "promptPl": "Napisz po francusku: Właśnie mówiłem/mówiłam.",
+    "expectedAnswer": "Je viens de parler.",
+    "correctAnswer": "Je viens de parler.",
+    "acceptedAnswers": [
+      "Je viens de parler.",
+      "Je viens de parler",
+      "je viens de parler"
+    ],
+    "targetGrammar": [
+      "passe-recent"
+    ],
+    "grammarTargets": [
+      "passe_recent_venir_de_infinitive",
+      "passe_recent_venir_agreement"
+    ],
+    "recentSubject": "je",
+    "recentInfinitive": "parler",
+    "preAttemptHintPl": "Zastosuj schemat z lekcji i sprawdź formę czasownika oraz kolejność słów.",
+    "postAttemptExplanationPl": "Poprawnie: Je viens de parler.",
+    "errorFocus": [
+      "passe_recent_wrong_venir",
+      "passe_recent_missing_de",
+      "passe_recent_infinitive_required"
+    ],
+    "errorTags": [
+      "passe_recent_wrong_venir",
+      "passe_recent_missing_de",
+      "passe_recent_infinitive_required"
+    ]
+  },
+  {
+    "id": "passe-recent-check-023",
+    "moduleId": "passe-recent",
+    "phase": "checkpoint",
+    "type": "short_answer",
+    "difficulty": 2,
+    "promptPl": "Napisz po francusku: Ona właśnie się uczyła.",
+    "expectedAnswer": "Elle vient d'étudier.",
+    "correctAnswer": "Elle vient d'étudier.",
+    "acceptedAnswers": [
+      "Elle vient d'étudier.",
+      "Elle vient d’étudier.",
+      "Elle vient d'étudier",
+      "elle vient d'étudier"
+    ],
+    "targetGrammar": [
+      "passe-recent"
+    ],
+    "grammarTargets": [
+      "passe_recent_de_elision",
+      "passe_recent_infinitive_after_de"
+    ],
+    "recentSubject": "elle",
+    "recentInfinitive": "étudier",
+    "preAttemptHintPl": "Zastosuj schemat z lekcji i sprawdź formę czasownika oraz kolejność słów.",
+    "postAttemptExplanationPl": "Poprawnie: Elle vient d'étudier.",
+    "errorFocus": [
+      "passe_recent_de_elision_required",
+      "passe_recent_infinitive_required"
+    ],
+    "errorTags": [
+      "passe_recent_de_elision_required",
+      "passe_recent_infinitive_required"
+    ]
+  },
+  {
+    "id": "passe-recent-check-024",
+    "moduleId": "passe-recent",
+    "phase": "checkpoint",
+    "type": "short_answer",
+    "difficulty": 2,
+    "promptPl": "Popraw błąd: Vous venez de regardez la voiture.",
+    "expectedAnswer": "Vous venez de regarder la voiture.",
+    "correctAnswer": "Vous venez de regarder la voiture.",
+    "acceptedAnswers": [
+      "Vous venez de regarder la voiture.",
+      "Vous venez de regarder la voiture",
+      "vous venez de regarder la voiture"
+    ],
+    "targetGrammar": [
+      "passe-recent"
+    ],
+    "grammarTargets": [
+      "passe_recent_infinitive_after_de"
+    ],
+    "recentSubject": "vous",
+    "recentInfinitive": "regarder",
+    "preAttemptHintPl": "Zastosuj schemat z lekcji i sprawdź formę czasownika oraz kolejność słów.",
+    "postAttemptExplanationPl": "Po de używamy bezokolicznika: regarder.",
+    "errorFocus": [
+      "passe_recent_infinitive_required"
+    ],
+    "errorTags": [
+      "passe_recent_infinitive_required"
+    ]
   }
 ]

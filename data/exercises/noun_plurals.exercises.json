@@ -1,281 +1,142 @@
 [
   {
-    "id": "noun-plurals-rec-001",
-    "moduleId": "noun-plurals",
-    "phase": "recognition",
-    "type": "multiple_choice",
-    "difficulty": 1,
-    "promptPl": "Co znaczy „des chaises”?",
-    "instructionPl": "Wybierz poprawne tłumaczenie.",
-    "miniRulePl": "des chaises = krzesła (l. mnoga).",
-    "targetGrammar": ["noun-plurals"],
-    "requires": [],
-    "options": ["krzesła", "krzesło", "biurko", "biurka"],
-    "expectedAnswer": "krzesła",
-    "acceptedAnswers": ["krzesła"],
-    "feedbackCorrectPl": "Dobrze. des chaises = krzesła.",
-    "feedbackWrongPl": "Nie. des chaises znaczy krzesła.",
-    "errorTags": ["plural-meaning"],
-    "correctAnswer": "krzesła",
-    "preAttemptHintPl": "des wskazuje na liczbę mnogą, chaise ma końcówkę -s.",
-    "postAttemptExplanationPl": "des chaises = krzesła.",
-    "teachingNotePl": "des chaises = krzesła.",
-    "errorFocus": ["plural-meaning", "noun-plurals"]
+    "id": "noun-plurals-rec-001", "moduleId": "noun-plurals", "phase": "recognition", "type": "multiple_choice", "difficulty": 1, "generated": false,
+    "promptPl": "Wybierz poprawną liczbę mnogą: un livre.", "targetGrammar": ["noun-plurals"], "grammarTargets": ["plural_des_regular_s"], "grammarFocus": "plural_des_regular_s", "errorFocus": ["plural_missing_s", "plural_wrong_article"],
+    "glossItems": [{ "surface": "un livre", "lexiconId": "book", "translationPl": "książka", "notePl": "Forma pojedyncza; utwórz liczbę mnogą." }],
+    "options": ["des livres", "des livre", "un livres"], "expectedAnswer": "des livres", "correctAnswer": "des livres", "acceptedAnswers": ["des livres"],
+    "preAttemptHintPl": "Sprawdź liczbę rzeczownika i dopasuj rodzajnik.", "postAttemptExplanationPl": "Regularna liczba mnoga: un livre → des livres.", "feedbackCorrectPl": "Dobrze. Des livres.", "feedbackWrongPl": "Nie. Utwórz regularną liczbę mnogą i dobierz rodzajnik.", "errorTags": ["plural_wrong_article"]
   },
   {
-    "id": "noun-plurals-rec-002",
-    "moduleId": "noun-plurals",
-    "phase": "recognition",
-    "type": "multiple_choice",
-    "difficulty": 1,
-    "promptPl": "Co znaczy „les chiens”?",
-    "instructionPl": "Wybierz poprawne tłumaczenie.",
-    "miniRulePl": "les chiens = psy (określone, l. mnoga).",
-    "targetGrammar": ["noun-plurals"],
-    "requires": [],
-    "options": ["psy", "pies", "koty", "kot"],
-    "expectedAnswer": "psy",
-    "acceptedAnswers": ["psy"],
-    "feedbackCorrectPl": "Dobrze. les chiens = psy.",
-    "feedbackWrongPl": "Nie. les chiens znaczy psy.",
-    "errorTags": ["plural-meaning"],
-    "correctAnswer": "psy",
-    "preAttemptHintPl": "les wskazuje na liczbę mnogą, chien ma końcówkę -s.",
-    "postAttemptExplanationPl": "les chiens = psy.",
-    "teachingNotePl": "les chiens = psy.",
-    "errorFocus": ["plural-meaning", "noun-plurals"]
+    "id": "noun-plurals-rec-002", "moduleId": "noun-plurals", "phase": "recognition", "type": "multiple_choice", "difficulty": 1, "generated": false,
+    "promptPl": "Wybierz poprawną liczbę mnogą: une voiture.", "targetGrammar": ["noun-plurals"], "grammarTargets": ["plural_des_regular_s"], "grammarFocus": "plural_des_regular_s", "errorFocus": ["plural_missing_s", "plural_wrong_article"],
+    "glossItems": [{ "surface": "une voiture", "lexiconId": "car", "translationPl": "samochód", "notePl": "Forma pojedyncza; utwórz liczbę mnogą." }],
+    "options": ["des voitures", "des voiture", "une voitures"], "expectedAnswer": "des voitures", "correctAnswer": "des voitures", "acceptedAnswers": ["des voitures"],
+    "preAttemptHintPl": "Sprawdź liczbę rzeczownika i dopasuj rodzajnik.", "postAttemptExplanationPl": "Regularna liczba mnoga: une voiture → des voitures.", "feedbackCorrectPl": "Dobrze. Des voitures.", "feedbackWrongPl": "Nie. Utwórz regularną liczbę mnogą i dobierz rodzajnik.", "errorTags": ["plural_wrong_article"]
   },
   {
-    "id": "noun-plurals-rec-003",
-    "moduleId": "noun-plurals",
-    "phase": "recognition",
-    "type": "multiple_choice",
-    "difficulty": 1,
-    "promptPl": "Co znaczy „des bureaux”?",
-    "instructionPl": "Wybierz poprawne tłumaczenie.",
-    "miniRulePl": "bureau w l. mnogiej przyjmuje końcówkę -x (des bureaux).",
-    "targetGrammar": ["noun-plurals"],
-    "requires": [],
-    "options": ["biurka", "biurko", "plakat", "plakaty"],
-    "expectedAnswer": "biurka",
-    "acceptedAnswers": ["biurka"],
-    "feedbackCorrectPl": "Dobrze. des bureaux = biurka.",
-    "feedbackWrongPl": "Nie. des bureaux znaczy biurka.",
-    "errorTags": ["plural-meaning"],
-    "correctAnswer": "biurka",
-    "preAttemptHintPl": "Wyrazy kończące się na -eau w l. mnogiej przyjmują końcówkę -x.",
-    "postAttemptExplanationPl": "des bureaux = biurka.",
-    "teachingNotePl": "des bureaux = biurka.",
-    "errorFocus": ["plural-meaning", "noun-plurals"]
+    "id": "noun-plurals-rec-003", "moduleId": "noun-plurals", "phase": "recognition", "type": "multiple_choice", "difficulty": 1, "generated": false,
+    "promptPl": "Wybierz poprawną liczbę mnogą: le café.", "targetGrammar": ["noun-plurals"], "grammarTargets": ["plural_les_regular_s"], "grammarFocus": "plural_les_regular_s", "errorFocus": ["plural_missing_s", "plural_wrong_article"],
+    "glossItems": [{ "surface": "le café", "lexiconId": "coffee", "translationPl": "kawa", "notePl": "Forma pojedyncza; utwórz liczbę mnogą." }],
+    "options": ["les cafés", "les café", "le cafés"], "expectedAnswer": "les cafés", "correctAnswer": "les cafés", "acceptedAnswers": ["les cafés"],
+    "preAttemptHintPl": "Zwróć uwagę na rodzajnik określony i liczbę.", "postAttemptExplanationPl": "Regularna liczba mnoga: le café → les cafés.", "feedbackCorrectPl": "Dobrze. Les cafés.", "feedbackWrongPl": "Nie. Utwórz regularną liczbę mnogą z właściwym rodzajnikiem.", "errorTags": ["plural_wrong_article"]
   },
   {
-    "id": "noun-plurals-guided-001",
-    "moduleId": "noun-plurals",
-    "phase": "guided",
-    "type": "short_answer",
-    "difficulty": 2,
-    "promptPl": "Uzupełnij: J'ai des ___ (livre).",
-    "instructionPl": "Wpisz słowo livre w liczbie mnogiej.",
-    "miniRulePl": "Większość rzeczowników tworzy l. mnogą przez dodanie -s.",
-    "targetGrammar": ["noun-plurals"],
-    "grammarTargets": ["des livres"],
-    "glossItems": [
-      {
-        "surface": "des",
-        "lexiconId": "article-indefinite",
-        "translationPl": "jakieś",
-        "notePl": "Liczba mnoga."
-      }
-    ],
-    "requires": [],
-    "options": [],
-    "expectedAnswer": "livres",
-    "acceptedAnswers": ["livres"],
-    "feedbackCorrectPl": "Dobrze. J'ai des livres.",
-    "feedbackWrongPl": "Nie. Liczba mnoga od livre to 'livres'.",
-    "errorTags": ["wrong_plural_ending"],
-    "correctAnswer": "livres",
-    "preAttemptHintPl": "Dodaj -s na końcu wyrazu livre.",
-    "postAttemptExplanationPl": "J'ai des livres = Mam książki.",
-    "teachingNotePl": "des livres = książki.",
-    "errorFocus": ["wrong_plural_ending", "noun-plurals"]
+    "id": "noun-plurals-rec-004", "moduleId": "noun-plurals", "phase": "recognition", "type": "multiple_choice", "difficulty": 1, "generated": false,
+    "promptPl": "Wybierz poprawną liczbę mnogą: l’école.", "targetGrammar": ["noun-plurals"], "grammarTargets": ["plural_les_regular_s"], "grammarFocus": "plural_les_regular_s", "errorFocus": ["plural_missing_s", "plural_wrong_article"],
+    "glossItems": [{ "surface": "l’école", "lexiconId": "school-ecole", "translationPl": "szkoła", "notePl": "Forma pojedyncza; utwórz liczbę mnogą." }],
+    "options": ["les écoles", "les école", "l’écoles"], "expectedAnswer": "les écoles", "correctAnswer": "les écoles", "acceptedAnswers": ["les écoles"],
+    "preAttemptHintPl": "W liczbie mnogiej wybierz formę rodzajnika odpowiednią dla wielu rzeczy.", "postAttemptExplanationPl": "Regularna liczba mnoga: l’école → les écoles.", "feedbackCorrectPl": "Dobrze. Les écoles.", "feedbackWrongPl": "Nie. Utwórz regularną liczbę mnogą z właściwym rodzajnikiem.", "errorTags": ["plural_wrong_article"]
   },
   {
-    "id": "noun-plurals-guided-002",
-    "moduleId": "noun-plurals",
-    "phase": "guided",
-    "type": "short_answer",
-    "difficulty": 3,
-    "promptPl": "Uzupełnij: Tu as des ___ (bureau).",
-    "instructionPl": "Wpisz słowo bureau w liczbie mnogiej.",
-    "miniRulePl": "Rzeczowniki kończące się na -eau przyjmują końcówkę -x.",
-    "targetGrammar": ["noun-plurals"],
-    "grammarTargets": ["des bureaux"],
-    "glossItems": [
-      {
-        "surface": "des",
-        "lexiconId": "article-indefinite",
-        "translationPl": "jakieś",
-        "notePl": "Liczba mnoga."
-      }
-    ],
-    "requires": [],
-    "options": [],
-    "expectedAnswer": "bureaux",
-    "acceptedAnswers": ["bureaux"],
-    "feedbackCorrectPl": "Dobrze. Tu as des bureaux.",
-    "feedbackWrongPl": "Nie. Rzeczowniki na -eau przyjmują końcówkę -x w liczbie mnogiej: 'bureaux'.",
-    "errorTags": ["wrong_plural_ending"],
-    "correctAnswer": "bureaux",
-    "preAttemptHintPl": "Dodaj -x na końcu wyrazu bureau.",
-    "postAttemptExplanationPl": "Tu as des bureaux = Masz biurka.",
-    "teachingNotePl": "des bureaux = biurka.",
-    "errorFocus": ["wrong_plural_ending", "noun-plurals"]
+    "id": "noun-plurals-guided-001", "moduleId": "noun-plurals", "phase": "guided", "type": "short_answer", "difficulty": 2, "generated": false,
+    "promptPl": "Uzupełnij: J’ai des ___ (livre).", "targetGrammar": ["noun-plurals"], "grammarTargets": ["plural_regular_s_livres"], "grammarFocus": "plural_regular_s_livres", "errorFocus": ["plural_missing_s"], "pluralNoun": "livres", "pluralArticle": "des",
+    "glossItems": [{ "surface": "J’ai", "lexiconId": "carrier-jai", "translationPl": "mam", "notePl": "Znana rama zdania." }, { "surface": "livre", "lexiconId": "book", "translationPl": "książka", "notePl": "Wpisz formę liczby mnogiej." }],
+    "expectedAnswer": "livres", "correctAnswer": "livres", "acceptedAnswers": ["livres"],
+    "preAttemptHintPl": "Zmień formę pojedynczą na regularną mnogą.", "postAttemptExplanationPl": "Livre przyjmuje końcowe -s: J’ai des livres.", "feedbackCorrectPl": "Dobrze. J’ai des livres.", "feedbackWrongPl": "Nie. Wpisz formę rzeczownika w liczbie mnogiej.", "errorTags": ["plural_missing_s"]
   },
   {
-    "id": "noun-plurals-guided-003",
-    "moduleId": "noun-plurals",
-    "phase": "guided",
-    "type": "short_answer",
-    "difficulty": 2,
-    "promptPl": "Uzupełnij: Nous avons des ___ (chat).",
-    "instructionPl": "Wpisz słowo chat w liczbie mnogiej.",
-    "miniRulePl": "Dodaj -s na końcu wyrazu chat.",
-    "targetGrammar": ["noun-plurals"],
-    "grammarTargets": ["des chats"],
-    "glossItems": [
-      {
-        "surface": "des",
-        "lexiconId": "article-indefinite",
-        "translationPl": "jakieś",
-        "notePl": "Liczba mnoga."
-      }
-    ],
-    "requires": [],
-    "options": [],
-    "expectedAnswer": "chats",
-    "acceptedAnswers": ["chats"],
-    "feedbackCorrectPl": "Dobrze. Nous avons des chats.",
-    "feedbackWrongPl": "Nie. Liczba mnoga od chat to 'chats'.",
-    "errorTags": ["wrong_plural_ending"],
-    "correctAnswer": "chats",
-    "preAttemptHintPl": "Dodaj końcówkę -s.",
-    "postAttemptExplanationPl": "Nous avons des chats = Mamy koty.",
-    "teachingNotePl": "des chats = koty.",
-    "errorFocus": ["wrong_plural_ending", "noun-plurals"]
+    "id": "noun-plurals-guided-002", "moduleId": "noun-plurals", "phase": "guided", "type": "short_answer", "difficulty": 2, "generated": false,
+    "promptPl": "Uzupełnij: Nous avons des ___ (voiture).", "targetGrammar": ["noun-plurals"], "grammarTargets": ["plural_regular_s_voitures"], "grammarFocus": "plural_regular_s_voitures", "errorFocus": ["plural_missing_s"], "pluralNoun": "voitures", "pluralArticle": "des",
+    "glossItems": [{ "surface": "Nous avons", "lexiconId": "carrier-nous-avons", "translationPl": "mamy", "notePl": "Znana rama zdania." }, { "surface": "voiture", "lexiconId": "car", "translationPl": "samochód", "notePl": "Wpisz formę liczby mnogiej." }],
+    "expectedAnswer": "voitures", "correctAnswer": "voitures", "acceptedAnswers": ["voitures"],
+    "preAttemptHintPl": "Zmień formę pojedynczą na regularną mnogą.", "postAttemptExplanationPl": "Voiture przyjmuje końcowe -s: Nous avons des voitures.", "feedbackCorrectPl": "Dobrze. Nous avons des voitures.", "feedbackWrongPl": "Nie. Wpisz formę rzeczownika w liczbie mnogiej.", "errorTags": ["plural_missing_s"]
   },
   {
-    "id": "noun-plurals-prod-001",
-    "moduleId": "noun-plurals",
-    "phase": "production",
-    "type": "short_answer",
-    "difficulty": 3,
-    "promptPl": "Napisz po francusku: Mam psy.",
-    "instructionPl": "Napisz całe zdanie.",
-    "miniRulePl": "psy = des chiens.",
-    "targetGrammar": ["noun-plurals"],
-    "grammarTargets": ["j'ai des chiens"],
-    "lexicalItems": [
-      {
-        "plText": "Mam",
-        "lexiconId": "avoir",
-        "requiredForm": "J'ai",
-        "role": "support_vocab"
-      },
-      {
-        "plText": "psy",
-        "lexiconId": "noun-plurals",
-        "requiredForm": "des chiens",
-        "role": "support_vocab"
-      }
-    ],
-    "requires": [],
-    "options": [],
-    "expectedAnswer": "J'ai des chiens.",
-    "acceptedAnswers": ["J'ai des chiens", "j'ai des chiens", "J’ai des chiens", "j’ai des chiens", "J'ai des chiens.", "j'ai des chiens."],
-    "feedbackCorrectPl": "Dobrze. J'ai des chiens.",
-    "feedbackWrongPl": "Nie. Poprawnie: J'ai des chiens.",
-    "errorTags": ["plural-production"],
-    "correctAnswer": "J'ai des chiens.",
-    "preAttemptHintPl": "Użyj 'J'ai' + 'des chiens'.",
-    "postAttemptExplanationPl": "J'ai des chiens = Mam psy.",
-    "teachingNotePl": "j'ai des chiens = mam psy.",
-    "errorFocus": ["plural-production", "noun-plurals"]
+    "id": "noun-plurals-guided-003", "moduleId": "noun-plurals", "phase": "guided", "type": "short_answer", "difficulty": 2, "generated": false,
+    "promptPl": "Uzupełnij: J’aime les ___ (café).", "targetGrammar": ["noun-plurals"], "grammarTargets": ["plural_regular_s_cafes"], "grammarFocus": "plural_regular_s_cafes", "errorFocus": ["plural_missing_s"], "pluralNoun": "cafés", "pluralArticle": "les",
+    "glossItems": [{ "surface": "J’aime", "lexiconId": "love-aimer", "translationPl": "lubię", "notePl": "Znana rama zdania." }, { "surface": "café", "lexiconId": "coffee", "translationPl": "kawa", "notePl": "Wpisz formę liczby mnogiej." }],
+    "expectedAnswer": "cafés", "correctAnswer": "cafés", "acceptedAnswers": ["cafés"],
+    "preAttemptHintPl": "Zapisz rzeczownik w liczbie mnogiej.", "postAttemptExplanationPl": "Café przyjmuje końcowe -s: J’aime les cafés.", "feedbackCorrectPl": "Dobrze. J’aime les cafés.", "feedbackWrongPl": "Nie. Wpisz formę rzeczownika w liczbie mnogiej.", "errorTags": ["plural_missing_s"]
   },
   {
-    "id": "noun-plurals-prod-002",
-    "moduleId": "noun-plurals",
-    "phase": "production",
-    "type": "short_answer",
-    "difficulty": 4,
-    "promptPl": "Napisz po francusku: Masz biurka.",
-    "instructionPl": "Napisz całe zdanie.",
-    "miniRulePl": "biurka = des bureaux.",
-    "targetGrammar": ["noun-plurals"],
-    "grammarTargets": ["tu as des bureaux"],
-    "lexicalItems": [
-      {
-        "plText": "Masz",
-        "lexiconId": "avoir",
-        "requiredForm": "Tu as",
-        "role": "support_vocab"
-      },
-      {
-        "plText": "biurka",
-        "lexiconId": "noun-bureau",
-        "requiredForm": "des bureaux",
-        "role": "support_vocab"
-      }
-    ],
-    "requires": [],
-    "options": [],
-    "expectedAnswer": "Tu as des bureaux.",
-    "acceptedAnswers": ["Tu as des bureaux", "tu as des bureaux", "Tu as des bureaux.", "tu as des bureaux."],
-    "feedbackCorrectPl": "Dobrze. Tu as des bureaux.",
-    "feedbackWrongPl": "Nie. Poprawnie: Tu as des bureaux.",
-    "errorTags": ["plural-production"],
-    "correctAnswer": "Tu as des bureaux.",
-    "preAttemptHintPl": "Pamiętaj o końcówce -x dla bureaux.",
-    "postAttemptExplanationPl": "Tu as des bureaux = Masz biurka.",
-    "teachingNotePl": "tu as des bureaux = masz biurka.",
-    "errorFocus": ["plural-production", "noun-plurals"]
+    "id": "noun-plurals-guided-004", "moduleId": "noun-plurals", "phase": "guided", "type": "short_answer", "difficulty": 2, "generated": false,
+    "promptPl": "Uzupełnij: Elle regarde les ___ (film).", "targetGrammar": ["noun-plurals"], "grammarTargets": ["plural_regular_s_films"], "grammarFocus": "plural_regular_s_films", "errorFocus": ["plural_missing_s"], "pluralNoun": "films", "pluralArticle": "les",
+    "glossItems": [{ "surface": "Elle regarde", "lexiconId": "watch-regarder", "translationPl": "ona ogląda", "notePl": "Znana rama zdania." }, { "surface": "film", "lexiconId": "noun-film", "translationPl": "film", "notePl": "Wpisz formę liczby mnogiej." }],
+    "expectedAnswer": "films", "correctAnswer": "films", "acceptedAnswers": ["films"],
+    "preAttemptHintPl": "Zapisz rzeczownik w liczbie mnogiej.", "postAttemptExplanationPl": "Film przyjmuje końcowe -s: Elle regarde les films.", "feedbackCorrectPl": "Dobrze. Elle regarde les films.", "feedbackWrongPl": "Nie. Wpisz formę rzeczownika w liczbie mnogiej.", "errorTags": ["plural_missing_s"]
   },
   {
-    "id": "noun-plurals-prod-003",
-    "moduleId": "noun-plurals",
-    "phase": "production",
-    "type": "short_answer",
-    "difficulty": 3,
-    "promptPl": "Napisz po francusku: Oni mają krzesła.",
-    "instructionPl": "Napisz całe zdanie.",
-    "miniRulePl": "krzesła = des chaises.",
-    "targetGrammar": ["noun-plurals"],
-    "grammarTargets": ["ils ont des chaises"],
-    "lexicalItems": [
-      {
-        "plText": "Oni mają",
-        "lexiconId": "avoir",
-        "requiredForm": "Ils ont",
-        "role": "support_vocab"
-      },
-      {
-        "plText": "krzesła",
-        "lexiconId": "noun-chaise",
-        "requiredForm": "des chaises",
-        "role": "support_vocab"
-      }
-    ],
-    "requires": [],
-    "options": [],
-    "expectedAnswer": "Ils ont des chaises.",
-    "acceptedAnswers": ["Ils ont des chaises", "ils ont des chaises", "Ils ont des chaises.", "ils ont des chaises."],
-    "feedbackCorrectPl": "Dobrze. Ils ont des chaises.",
-    "feedbackWrongPl": "Nie. Poprawnie: Ils ont des chaises.",
-    "errorTags": ["plural-production"],
-    "correctAnswer": "Ils ont des chaises.",
-    "preAttemptHintPl": "Użyj 'Ils ont' + 'des chaises'.",
-    "postAttemptExplanationPl": "Ils ont des chaises = Oni mają krzesła.",
-    "teachingNotePl": "ils ont des chaises = oni mają krzesła.",
-    "errorFocus": ["plural-production", "noun-plurals"]
+    "id": "noun-plurals-prod-001", "moduleId": "noun-plurals", "phase": "production", "type": "short_answer", "difficulty": 3, "generated": false,
+    "promptPl": "Napisz po francusku: Mam książki.", "targetGrammar": ["noun-plurals"], "grammarTargets": ["plural_des_regular_s", "plural_regular_s_livres"], "grammarFocus": "plural_des_regular_s", "errorFocus": ["plural_missing_s", "plural_wrong_article"], "pluralNoun": "livres", "pluralArticle": "des",
+    "lexicalItems": [{ "plText": "Mam", "lexiconId": "carrier-jai", "requiredForm": "J’ai", "role": "support_structure" }, { "plText": "książki", "lexiconId": "book", "requiredForm": "livre", "translationFr": "livre", "notePl": "Utwórz liczbę mnogą samodzielnie.", "role": "support_vocab" }],
+    "expectedAnswer": "J’ai des livres.", "correctAnswer": "J’ai des livres.", "acceptedAnswers": ["J’ai des livres.", "J'ai des livres.", "j’ai des livres", "j'ai des livres"],
+    "preAttemptHintPl": "Zbuduj zdanie z rzeczownikiem w liczbie mnogiej i odpowiednim rodzajnikiem.", "postAttemptExplanationPl": "Książki to des livres: J’ai des livres.", "feedbackCorrectPl": "Dobrze. J’ai des livres.", "feedbackWrongPl": "Nie. Sprawdź liczbę rzeczownika i rodzajnik.", "errorTags": ["plural_wrong_article"]
+  },
+  {
+    "id": "noun-plurals-prod-002", "moduleId": "noun-plurals", "phase": "production", "type": "short_answer", "difficulty": 3, "generated": false,
+    "promptPl": "Napisz po francusku: Mamy samochody.", "targetGrammar": ["noun-plurals"], "grammarTargets": ["plural_des_regular_s", "plural_regular_s_voitures"], "grammarFocus": "plural_des_regular_s", "errorFocus": ["plural_missing_s", "plural_wrong_article"], "pluralNoun": "voitures", "pluralArticle": "des",
+    "lexicalItems": [{ "plText": "Mamy", "lexiconId": "carrier-nous-avons", "requiredForm": "Nous avons", "role": "support_structure" }, { "plText": "samochody", "lexiconId": "car", "requiredForm": "voiture", "translationFr": "voiture", "notePl": "Utwórz liczbę mnogą samodzielnie.", "role": "support_vocab" }],
+    "expectedAnswer": "Nous avons des voitures.", "correctAnswer": "Nous avons des voitures.", "acceptedAnswers": ["Nous avons des voitures.", "nous avons des voitures"],
+    "preAttemptHintPl": "Zbuduj zdanie z rzeczownikiem w liczbie mnogiej i odpowiednim rodzajnikiem.", "postAttemptExplanationPl": "Samochody to des voitures: Nous avons des voitures.", "feedbackCorrectPl": "Dobrze. Nous avons des voitures.", "feedbackWrongPl": "Nie. Sprawdź liczbę rzeczownika i rodzajnik.", "errorTags": ["plural_wrong_article"]
+  },
+  {
+    "id": "noun-plurals-prod-003", "moduleId": "noun-plurals", "phase": "production", "type": "short_answer", "difficulty": 3, "generated": false,
+    "promptPl": "Napisz po francusku: Lubię kawy.", "targetGrammar": ["noun-plurals"], "grammarTargets": ["plural_les_regular_s", "plural_regular_s_cafes"], "grammarFocus": "plural_les_regular_s", "errorFocus": ["plural_missing_s", "plural_wrong_article"], "pluralNoun": "cafés", "pluralArticle": "les",
+    "lexicalItems": [{ "plText": "Lubię", "lexiconId": "love-aimer", "requiredForm": "J’aime", "role": "support_structure" }, { "plText": "kawy", "lexiconId": "coffee", "requiredForm": "café", "translationFr": "café", "notePl": "Utwórz liczbę mnogą samodzielnie.", "role": "support_vocab" }],
+    "expectedAnswer": "J’aime les cafés.", "correctAnswer": "J’aime les cafés.", "acceptedAnswers": ["J’aime les cafés.", "J'aime les cafés.", "j’aime les cafés", "j'aime les cafés"],
+    "preAttemptHintPl": "Użyj znanej ramy i zaznacz liczbę mnogą rzeczownika.", "postAttemptExplanationPl": "Kawy to les cafés: J’aime les cafés.", "feedbackCorrectPl": "Dobrze. J’aime les cafés.", "feedbackWrongPl": "Nie. Sprawdź liczbę rzeczownika i rodzajnik.", "errorTags": ["plural_wrong_article"]
+  },
+  {
+    "id": "noun-plurals-prod-004", "moduleId": "noun-plurals", "phase": "production", "type": "short_answer", "difficulty": 3, "generated": false,
+    "promptPl": "Napisz po francusku: Ona ogląda filmy.", "targetGrammar": ["noun-plurals"], "grammarTargets": ["plural_les_regular_s", "plural_regular_s_films"], "grammarFocus": "plural_les_regular_s", "errorFocus": ["plural_missing_s", "plural_wrong_article"], "pluralNoun": "films", "pluralArticle": "les",
+    "lexicalItems": [{ "plText": "Ona ogląda", "lexiconId": "watch-regarder", "requiredForm": "Elle regarde", "role": "support_structure" }, { "plText": "filmy", "lexiconId": "noun-film", "requiredForm": "film", "translationFr": "film", "notePl": "Utwórz liczbę mnogą samodzielnie.", "role": "support_vocab" }],
+    "expectedAnswer": "Elle regarde les films.", "correctAnswer": "Elle regarde les films.", "acceptedAnswers": ["Elle regarde les films.", "elle regarde les films"],
+    "preAttemptHintPl": "Użyj znanej ramy i zaznacz liczbę mnogą rzeczownika.", "postAttemptExplanationPl": "Filmy to les films: Elle regarde les films.", "feedbackCorrectPl": "Dobrze. Elle regarde les films.", "feedbackWrongPl": "Nie. Sprawdź liczbę rzeczownika i rodzajnik.", "errorTags": ["plural_wrong_article"]
+  },
+  {
+    "id": "noun-plurals-prod-005", "moduleId": "noun-plurals", "phase": "guided", "type": "short_answer", "difficulty": 3, "generated": false,
+    "promptPl": "Popraw zdanie: J’ai des livre.", "targetGrammar": ["noun-plurals"], "grammarTargets": ["plural_regular_s_livres"], "grammarFocus": "plural_regular_s_livres", "errorFocus": ["plural_missing_s"], "pluralNoun": "livres", "pluralArticle": "des",
+    "glossItems": [{ "surface": "J’ai", "lexiconId": "carrier-jai", "translationPl": "mam", "notePl": "Znana rama zdania." }, { "surface": "des livre", "lexiconId": "book", "translationPl": "książki", "notePl": "Widoczna forma zawiera błąd do poprawienia." }],
+    "expectedAnswer": "J’ai des livres.", "correctAnswer": "J’ai des livres.", "acceptedAnswers": ["J’ai des livres.", "J'ai des livres.", "j’ai des livres", "j'ai des livres"],
+    "preAttemptHintPl": "Sprawdź, czy rzeczownik zgadza się liczbą z rodzajnikiem.", "postAttemptExplanationPl": "Po des rzeczownik jest tu w liczbie mnogiej: J’ai des livres.", "feedbackCorrectPl": "Dobrze poprawione.", "feedbackWrongPl": "Nie. Popraw liczbę rzeczownika.", "errorTags": ["plural_missing_s"]
+  },
+  {
+    "id": "noun-plurals-prod-006", "moduleId": "noun-plurals", "phase": "guided", "type": "short_answer", "difficulty": 3, "generated": false,
+    "promptPl": "Popraw zdanie: J’aime le cafés.", "targetGrammar": ["noun-plurals"], "grammarTargets": ["plural_les_regular_s"], "grammarFocus": "plural_les_regular_s", "errorFocus": ["plural_article_number_mismatch"], "pluralNoun": "cafés", "pluralArticle": "les",
+    "glossItems": [{ "surface": "J’aime", "lexiconId": "love-aimer", "translationPl": "lubię", "notePl": "Znana rama zdania." }, { "surface": "le cafés", "lexiconId": "coffee", "translationPl": "kawy", "notePl": "Widoczna forma zawiera błąd do poprawienia." }],
+    "expectedAnswer": "J’aime les cafés.", "correctAnswer": "J’aime les cafés.", "acceptedAnswers": ["J’aime les cafés.", "J'aime les cafés.", "j’aime les cafés", "j'aime les cafés"],
+    "preAttemptHintPl": "Sprawdź, czy rodzajnik zgadza się z liczbą rzeczownika.", "postAttemptExplanationPl": "Cafés jest liczbą mnogą, dlatego poprawnie: J’aime les cafés.", "feedbackCorrectPl": "Dobrze poprawione.", "feedbackWrongPl": "Nie. Popraw rodzajnik liczby mnogiej.", "errorTags": ["plural_article_number_mismatch"]
+  },
+  {
+    "id": "noun-plurals-check-001", "moduleId": "noun-plurals", "phase": "checkpoint", "type": "multiple_choice", "difficulty": 3, "generated": false,
+    "promptPl": "Wybierz poprawną formę mnogą: la maison.", "targetGrammar": ["noun-plurals"], "grammarTargets": ["plural_les_regular_s"], "grammarFocus": "plural_les_regular_s", "errorFocus": ["plural_missing_s", "plural_wrong_article"],
+    "glossItems": [{ "surface": "la maison", "lexiconId": "house", "translationPl": "dom", "notePl": "Forma pojedyncza." }],
+    "options": ["les maisons", "les maison", "la maisons"], "expectedAnswer": "les maisons", "correctAnswer": "les maisons", "acceptedAnswers": ["les maisons"],
+    "preAttemptHintPl": "Zastosuj podstawową regułę liczby mnogiej.", "postAttemptExplanationPl": "La maison → les maisons.", "feedbackCorrectPl": "Dobrze.", "feedbackWrongPl": "Nie. Sprawdź rzeczownik i rodzajnik.", "errorTags": ["plural_wrong_article"]
+  },
+  {
+    "id": "noun-plurals-check-002", "moduleId": "noun-plurals", "phase": "checkpoint", "type": "short_answer", "difficulty": 3, "generated": false,
+    "promptPl": "Uzupełnij: Nous avons des ___ (voiture).", "targetGrammar": ["noun-plurals"], "grammarTargets": ["plural_regular_s_voitures"], "grammarFocus": "plural_regular_s_voitures", "errorFocus": ["plural_missing_s"], "pluralNoun": "voitures", "pluralArticle": "des",
+    "glossItems": [{ "surface": "Nous avons", "lexiconId": "carrier-nous-avons", "translationPl": "mamy", "notePl": "Znana rama zdania." }, { "surface": "voiture", "lexiconId": "car", "translationPl": "samochód", "notePl": "Wpisz formę mnogą." }],
+    "expectedAnswer": "voitures", "correctAnswer": "voitures", "acceptedAnswers": ["voitures"],
+    "preAttemptHintPl": "Zapisz regularną formę liczby mnogiej.", "postAttemptExplanationPl": "Voiture → voitures.", "feedbackCorrectPl": "Dobrze.", "feedbackWrongPl": "Nie. Popraw liczbę rzeczownika.", "errorTags": ["plural_missing_s"]
+  },
+  {
+    "id": "noun-plurals-check-003", "moduleId": "noun-plurals", "phase": "checkpoint", "type": "short_answer", "difficulty": 4, "generated": false,
+    "promptPl": "Napisz po francusku: Mam książki.", "targetGrammar": ["noun-plurals"], "grammarTargets": ["plural_des_regular_s", "plural_regular_s_livres"], "grammarFocus": "plural_des_regular_s", "errorFocus": ["plural_missing_s", "plural_wrong_article"], "pluralNoun": "livres", "pluralArticle": "des",
+    "lexicalItems": [{ "plText": "Mam", "lexiconId": "carrier-jai", "requiredForm": "J’ai", "role": "support_structure" }, { "plText": "książki", "lexiconId": "book", "requiredForm": "livre", "translationFr": "livre", "notePl": "Utwórz formę mnogą samodzielnie.", "role": "support_vocab" }],
+    "expectedAnswer": "J’ai des livres.", "correctAnswer": "J’ai des livres.", "acceptedAnswers": ["J’ai des livres.", "J'ai des livres.", "j’ai des livres", "j'ai des livres"],
+    "preAttemptHintPl": "Połącz znaną konstrukcję z liczbą mnogą.", "postAttemptExplanationPl": "Poprawnie: J’ai des livres.", "feedbackCorrectPl": "Dobrze.", "feedbackWrongPl": "Nie. Sprawdź formę mnogą.", "errorTags": ["plural_wrong_article"]
+  },
+  {
+    "id": "noun-plurals-check-004", "moduleId": "noun-plurals", "phase": "checkpoint", "type": "short_answer", "difficulty": 4, "generated": false,
+    "promptPl": "Napisz po francusku: Lubię kawy.", "targetGrammar": ["noun-plurals"], "grammarTargets": ["plural_les_regular_s", "plural_regular_s_cafes"], "grammarFocus": "plural_les_regular_s", "errorFocus": ["plural_missing_s", "plural_wrong_article"], "pluralNoun": "cafés", "pluralArticle": "les",
+    "lexicalItems": [{ "plText": "Lubię", "lexiconId": "love-aimer", "requiredForm": "J’aime", "role": "support_structure" }, { "plText": "kawy", "lexiconId": "coffee", "requiredForm": "café", "translationFr": "café", "notePl": "Utwórz formę mnogą samodzielnie.", "role": "support_vocab" }],
+    "expectedAnswer": "J’aime les cafés.", "correctAnswer": "J’aime les cafés.", "acceptedAnswers": ["J’aime les cafés.", "J'aime les cafés.", "j’aime les cafés", "j'aime les cafés"],
+    "preAttemptHintPl": "Połącz znaną konstrukcję z liczbą mnogą.", "postAttemptExplanationPl": "Poprawnie: J’aime les cafés.", "feedbackCorrectPl": "Dobrze.", "feedbackWrongPl": "Nie. Sprawdź formę mnogą.", "errorTags": ["plural_wrong_article"]
+  },
+  {
+    "id": "noun-plurals-check-005", "moduleId": "noun-plurals", "phase": "checkpoint", "type": "short_answer", "difficulty": 4, "generated": false,
+    "promptPl": "Popraw zdanie: Elle regarde les film.", "targetGrammar": ["noun-plurals"], "grammarTargets": ["plural_regular_s_films"], "grammarFocus": "plural_regular_s_films", "errorFocus": ["plural_missing_s"], "pluralNoun": "films", "pluralArticle": "les",
+    "glossItems": [{ "surface": "Elle regarde", "lexiconId": "watch-regarder", "translationPl": "ona ogląda", "notePl": "Znana rama zdania." }, { "surface": "film", "lexiconId": "noun-film", "translationPl": "film", "notePl": "Sprawdź liczbę." }],
+    "expectedAnswer": "Elle regarde les films.", "correctAnswer": "Elle regarde les films.", "acceptedAnswers": ["Elle regarde les films.", "elle regarde les films"],
+    "preAttemptHintPl": "Sprawdź, czy rzeczownik zgadza się liczbą z rodzajnikiem.", "postAttemptExplanationPl": "Po les rzeczownik jest w liczbie mnogiej: Elle regarde les films.", "feedbackCorrectPl": "Dobrze poprawione.", "feedbackWrongPl": "Nie. Popraw liczbę rzeczownika.", "errorTags": ["plural_missing_s"]
+  },
+  {
+    "id": "noun-plurals-check-006", "moduleId": "noun-plurals", "phase": "checkpoint", "type": "short_answer", "difficulty": 4, "generated": false,
+    "promptPl": "Popraw zdanie: Nous avons des voiture.", "targetGrammar": ["noun-plurals"], "grammarTargets": ["plural_regular_s_voitures"], "grammarFocus": "plural_regular_s_voitures", "errorFocus": ["plural_missing_s"], "pluralNoun": "voitures", "pluralArticle": "des",
+    "glossItems": [{ "surface": "Nous avons", "lexiconId": "carrier-nous-avons", "translationPl": "mamy", "notePl": "Znana rama zdania." }, { "surface": "voiture", "lexiconId": "car", "translationPl": "samochód", "notePl": "Sprawdź liczbę." }],
+    "expectedAnswer": "Nous avons des voitures.", "correctAnswer": "Nous avons des voitures.", "acceptedAnswers": ["Nous avons des voitures.", "nous avons des voitures"],
+    "preAttemptHintPl": "Sprawdź, czy rzeczownik zgadza się liczbą z rodzajnikiem.", "postAttemptExplanationPl": "Po des rzeczownik jest w liczbie mnogiej: Nous avons des voitures.", "feedbackCorrectPl": "Dobrze poprawione.", "feedbackWrongPl": "Nie. Popraw liczbę rzeczownika.", "errorTags": ["plural_missing_s"]
   }
 ]

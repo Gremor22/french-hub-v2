@@ -1,57 +1,86 @@
 {
   "id": "noun-plurals",
   "level": "A1",
-  "order": 105,
-  "status": "planned",
-  "prerequisites": ["subject-pronouns", "etre", "avoir", "indefinite-articles", "definite-articles"],
+  "order": 12,
+  "status": "active",
+  "prerequisites": [
+    "subject-pronouns",
+    "etre",
+    "avoir",
+    "simple-sentence",
+    "er-verbs-present",
+    "negation-ne-pas",
+    "simple-questions",
+    "indefinite-articles",
+    "definite-articles",
+    "partitive-articles",
+    "contracted-forms"
+  ],
   "titlePl": "Liczba mnoga rzeczowników",
   "titleFr": "Le pluriel des noms",
-  "shortDescription": "Końcówka -s w liczbie mnogiej.",
-  "descriptionPl": "Większość rzeczowników w języku francuskim tworzy liczbę mnogą przez dodanie litery -s do formy w liczbie pojedynczej.",
+  "shortDescription": "Regularna liczba mnoga z -s i zgodnym rodzajnikiem.",
+  "descriptionPl": "Uczysz się tworzyć podstawową liczbę mnogą rzeczowników przez dodanie pisanego -s oraz dobierać des lub les.",
   "learningGoals": [
-    "Rozumiem, że większość rzeczowników tworzy liczbę mnogą przez dodanie -s.",
-    "Wiem, że końcówka -s jest niema.",
-    "Wiem, że w wymowie liczbę mnogą sygnalizuje rodzajnik (des, les)."
+    "Tworzę regularną liczbę mnogą przez dodanie -s.",
+    "Zmieniam un/une na des i le/la/l’ na les.",
+    "Pamiętam, że końcowe -s zwykle nie jest wymawiane."
   ],
   "lessonSteps": ["lesson"],
   "exerciseFlow": ["lesson", "recognition", "guided", "production", "checkpoint", "summary"],
   "masteryCriteria": {
     "requiredCorrectRate": 0.85,
-    "priorityWeakTagThreshold": 3
+    "requiredCheckpointRate": 0.8,
+    "priorityWeakTagThreshold": 3,
+    "maximumSeriousErrorCounts": {
+      "plural_missing_s": 2,
+      "plural_wrong_article": 2,
+      "plural_article_number_mismatch": 2
+    }
   },
   "lesson": {
     "sections": [
       {
-        "titlePl": "Zasada ogólna",
-        "contentPl": "Aby utworzyć liczbę mnogą rzeczownika, zazwyczaj dodajemy końcówkę -s do liczby pojedynczej:\n- un livre -> des livres\n- une chaise -> des chaises"
+        "titlePl": "Najczęstsza zasada",
+        "contentPl": "Większość rzeczowników tworzy liczbę mnogą przez dodanie pisanego -s: livre → livres, voiture → voitures."
       },
       {
-        "titlePl": "Wymowa",
-        "contentPl": "Litera -s na końcu wyrazu jest niema (nie wymawia się jej). Różnica w liczbie mnogiej jest słyszalna głównie dzięki rodzajnikowi: un [ę] vs des [de], le [ly] vs les [le]."
+        "titlePl": "Rodzajnik też się zmienia",
+        "contentPl": "W liczbie mnogiej un/une zmienia się na des, a le/la/l’ na les: un livre → des livres; la maison → les maisons."
+      },
+      {
+        "titlePl": "Wymowa i błędy",
+        "contentPl": "Końcowe -s zwykle jest nieme. Unikaj form takich jak des livre, le voitures lub un livres."
       }
     ],
     "examples": [
-      { "fr": "un étudiant → des étudiants", "pl": "student → studenci", "notePl": "Dodajemy -s." },
-      { "fr": "une chaise → des chaises", "pl": "krzesło → krzesła", "notePl": "Dodajemy -s." },
-      { "fr": "le chien → les chiens", "pl": "pies → psy", "notePl": "Dodajemy -s." }
+      { "fr": "un livre → des livres", "pl": "książka → książki", "notePl": "Dodajemy -s i zmieniamy rodzajnik." },
+      { "fr": "une voiture → des voitures", "pl": "samochód → samochody", "notePl": "Dodajemy -s i zmieniamy rodzajnik." },
+      { "fr": "le café → les cafés", "pl": "kawa → kawy", "notePl": "Rodzajnik określony w liczbie mnogiej to les." },
+      { "fr": "la maison → les maisons", "pl": "dom → domy", "notePl": "Rodzajnik określony w liczbie mnogiej to les." },
+      { "fr": "l’école → les écoles", "pl": "szkoła → szkoły", "notePl": "W liczbie mnogiej używamy les." }
     ],
     "warnings": [
       {
-        "id": "plurals-silent-s-warn",
-        "textPl": "Pamiętaj, że końcowe -s jest całkowicie nieme w wymowie."
+        "id": "plural-controlled-scope",
+        "textPl": "W tej lekcji ćwiczysz regularne formy z -s. Wyjątki i rzeczowniki złożone pojawią się później."
       }
     ]
   },
   "rules": [
     {
-      "id": "plural-s",
-      "titlePl": "Dodanie -s",
-      "explanationPl": "Większość rzeczowników tworzy liczbę mnogą przez dodanie końcówki -s."
+      "id": "plural-regular-s",
+      "titlePl": "Regularne -s",
+      "explanationPl": "Najczęściej dopisujemy -s do rzeczownika w liczbie pojedynczej."
+    },
+    {
+      "id": "plural-article-agreement",
+      "titlePl": "Rodzajnik liczby mnogiej",
+      "explanationPl": "Dla nieokreślonej liczby mnogiej używamy des, a dla określonej les."
     }
   ],
   "mastery": {
     "requiredCorrectRate": 0.85,
     "requiredCheckpointRate": 0.8,
-    "requiredDifferentDays": 2
+    "requiredDifferentDays": 1
   }
 }

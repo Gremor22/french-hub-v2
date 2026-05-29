@@ -268,6 +268,20 @@ export function wouldRevealTargetGrammar(item, exercise) {
   const isDefiniteArticle = /(?:^|\s|,)definite-articles(?:\s|,|$)/i.test(targetGrammar);
   const isPartitiveArticle = /(?:^|\s|,)partitive-articles(?:\s|,|$)/i.test(targetGrammar);
   const isContractedForm = /(?:^|\s|,)contracted-forms(?:\s|,|$)/i.test(targetGrammar);
+  const isPossessive = /(?:^|\s|,)possessives(?:\s|,|$)/i.test(targetGrammar);
+  const isDemonstrative = /(?:^|\s|,)demonstratives(?:\s|,|$)/i.test(targetGrammar);
+  const isPlacePreposition = /(?:^|\s|,)place-prepositions(?:\s|,|$)/i.test(targetGrammar);
+  const isCountryCityPreposition = /(?:^|\s|,)countries-cities-prepositions(?:\s|,|$)/i.test(targetGrammar);
+  const isAller = /(?:^|\s|,)aller(?:\s|,|$)/i.test(targetGrammar);
+  const isFaire = /(?:^|\s|,)faire(?:\s|,|$)/i.test(targetGrammar);
+  const isModalVerbs = /(?:^|\s|,)modal-verbs(?:\s|,|$)/i.test(targetGrammar);
+  const isReflexiveVerbs = /(?:^|\s|,)reflexive-verbs(?:\s|,|$)/i.test(targetGrammar);
+  const isPresentProgressive = /(?:^|\s|,)present-progressive(?:\s|,|$)/i.test(targetGrammar);
+  const isFuturProche = /(?:^|\s|,)futur-proche(?:\s|,|$)/i.test(targetGrammar);
+  const isPasseRecent = /(?:^|\s|,)passe-recent(?:\s|,|$)/i.test(targetGrammar);
+  const isImperatif = /(?:^|\s|,)imperatif(?:\s|,|$)/i.test(targetGrammar);
+  const isPasseCompose = /(?:^|\s|,)passe-compose(?:\s|,|$)/i.test(targetGrammar);
+  const isImparfait = /(?:^|\s|,)imparfait(?:\s|,|$)/i.test(targetGrammar);
   if (isErPresent && item.pos === "verb") return true;
   if (isNegation && (item.pos === "verb" || item.pos === "particle")) return true;
   if (isNegation && /(?:^|\s)(?:ne|n'|n’|pas)(?:\s|$)/i.test(`${item.translationFr || ""} ${item.requiredForm || ""}`)) return true;
@@ -275,6 +289,52 @@ export function wouldRevealTargetGrammar(item, exercise) {
   if (isDefiniteArticle && (item.pos === "article" || /^(?:le|la|l'|les)(?:\s|$)/i.test(normalizeAnswer(item.translationFr || item.requiredForm || "")))) return true;
   if (isPartitiveArticle && (item.pos === "article" || /^(?:du|de la|de l'|des)(?:\s|$)/i.test(normalizeAnswer(item.translationFr || item.requiredForm || "")))) return true;
   if (isContractedForm && /^(?:au|aux|du|des|à la|à l'|de la|de l')(?:\s|$)/i.test(normalizeAnswer(item.translationFr || item.requiredForm || ""))) return true;
+  if (isPossessive && item.pos === "possessive") return true;
+  if (isDemonstrative && item.pos === "demonstrative") return true;
+  if (isPlacePreposition && (String(item.pos || "").includes("preposition") || /^(?:chez|à la maison)(?:\s|$)/i.test(normalizeAnswer(item.translationFr || item.requiredForm || item.fr || "")))) return true;
+  if (isCountryCityPreposition && (String(item.pos || "").includes("preposition") || /^(?:à|en|au|aux)(?:\s|$)/i.test(normalizeAnswer(item.translationFr || item.requiredForm || item.fr || "")))) return true;
+  if (isAller && item.pos === "verb") return true;
+  if (isFaire && item.pos === "verb") return true;
+  if (isModalVerbs) {
+    const modalCandidate = normalizeAnswer(item.translationFr || item.requiredForm || "");
+    if (["can-pouvoir", "want-vouloir", "must-devoir"].includes(item.lexiconId)) return true;
+    if (/^(?:pouvoir|peux|peut|pouvons|pouvez|peuvent|vouloir|veux|veut|voulons|voulez|veulent|devoir|dois|doit|devons|devez|doivent|il faut(?: que)?)\b/u.test(modalCandidate)) return true;
+  }
+  if (isReflexiveVerbs) {
+    const reflexiveCandidate = normalizeAnswer(item.translationFr || item.requiredForm || "");
+    if (["wash-se-laver", "getup-se-lever", "sleep-se-coucher", "call-sappeler"].includes(item.lexiconId)) return true;
+    if (/^(?:se |s'|me |m'|te |t'|nous |vous )(?:lave|laves|lavons|lavez|lavent|lève|lèves|levons|levez|lèvent|couche|couches|couchons|couchez|couchent|appelle|appelles|appelons|appelez|appellent|laver|lever|coucher|appeler)\b/u.test(reflexiveCandidate)) return true;
+  }
+  if (isPresentProgressive) {
+    const progressiveCandidate = normalizeAnswer(item.translationFr || item.requiredForm || "");
+    if (item.lexiconId === "progressive-en-train-de" || item.pos === "verb") return true;
+    if (/^(?:en train d?'?|suis|es|est|sommes|êtes|sont)\b/u.test(progressiveCandidate)) return true;
+  }
+  if (isFuturProche) {
+    const futureCandidate = normalizeAnswer(item.translationFr || item.requiredForm || "");
+    if (item.lexiconId === "futur-proche-construction" || item.lexiconId === "go-aller" || item.pos === "verb") return true;
+    if (/^(?:futur proche|aller \\+ infinitif|vais|vas|va|allons|allez|vont)\b/u.test(futureCandidate)) return true;
+  }
+  if (isPasseRecent) {
+    const recentCandidate = normalizeAnswer(item.translationFr || item.requiredForm || "");
+    if (item.lexiconId === "passe-recent-construction" || item.lexiconId === "come-venir" || item.lexiconId === "verb-venir" || item.pos === "verb") return true;
+    if (/^(?:passé récent|passe recent|venir de|venir d'|viens|vient|venons|venez|viennent)\b/u.test(recentCandidate)) return true;
+  }
+  if (isImperatif) {
+    const imperativeCandidate = normalizeAnswer(item.translationFr || item.requiredForm || "");
+    if (item.lexiconId === "imperatif-construction" || item.pos === "verb") return true;
+    if (/^(?:impératif|imperatif|parle|parlons|parlez|regarde|regardons|regardez|travaille|travaillons|travaillez|étudie|étudions|étudiez|va|allons|allez|fais|faisons|faites|sois|soyons|soyez|aie|ayons|ayez)\b/u.test(imperativeCandidate)) return true;
+  }
+  if (isPasseCompose) {
+    const compoundCandidate = normalizeAnswer(item.translationFr || item.requiredForm || "");
+    if (item.lexiconId === "passe-compose-construction" || item.lexiconId === "have-avoir" || item.pos === "verb") return true;
+    if (/^(?:passé composé|passe compose|participe passé|participe passe|ai|as|a|avons|avez|ont|parlé|travaillé|regardé|étudié|aimé|habité)\b/u.test(compoundCandidate)) return true;
+  }
+  if (isImparfait) {
+    const imparfaitCandidate = normalizeAnswer(item.translationFr || item.requiredForm || "");
+    if (item.lexiconId === "imparfait-construction" || item.pos === "verb") return true;
+    if (/^(?:imparfait|parlais|parlait|parlions|parliez|parlaient|travaillais|travaillaient|regardait|regardiez|étudiais|étudiait|étudiaient|étais|était|étions|étiez|étaient|avais|avait|avions|aviez|avaient|faisais|faisait|faisions|faisiez|faisaient)\b/u.test(imparfaitCandidate)) return true;
+  }
   const isSimpleQuestions = /(?:^|\s|,)simple-questions(?:\s|,|$)/i.test(targetGrammar);
   if (isSimpleQuestions) {
     const val = `${item.translationFr || ""} ${item.requiredForm || ""}`.toLowerCase();
@@ -445,6 +505,168 @@ function isHiddenGrammarCoverageToken(token, exercise) {
   }
   if (/(?:^|\s|,)contracted-forms(?:\s|,|$)/i.test(targetGrammar)) {
     if (new Set(["a", "à", "de", "le", "la", "les", "l'", "l’", "au", "aux", "du", "des", "ze"].map(normalizeGlossKey)).has(normalized)) return true;
+  }
+  if (/(?:^|\s|,)possessives(?:\s|,|$)/i.test(targetGrammar)) {
+    const possessiveTargetTokens = new Set([
+      "mon", "ma", "mes", "ton", "ta", "tes", "son", "sa", "ses",
+      "notre", "nos", "votre", "vos", "leur", "leurs",
+      "mój", "moja", "moje", "twój", "twoja", "twoje",
+      "jego", "jej", "nasz", "nasza", "nasze", "wasz", "wasza", "wasze", "ich"
+    ].map(normalizeGlossKey));
+    if (possessiveTargetTokens.has(normalized)) return true;
+  }
+  if (/(?:^|\s|,)demonstratives(?:\s|,|$)/i.test(targetGrammar)) {
+    const demonstrativeTargetTokens = new Set([
+      "ce", "cet", "cette", "ces",
+      "ten", "ta", "to", "ci", "te"
+    ].map(normalizeGlossKey));
+    if (demonstrativeTargetTokens.has(normalized)) return true;
+  }
+  if (/(?:^|\s|,)place-prepositions(?:\s|,|$)/i.test(targetGrammar)) {
+    const placeTargetTokens = new Set([
+      "sur", "sous", "dans", "devant", "derrière", "derriere", "chez",
+      "près", "pres", "loin", "côté", "cote", "à", "de",
+      "na", "pod", "w", "przed", "za", "obok", "blisko", "daleko", "od", "u", "siebie"
+    ].map(normalizeGlossKey));
+    if (placeTargetTokens.has(normalized)) return true;
+  }
+  if (/(?:^|\s|,)countries-cities-prepositions(?:\s|,|$)/i.test(targetGrammar)) {
+    const countryCityTargetTokens = new Set([
+      "à", "en", "au", "aux", "w", "we", "do"
+    ].map(normalizeGlossKey));
+    if (countryCityTargetTokens.has(normalized)) return true;
+  }
+  if (/(?:^|\s|,)aller(?:\s|,|$)/i.test(targetGrammar)) {
+    const allerTargetTokens = new Set([
+      "aller", "vais", "vas", "va", "allons", "allez", "vont",
+      "idę", "ide", "idziesz", "idzie", "idziemy", "idą", "ida",
+      "jadę", "jade", "jedziesz", "jedzie", "jedziemy", "jedziecie", "jadą", "jada"
+    ].map(normalizeGlossKey));
+    if (allerTargetTokens.has(normalized)) return true;
+  }
+  if (/(?:^|\s|,)faire(?:\s|,|$)/i.test(targetGrammar)) {
+    const faireTargetTokens = new Set([
+      "faire", "fais", "fait", "faisons", "faites", "font",
+      "robić", "robic", "wykonywać", "wykonywac",
+      "robię", "robie", "robisz", "robi", "robimy", "robicie", "robią", "robia"
+    ].map(normalizeGlossKey));
+    if (faireTargetTokens.has(normalized)) return true;
+  }
+  if (/(?:^|\s|,)modal-verbs(?:\s|,|$)/i.test(targetGrammar)) {
+    const modalTargetTokens = new Set([
+      "pouvoir", "peux", "peut", "pouvons", "pouvez", "peuvent",
+      "vouloir", "veux", "veut", "voulons", "voulez", "veulent",
+      "devoir", "dois", "doit", "devons", "devez", "doivent",
+      "móc", "moc", "mogę", "moge", "możesz", "mozesz", "może", "moze", "możemy", "mozemy", "możecie", "mozecie", "mogą", "moga",
+      "chcieć", "chciec", "chcę", "chce", "chcesz", "chcemy", "chcecie", "chcą", "chca",
+      "musieć", "musiec", "muszę", "musze", "musisz", "musi", "musimy", "musicie", "muszą", "musza"
+    ].map(normalizeGlossKey));
+    if (modalTargetTokens.has(normalized)) return true;
+  }
+  if (/(?:^|\s|,)reflexive-verbs(?:\s|,|$)/i.test(targetGrammar)) {
+    const reflexiveTargetTokens = new Set([
+      "me", "te", "se", "m'", "t'", "s'", "nous", "vous",
+      "laver", "lave", "laves", "lavons", "lavez", "lavent",
+      "lever", "lève", "lèves", "levons", "levez", "lèvent",
+      "coucher", "couche", "couches", "couchons", "couchez", "couchent",
+      "appeler", "appelle", "appelles", "appelons", "appelez", "appellent",
+      "się", "myć", "myję", "myjesz", "myje", "myjemy", "myjecie", "myją",
+      "wstawać", "wstaję", "wstajesz", "wstaje", "wstajemy", "wstajecie", "wstają",
+      "kłaść", "kładę", "kładziesz", "kładzie", "kładziemy", "kładziecie", "kładą", "spać",
+      "nazywać", "nazywam", "nazywasz", "nazywa", "nazywamy", "nazywacie", "nazywają"
+    ].map(normalizeGlossKey));
+    if (reflexiveTargetTokens.has(normalized)) return true;
+  }
+  if (/(?:^|\s|,)present-progressive(?:\s|,|$)/i.test(targetGrammar)) {
+    const progressiveTargetTokens = new Set([
+      "suis", "es", "est", "sommes", "êtes", "etes", "sont",
+      "en", "train", "de", "d'", "d’",
+      "parler", "travailler", "regarder", "étudier", "etudier",
+      "właśnie", "wlasnie", "trakcie", "się", "mówię", "mowie", "pracujesz", "pracują", "pracuja",
+      "ogląda", "oglada", "uczy", "mówimy", "mowimy", "oglądacie", "ogladacie"
+    ].map(normalizeGlossKey));
+    if (progressiveTargetTokens.has(normalized)) return true;
+  }
+  if (/(?:^|\s|,)futur-proche(?:\s|,|$)/i.test(targetGrammar)) {
+    const futureTargetTokens = new Set([
+      "vais", "vas", "va", "allons", "allez", "vont",
+      "parler", "travailler", "regarder", "étudier", "etudier",
+      "będę", "bede", "będziesz", "bedziesz", "będzie", "bedzie",
+      "będziemy", "bedziemy", "będziecie", "bedziecie", "będą", "beda",
+      "bliska", "przyszłość", "przyszlosc", "zamiar", "mówić", "mowic",
+      "pracować", "pracowac", "oglądać", "ogladac", "uczyć", "uczyc", "uczyć się", "uczyc sie"
+    ].map(normalizeGlossKey));
+    if (futureTargetTokens.has(normalized)) return true;
+  }
+  if (/(?:^|\s|,)passe-recent(?:\s|,|$)/i.test(targetGrammar)) {
+    const recentTargetTokens = new Set([
+      "viens", "vient", "venons", "venez", "viennent",
+      "de", "d'", "d’",
+      "venir", "passé", "passe", "récent", "recent", "konstrukcję", "konstrukcje", "bezokolicznik",
+      "parler", "travailler", "regarder", "regarde", "regardez", "étudier", "etudier",
+      "właśnie", "wlasnie", "dopiero", "chwilą", "chwila", "przed",
+      "mówiłem", "mowilem", "mówiłam", "mowilam", "pracowałeś", "pracowales",
+      "pracowałaś", "pracowalas", "oglądał", "ogladal", "uczyła", "uczyla",
+      "mówiliśmy", "mowilismy", "oglądaliście", "ogladaliscie", "pracowali"
+    ].map(normalizeGlossKey));
+    if (recentTargetTokens.has(normalized)) return true;
+  }
+  if (/(?:^|\s|,)imperatif(?:\s|,|$)/i.test(targetGrammar)) {
+    const imperativeTargetTokens = new Set([
+      "impératif", "imperatif", "rozkaz", "rozkazujący", "rozkazujacy", "polecenie", "instrukcja",
+      "od", "poprawnym", "rozkazem", "rozkazującą", "rozkazujaca", "tu", "nous", "vous",
+      "parler", "regarder", "travailler", "étudier", "etudier", "aller", "faire", "être", "etre", "avoir",
+      "parle", "parles", "parlons", "parlez",
+      "regarde", "regardes", "regardons", "regardez",
+      "travaille", "travailles", "travaillons", "travaillez",
+      "étudie", "etudie", "étudies", "etudies", "étudions", "etudions", "étudiez", "etudiez",
+      "va", "vas", "allons", "allez",
+      "fais", "faisez", "faisons", "faites",
+      "sois", "soisons", "soyons", "soyez", "soyezes",
+      "aie", "aies", "ayes", "ayons", "ayez", "avez",
+      "mów", "mow", "mówmy", "mowmy", "mówcie", "mowcie",
+      "oglądaj", "ogladaj", "oglądajcie", "ogladajcie",
+      "pracuj", "pracujmy", "pracujcie", "idź", "idz", "idźcie", "idzcie",
+      "zrób", "zrob", "zróbcie", "zrobcie", "bądź", "badz", "bądźcie", "badzcie"
+    ].map(normalizeGlossKey));
+    if (imperativeTargetTokens.has(normalized)) return true;
+  }
+  if (/(?:^|\s|,)passe-compose(?:\s|,|$)/i.test(targetGrammar)) {
+    const compoundTargetTokens = new Set([
+      "passé", "passe", "composé", "compose", "participe", "imiesłów", "imieslow",
+      "avoir", "auxiliaire", "posiłkowy", "posilkowy", "poprawnym", "poprawną", "poprawna", "wskaż", "wskaz", "od",
+      "je", "j'", "tu", "il", "elle", "on", "nous", "vous", "ils", "elles",
+      "suis", "ai", "as", "a", "avons", "avez", "ont",
+      "parler", "parlé", "parle", "parles", "parlons", "parlez",
+      "travailler", "travaillé", "travaille", "travailles", "travaillons", "travaillez",
+      "regarder", "regardé", "regarde", "regardes", "regardons", "regardez",
+      "étudier", "etudier", "étudié", "etudie", "étudie", "étudies", "etudies",
+      "aimer", "aimé", "aime", "aimes",
+      "habiter", "habité", "habite",
+      "mówiłem", "mowilem", "mówiłam", "mowilam", "pracowałeś", "pracowales",
+      "pracowałaś", "pracowalas", "obejrzał", "obejrzal", "studiowała", "studiowala",
+      "uczyła", "uczyla", "mówiliśmy", "mowilismy", "obejrzeliście", "obejrzeliscie",
+      "pracowali", "polubiłem", "polubilem"
+    ].map(normalizeGlossKey));
+    if (compoundTargetTokens.has(normalized)) return true;
+  }
+  if (/(?:^|\s|,)imparfait(?:\s|,|$)/i.test(targetGrammar)) {
+    const imparfaitTargetTokens = new Set([
+      "imparfait", "przeszły", "przeszly", "opisowy", "opisuje", "niedokonany", "nawyk", "tło", "tlo", "stan", "dawny", "lub", "od",
+      "końcówka", "koncowka", "końcówkę", "koncowke", "forma", "poprawną", "poprawna", "popraw", "błąd", "blad",
+      "je", "j'", "tu", "il", "elle", "on", "nous", "vous", "ils", "elles",
+      "parler", "parlais", "parlait", "parlions", "parliez", "parlaient", "parlons",
+      "travailler", "travaillais", "travaillait", "travaillions", "travailliez", "travaillaient",
+      "regarder", "regardais", "regardait", "regardions", "regardiez", "regardaient", "regardez",
+      "étudier", "etudier", "étudiais", "etudiais", "étudiait", "etudiait", "étudiaient", "etudiaient",
+      "être", "etre", "étais", "etais", "était", "etait", "étions", "etions", "étiez", "etiez", "étaient", "etaient", "suis",
+      "avoir", "avais", "avait", "avions", "aviez", "avaient", "avons",
+      "faire", "faisais", "faisait", "faisions", "faisiez", "faisaient", "font",
+      "mówiłem", "mowilem", "mówiłam", "mowilam", "pracowałeś", "pracowales", "pracowałaś", "pracowalas",
+      "oglądał", "ogladal", "studiowała", "studiowala", "uczyła", "uczyla", "mówiliśmy", "mowilismy",
+      "oglądaliście", "ogladaliscie", "pracowali", "byłem", "bylem", "mieliśmy", "mielismy", "robili"
+    ].map(normalizeGlossKey));
+    if (imparfaitTargetTokens.has(normalized)) return true;
   }
   if (/(?:^|\s|,)simple-questions(?:\s|,|$)/i.test(targetGrammar)) {
     const questionsTargetTokens = new Set([

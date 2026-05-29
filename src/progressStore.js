@@ -442,6 +442,62 @@ export class ProgressStore {
       (session.errorTags?.contracted_wrong_number || 0);
     const seriousContractedNoContractionErrors = (session.errorTags?.contracted_no_contraction_with_la || 0) +
       (session.errorTags?.contracted_no_contraction_with_l || 0);
+    const seriousPluralMissingSErrors = session.errorTags?.plural_missing_s || 0;
+    const seriousPluralWrongArticleErrors = session.errorTags?.plural_wrong_article || 0;
+    const seriousPluralArticleNumberErrors = session.errorTags?.plural_article_number_mismatch || 0;
+    const seriousAdjectiveMissingEErrors = session.errorTags?.adjective_feminine_missing_e || 0;
+    const seriousAdjectiveWrongGenderErrors = session.errorTags?.adjective_wrong_gender || 0;
+    const seriousAdjectivePositionOrderErrors = session.errorTags?.adjective_position_wrong_order || 0;
+    const seriousAdjectivePositionAgreementErrors = session.errorTags?.adjective_position_wrong_agreement || 0;
+    const seriousPossessiveGenderErrors = session.errorTags?.possessive_wrong_gender || 0;
+    const seriousPossessiveNumberErrors = session.errorTags?.possessive_wrong_number || 0;
+    const seriousPossessiveVowelErrors = session.errorTags?.possessive_vowel_exception || 0;
+    const seriousDemonstrativeGenderErrors = session.errorTags?.demonstrative_wrong_gender || 0;
+    const seriousDemonstrativeNumberErrors = session.errorTags?.demonstrative_wrong_number || 0;
+    const seriousDemonstrativeVowelErrors = session.errorTags?.demonstrative_vowel_exception || 0;
+    const seriousPlaceChoiceErrors = session.errorTags?.place_preposition_wrong_choice || 0;
+    const seriousPlaceMissingDeErrors = session.errorTags?.place_expression_missing_de || 0;
+    const seriousPlaceMissingEtreErrors = session.errorTags?.place_sentence_missing_etre || 0;
+    const seriousCountryCityChoiceErrors = session.errorTags?.country_city_preposition_wrong_choice || 0;
+    const seriousCityRequiredErrors = session.errorTags?.city_preposition_a_required || 0;
+    const seriousFeminineCountryErrors = session.errorTags?.feminine_country_en_required || 0;
+    const seriousMasculineCountryErrors = session.errorTags?.masculine_country_au_required || 0;
+    const seriousPluralCountryErrors = session.errorTags?.plural_country_aux_required || 0;
+    const seriousAllerFormErrors = session.errorTags?.aller_wrong_form || 0;
+    const seriousAllerMissingPlaceErrors = session.errorTags?.aller_missing_place_preposition || 0;
+    const seriousAllerContractionErrors = session.errorTags?.aller_wrong_place_contraction || 0;
+    const seriousFaireFormErrors = session.errorTags?.faire_wrong_form || 0;
+    const seriousFaireMissingArticleErrors = session.errorTags?.faire_missing_article || 0;
+    const seriousFaireArticleGenderErrors = session.errorTags?.faire_wrong_article_gender || 0;
+    const seriousModalFormErrors = session.errorTags?.modal_wrong_form || 0;
+    const seriousModalInfinitiveErrors = session.errorTags?.modal_infinitive_required || 0;
+    const seriousModalSubjectMismatchErrors = session.errorTags?.modal_subject_form_mismatch || 0;
+    const seriousReflexivePronounErrors = session.errorTags?.reflexive_pronoun_wrong || 0;
+    const seriousReflexiveElisionErrors = session.errorTags?.reflexive_elision_missing || 0;
+    const seriousReflexiveVerbFormErrors = session.errorTags?.reflexive_wrong_verb_form || 0;
+    const seriousProgressiveEtreErrors = session.errorTags?.present_progressive_wrong_etre || 0;
+    const seriousProgressiveMissingDeErrors = session.errorTags?.present_progressive_missing_de || 0;
+    const seriousProgressiveInfinitiveErrors = session.errorTags?.present_progressive_infinitive_required || 0;
+    const seriousProgressiveElisionErrors = session.errorTags?.present_progressive_de_elision_required || 0;
+    const seriousFutureAllerErrors = session.errorTags?.futur_proche_wrong_aller || 0;
+    const seriousFutureInfinitiveErrors = session.errorTags?.futur_proche_infinitive_required || 0;
+    const seriousFutureSubjectMismatchErrors = session.errorTags?.futur_proche_aller_subject_mismatch || 0;
+    const seriousRecentVenirErrors = session.errorTags?.passe_recent_wrong_venir || 0;
+    const seriousRecentMissingDeErrors = session.errorTags?.passe_recent_missing_de || 0;
+    const seriousRecentInfinitiveErrors = session.errorTags?.passe_recent_infinitive_required || 0;
+    const seriousRecentElisionErrors = session.errorTags?.passe_recent_de_elision_required || 0;
+    const seriousImperativeFormErrors = session.errorTags?.imperative_wrong_form || 0;
+    const seriousImperativePronounErrors = session.errorTags?.imperative_subject_pronoun_used || 0;
+    const seriousImperativeDropSErrors = session.errorTags?.imperative_er_tu_s_not_dropped || 0;
+    const seriousImperativeIrregularErrors = session.errorTags?.imperative_irregular_wrong_form || 0;
+    const seriousPasseComposeAvoirErrors = session.errorTags?.passe_compose_wrong_avoir || 0;
+    const seriousPasseComposeParticipleErrors = session.errorTags?.passe_compose_participle_required || 0;
+    const seriousPasseComposeErParticipleErrors = session.errorTags?.passe_compose_regular_er_participle_error || 0;
+    const seriousPasseComposeEtreErrors = session.errorTags?.passe_compose_wrong_auxiliary_etre || 0;
+    const seriousImparfaitEndingErrors = session.errorTags?.imparfait_wrong_ending || 0;
+    const seriousImparfaitSubjectEndingErrors = session.errorTags?.imparfait_subject_ending_mismatch || 0;
+    const seriousImparfaitPresentErrors = session.errorTags?.imparfait_present_used || 0;
+    const seriousImparfaitEtreErrors = session.errorTags?.imparfait_etre_irregular_error || 0;
     const checkpointRate = total ? (session.correctCount + session.almostCount) / total : 0;
     this.state.lastPhaseSummary = {
       sessionId: session.id,
@@ -472,7 +528,63 @@ export class ProgressStore {
         seriousPartitiveDefiniteConfusions <= 2 &&
         seriousContractedMissingErrors <= 2 &&
         seriousContractedGenderNumberErrors <= 2 &&
-        seriousContractedNoContractionErrors <= 2
+        seriousContractedNoContractionErrors <= 2 &&
+        seriousPluralMissingSErrors <= 2 &&
+        seriousPluralWrongArticleErrors <= 2 &&
+        seriousPluralArticleNumberErrors <= 2 &&
+        seriousAdjectiveMissingEErrors <= 2 &&
+        seriousAdjectiveWrongGenderErrors <= 2 &&
+        seriousAdjectivePositionOrderErrors <= 2 &&
+        seriousAdjectivePositionAgreementErrors <= 2 &&
+        seriousPossessiveGenderErrors <= 2 &&
+        seriousPossessiveNumberErrors <= 2 &&
+        seriousPossessiveVowelErrors <= 2 &&
+        seriousDemonstrativeGenderErrors <= 2 &&
+        seriousDemonstrativeNumberErrors <= 2 &&
+        seriousDemonstrativeVowelErrors <= 2 &&
+        seriousPlaceChoiceErrors <= 2 &&
+        seriousPlaceMissingDeErrors <= 2 &&
+        seriousPlaceMissingEtreErrors <= 2 &&
+        seriousCountryCityChoiceErrors <= 2 &&
+        seriousCityRequiredErrors <= 2 &&
+        seriousFeminineCountryErrors <= 2 &&
+        seriousMasculineCountryErrors <= 2 &&
+        seriousPluralCountryErrors <= 2 &&
+        seriousAllerFormErrors <= 2 &&
+        seriousAllerMissingPlaceErrors <= 2 &&
+        seriousAllerContractionErrors <= 2 &&
+        seriousFaireFormErrors <= 2 &&
+        seriousFaireMissingArticleErrors <= 2 &&
+        seriousFaireArticleGenderErrors <= 2 &&
+        seriousModalFormErrors <= 2 &&
+        seriousModalInfinitiveErrors <= 2 &&
+        seriousModalSubjectMismatchErrors <= 2 &&
+        seriousReflexivePronounErrors <= 2 &&
+        seriousReflexiveElisionErrors <= 2 &&
+        seriousReflexiveVerbFormErrors <= 2 &&
+        seriousProgressiveEtreErrors <= 2 &&
+        seriousProgressiveMissingDeErrors <= 2 &&
+        seriousProgressiveInfinitiveErrors <= 2 &&
+        seriousProgressiveElisionErrors <= 2 &&
+        seriousFutureAllerErrors <= 2 &&
+        seriousFutureInfinitiveErrors <= 2 &&
+        seriousFutureSubjectMismatchErrors <= 2 &&
+        seriousRecentVenirErrors <= 2 &&
+        seriousRecentMissingDeErrors <= 2 &&
+        seriousRecentInfinitiveErrors <= 2 &&
+        seriousRecentElisionErrors <= 2 &&
+        seriousImperativeFormErrors <= 2 &&
+        seriousImperativePronounErrors <= 2 &&
+        seriousImperativeDropSErrors <= 2 &&
+        seriousImperativeIrregularErrors <= 2 &&
+        seriousPasseComposeAvoirErrors <= 2 &&
+        seriousPasseComposeParticipleErrors <= 2 &&
+        seriousPasseComposeErParticipleErrors <= 2 &&
+        seriousPasseComposeEtreErrors <= 2 &&
+        seriousImparfaitEndingErrors <= 2 &&
+        seriousImparfaitSubjectEndingErrors <= 2 &&
+        seriousImparfaitPresentErrors <= 2 &&
+        seriousImparfaitEtreErrors <= 2
       ),
       checkpointRate,
       seriousSentenceOrderErrors,
@@ -493,6 +605,62 @@ export class ProgressStore {
       seriousContractedMissingErrors,
       seriousContractedGenderNumberErrors,
       seriousContractedNoContractionErrors,
+      seriousPluralMissingSErrors,
+      seriousPluralWrongArticleErrors,
+      seriousPluralArticleNumberErrors,
+      seriousAdjectiveMissingEErrors,
+      seriousAdjectiveWrongGenderErrors,
+      seriousAdjectivePositionOrderErrors,
+      seriousAdjectivePositionAgreementErrors,
+      seriousPossessiveGenderErrors,
+      seriousPossessiveNumberErrors,
+      seriousPossessiveVowelErrors,
+      seriousDemonstrativeGenderErrors,
+      seriousDemonstrativeNumberErrors,
+      seriousDemonstrativeVowelErrors,
+      seriousPlaceChoiceErrors,
+      seriousPlaceMissingDeErrors,
+      seriousPlaceMissingEtreErrors,
+      seriousCountryCityChoiceErrors,
+      seriousCityRequiredErrors,
+      seriousFeminineCountryErrors,
+      seriousMasculineCountryErrors,
+      seriousPluralCountryErrors,
+      seriousAllerFormErrors,
+      seriousAllerMissingPlaceErrors,
+      seriousAllerContractionErrors,
+      seriousFaireFormErrors,
+      seriousFaireMissingArticleErrors,
+      seriousFaireArticleGenderErrors,
+      seriousModalFormErrors,
+      seriousModalInfinitiveErrors,
+      seriousModalSubjectMismatchErrors,
+      seriousReflexivePronounErrors,
+      seriousReflexiveElisionErrors,
+      seriousReflexiveVerbFormErrors,
+      seriousProgressiveEtreErrors,
+      seriousProgressiveMissingDeErrors,
+      seriousProgressiveInfinitiveErrors,
+      seriousProgressiveElisionErrors,
+      seriousFutureAllerErrors,
+      seriousFutureInfinitiveErrors,
+      seriousFutureSubjectMismatchErrors,
+      seriousRecentVenirErrors,
+      seriousRecentMissingDeErrors,
+      seriousRecentInfinitiveErrors,
+      seriousRecentElisionErrors,
+      seriousImperativeFormErrors,
+      seriousImperativePronounErrors,
+      seriousImperativeDropSErrors,
+      seriousImperativeIrregularErrors,
+      seriousPasseComposeAvoirErrors,
+      seriousPasseComposeParticipleErrors,
+      seriousPasseComposeErParticipleErrors,
+      seriousPasseComposeEtreErrors,
+      seriousImparfaitEndingErrors,
+      seriousImparfaitSubjectEndingErrors,
+      seriousImparfaitPresentErrors,
+      seriousImparfaitEtreErrors,
       errorTags: { ...(session.errorTags || {}) },
       warningTags: { ...(session.warningTags || {}) },
       completedExerciseIds: [...(session.completedExerciseIds || [])]

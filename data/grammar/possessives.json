@@ -1,64 +1,82 @@
 {
   "id": "possessives",
   "level": "A1",
-  "order": 108,
-  "status": "planned",
-  "prerequisites": ["subject-pronouns", "etre", "avoir"],
-  "titlePl": "Zaimki dzierżawcze",
+  "order": 15,
+  "status": "active",
+  "prerequisites": [
+    "subject-pronouns",
+    "etre",
+    "avoir",
+    "simple-sentence",
+    "er-verbs-present",
+    "negation-ne-pas",
+    "simple-questions",
+    "indefinite-articles",
+    "definite-articles",
+    "partitive-articles",
+    "contracted-forms",
+    "noun-plurals",
+    "feminine-adjectives",
+    "adjective-position"
+  ],
+  "titlePl": "Przymiotniki dzierżawcze: mon, ma, mes...",
   "titleFr": "Les adjectifs possessifs",
-  "shortDescription": "Stosowanie mon, ma, mes itp.",
-  "descriptionPl": "Zaimki dzierżawcze wskazują na przynależność i uzgadniają się z określanym rzeczownikiem pod względem rodzaju i liczby.",
+  "shortDescription": "Mój, twój i ich przed rzeczownikiem.",
+  "descriptionPl": "Dobierasz formę dzierżawczą do rodzaju i liczby posiadanej rzeczy.",
   "learningGoals": [
-    "Rozpoznaję formy zaimków dzierżawczych.",
-    "Rozumiem, że zaimek dzierżawczy uzgadnia się z rzeczownikiem (a nie z właścicielem).",
-    "Stosuję męski zaimek mon/ton/son przed rzeczownikami żeńskimi na samogłoskę."
+    "Dobieram mon/ma/mes, ton/ta/tes oraz son/sa/ses do rzeczownika.",
+    "Stosuję notre/nos, votre/vos oraz leur/leurs.",
+    "Używam mon/ton/son przed żeńskim rzeczownikiem zaczynającym się od samogłoski."
   ],
   "lessonSteps": ["lesson"],
   "exerciseFlow": ["lesson", "recognition", "guided", "production", "checkpoint", "summary"],
   "masteryCriteria": {
     "requiredCorrectRate": 0.85,
-    "priorityWeakTagThreshold": 3
+    "requiredCheckpointRate": 0.8,
+    "priorityWeakTagThreshold": 3,
+    "maximumSeriousErrorCounts": {
+      "possessive_wrong_gender": 2,
+      "possessive_wrong_number": 2,
+      "possessive_vowel_exception": 2
+    }
   },
   "lesson": {
     "sections": [
       {
-        "titlePl": "Tabela form",
-        "contentPl": "Formy zaimków zależą od osoby właściciela oraz rodzaju/liczby rzeczy:\n- właściciel je: mon (m. sing.), ma (f. sing.), mes (pl.)\n- właściciel tu: ton (m. sing.), ta (f. sing.), tes (pl.)\n- właściciel il/elle: son (m. sing.), sa (f. sing.), ses (pl.)\n- właściciel nous: notre (m./f. sing.), nos (pl.)\n- właściciel vous: votre (m./f. sing.), vos (pl.)\n- właściciel ils/elles: leur (m./f. sing.), leurs (pl.)"
+        "titlePl": "Rzecz posiadana decyduje o formie",
+        "contentPl": "Francuski przymiotnik dzierżawczy stoi przed rzeczownikiem i zgadza się z rzeczą posiadaną: mon livre, ma voiture, mes livres."
       },
       {
-        "titlePl": "Ważny wyjątek",
-        "contentPl": "Zamiast ma, ta, sa używamy mon, ton, son przed rzeczownikami rodzaju żeńskiego zaczynającymi się od samogłoski lub h niemego, aby uniknąć zderzenia samogłosek, np. mon amie (moja przyjaciółka)."
+        "titlePl": "Zestawy form",
+        "contentPl": "Mój: mon/ma/mes. Twój: ton/ta/tes. Jego lub jej: son/sa/ses. Nasz: notre/nos. Wasz: votre/vos. Ich: leur/leurs."
+      },
+      {
+        "titlePl": "Przed samogłoską",
+        "contentPl": "Przed żeńskim rzeczownikiem zaczynającym się od samogłoski używamy mon, ton lub son: mon école, ton école, son école."
       }
     ],
     "examples": [
-      { "fr": "mon livre", "pl": "moja książka", "notePl": "livre to r. męski we francuskim." },
-      { "fr": "sa maison", "pl": "jego/jej dom", "notePl": "maison to r. żeński." },
-      { "fr": "mon amie", "pl": "moja przyjaciółka", "notePl": "amie to r. żeński, ale zaczyna się od samogłoski." },
-      { "fr": "notre professeur", "pl": "nasz nauczyciel", "notePl": "notre przed l. pojedynczą." },
-      { "fr": "leurs livres", "pl": "ich książki", "notePl": "leurs przed l. mnogą." }
+      { "fr": "mon livre", "pl": "moja książka", "notePl": "Livre jest męskie." },
+      { "fr": "ma voiture", "pl": "mój samochód", "notePl": "Voiture jest żeńskie." },
+      { "fr": "mes livres", "pl": "moje książki", "notePl": "W liczbie mnogiej używamy mes." },
+      { "fr": "notre maison / nos livres", "pl": "nasz dom / nasze książki", "notePl": "Notre dla liczby pojedynczej, nos dla mnogiej." },
+      { "fr": "leur maison / leurs maisons", "pl": "ich dom / ich domy", "notePl": "Leur dla jednej rzeczy, leurs dla wielu." },
+      { "fr": "mon école", "pl": "moja szkoła", "notePl": "École jest żeńskie, ale zaczyna się od samogłoski." }
     ],
     "warnings": [
       {
-        "id": "possessives-vowel-warn",
-        "textPl": "Pamiętaj o stosowaniu mon/ton/son przed rzeczownikami żeńskimi na samogłoskę (np. mon amie, nie ma amie)."
+        "id": "possessives-controlled-scope",
+        "textPl": "W tej lekcji ćwiczymy formy przed rzeczownikiem, nie samodzielne zaimki typu le mien."
       }
     ]
   },
   "rules": [
-    {
-      "id": "possessives-agreement",
-      "titlePl": "Zgodność z rzeczownikiem",
-      "explanationPl": "Zaimek dzierżawczy uzgadnia się z rzeczą posiadaną, a nie z posiadaczem: son livre (jego lub jej książka)."
-    },
-    {
-      "id": "possessives-vowel-elision",
-      "titlePl": "mon/ton/son przed samogłoską",
-      "explanationPl": "Używaj mon, ton, son przed rzeczownikami żeńskimi zaczynającymi się od samogłoski."
-    }
+    { "id": "possessive-agrees-with-noun", "titlePl": "Zgodność z rzeczownikiem", "explanationPl": "Wybór formy zależy od posiadanej rzeczy, nie od płci właściciela." },
+    { "id": "possessive-vowel-exception", "titlePl": "Samogłoska", "explanationPl": "Przed żeńskim rzeczownikiem na samogłoskę stosujemy mon/ton/son." }
   ],
   "mastery": {
     "requiredCorrectRate": 0.85,
     "requiredCheckpointRate": 0.8,
-    "requiredDifferentDays": 2
+    "requiredDifferentDays": 1
   }
 }

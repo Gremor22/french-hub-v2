@@ -1,58 +1,65 @@
 {
   "id": "futur-proche",
   "level": "A1",
-  "order": 206,
-  "status": "planned",
-  "prerequisites": ["aller"],
-  "titlePl": "Futur proche",
+  "order": 24,
+  "status": "active",
+  "prerequisites": ["subject-pronouns", "etre", "avoir", "simple-sentence", "er-verbs-present", "negation-ne-pas", "simple-questions", "indefinite-articles", "definite-articles", "partitive-articles", "contracted-forms", "noun-plurals", "feminine-adjectives", "adjective-position", "possessives", "demonstratives", "place-prepositions", "countries-cities-prepositions", "aller", "faire", "modal-verbs", "reflexive-verbs", "present-progressive"],
+  "titlePl": "Futur proche: aller + infinitif",
   "titleFr": "Le futur proche",
-  "shortDescription": "aller + infinitif i bliska przyszłość.",
-  "descriptionPl": "Czas przyszły bliski (le futur proche) wyraża czynność, która wydarzy się w najbliższym czasie lub co do której mamy pewność, że nastąpi. Tworzy się go za pomocą odmienionego czasownika aller i bezokolicznika.",
+  "shortDescription": "Bliska przyszłość: aller + bezokolicznik.",
+  "descriptionPl": "Kontrolowana konstrukcja futur proche do mówienia o bliskiej przyszłości lub zamiarze.",
   "learningGoals": [
-    "Rozumiem budowę czasu futur proche.",
-    "Potrafię odmienić czasownik aller i połączyć go z bezokolicznikiem.",
-    "Umiem tworzyć przeczenia w czasie futur proche (np. Je ne vais pas voyager)."
+    "Buduję futur proche z odmienionym aller.",
+    "Zostawiam drugi czasownik w bezokoliczniku.",
+    "Rozumiem znaczenie bliskiej przyszłości lub zamiaru."
   ],
   "lessonSteps": ["lesson"],
   "exerciseFlow": ["lesson", "recognition", "guided", "production", "checkpoint", "summary"],
   "masteryCriteria": {
-    "requiredCorrectRate": 0.85,
-    "priorityWeakTagThreshold": 3
+    "requiredCorrectRate": 0.8,
+    "priorityWeakTagThreshold": 3,
+    "maxSeriousErrors": {
+      "futur_proche_wrong_aller": 2,
+      "futur_proche_infinitive_required": 2,
+      "futur_proche_aller_subject_mismatch": 2
+    }
   },
   "lesson": {
     "sections": [
       {
-        "titlePl": "Budowa czasu futur proche",
-        "contentPl": "Konstrukcja czasu futur proche to:\n\n**[Podmiot] + [odmieniony czasownik aller] + [bezokolicznik]**\n\nPrzykłady:\n- Je vais voyager. (Będę podróżować / Zamierzam podróżować).\n- Nous allons manger. (Będziemy jeść / Zaraz zjemy)."
+        "titlePl": "Bliska przyszłość lub zamiar",
+        "contentPl": "Futur proche mówi, że coś wydarzy się niedługo albo że ktoś ma zamiar coś zrobić. Tworzymy go: podmiot + odmienione aller + bezokolicznik."
       },
       {
-        "titlePl": "Przeczenie w futur proche",
-        "contentPl": "W przeczeniu ne...pas otacza odmienioną formę czasownika aller, a bezokolicznik stoi za nimi:\n\n**[Podmiot] + ne + [aller] + pas + [bezokolicznik]**\n\nPrzykład:\n- Je ne vais pas voyager. (Nie będę podróżować / Nie zamierzam podróżować)."
+        "titlePl": "Aller pasuje do osoby",
+        "contentPl": "Odmieniamy aller: je vais, tu vas, il/elle/on va, nous allons, vous allez, ils/elles vont. Przykład: Nous allons parler français."
+      },
+      {
+        "titlePl": "Drugi czasownik jest bezokolicznikiem",
+        "contentPl": "Po aller drugi czasownik zostaje w bezokoliczniku: parler, travailler, regarder, étudier. Mówimy Je vais parler, nie Je vais parle."
+      },
+      {
+        "titlePl": "Zakres lekcji",
+        "contentPl": "Ćwiczymy tylko proste zdania twierdzące z parler, travailler, regarder i étudier. Nie ćwiczymy tu futur simple, przeczeń, pytań ani czasowników zwrotnych w futur proche."
       }
     ],
     "examples": [
-      { "fr": "Je vais travailler demain.", "pl": "Będę jutro pracować.", "notePl": "aller + travailler." },
-      { "fr": "Tu vas chanter ce soir?", "pl": "Będziesz dziś wieczorem śpiewać?", "notePl": "Pytanie o plany." },
-      { "fr": "Elle ne va pas dormir.", "pl": "Ona nie będzie spać.", "notePl": "Przeczenie wokół va." },
-      { "fr": "Ils vont faire du sport.", "pl": "Oni będą uprawiać sport.", "notePl": "vont + faire." }
+      { "fr": "Je vais parler.", "pl": "Będę mówić / zaraz powiem.", "notePl": "Aller ma formę vais." },
+      { "fr": "Tu vas travailler.", "pl": "Będziesz pracować.", "notePl": "Po aller stoi bezokolicznik." },
+      { "fr": "Elle va étudier.", "pl": "Ona będzie się uczyć.", "notePl": "Étudier pozostaje bezokolicznikiem." },
+      { "fr": "Nous allons parler français.", "pl": "Będziemy mówić po francusku.", "notePl": "Aller dla nous to allons." }
     ],
     "warnings": [
-      {
-        "id": "futur-proche-negation-order",
-        "textPl": "Pamiętaj, że pas stoi przed bezokolicznikiem, a nie po nim! Poprawnie: Je ne va pas dormir (nie: Je ne va dormir pas)."
-      }
+      { "id": "futur-proche-aller", "textPl": "Nie odmieniaj aller jak regularnego czasownika: je vais, nie je va." },
+      { "id": "futur-proche-infinitive", "textPl": "Po aller używamy bezokolicznika, nie formy odmienionej." },
+      { "id": "futur-proche-scope", "textPl": "Futur simple typu je parlerai to osobny, późniejszy temat." }
     ]
   },
   "rules": [
     {
-      "id": "futur-proche-structure",
-      "titlePl": "Konstrukcja futur proche",
-      "explanationPl": "podmiot + aller (odmieniony) + bezokolicznik."
-    },
-    {
-      "id": "futur-proche-negation",
-      "titlePl": "Przeczenie w futur proche",
-      "explanationPl": "ne + aller + pas + bezokolicznik."
+      "id": "futur-proche-controlled",
+      "titlePl": "Aller + bezokolicznik",
+      "explanationPl": "Odmieniamy aller w présent, a czasownik czynności zostaje w bezokoliczniku."
     }
   ]
 }

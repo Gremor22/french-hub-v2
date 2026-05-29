@@ -1,287 +1,127 @@
 [
   {
-    "id": "feminine-adjectives-rec-001",
-    "moduleId": "feminine-adjectives",
-    "phase": "recognition",
-    "type": "multiple_choice",
-    "difficulty": 1,
-    "promptPl": "Co znaczy „une étudiante intelligente”?",
-    "instructionPl": "Wybierz poprawne tłumaczenie.",
-    "miniRulePl": "rodzaj żeński otrzymuje końcówkę -e.",
-    "targetGrammar": ["feminine-adjectives"],
-    "requires": [],
-    "options": ["inteligentna studentka", "inteligentny student", "zadowolona studentka", "inteligentne studentki"],
-    "expectedAnswer": "inteligentna studentka",
-    "acceptedAnswers": ["inteligentna studentka"],
-    "feedbackCorrectPl": "Dobrze. une étudiante intelligente = inteligentna studentka.",
-    "feedbackWrongPl": "Nie. une étudiante intelligente znaczy inteligentna studentka.",
-    "errorTags": ["adjective-meaning"],
-    "correctAnswer": "inteligentna studentka",
-    "preAttemptHintPl": "étdudiante i intelligente kończą się na -e, co wskazuje na rodzaj żeński.",
-    "postAttemptExplanationPl": "une étudiante intelligente = inteligentna studentka.",
-    "teachingNotePl": "une étudiante intelligente = inteligentna studentka.",
-    "errorFocus": ["adjective-meaning", "feminine-adjectives"]
+    "id": "fem-adj-rec-001", "moduleId": "feminine-adjectives", "phase": "recognition", "type": "multiple_choice", "difficulty": 1, "generated": false,
+    "promptPl": "Wybierz poprawne zakończenie zdania: Elle est ___. (content)", "targetGrammar": ["feminine-adjectives"], "grammarTargets": ["feminine_regular_e"], "grammarFocus": "feminine_regular_e", "errorFocus": ["adjective_feminine_missing_e"],
+    "options": ["contente", "content", "contents"], "expectedAnswer": "contente", "correctAnswer": "contente", "acceptedAnswers": ["contente"],
+    "preAttemptHintPl": "Przymiotnik musi pasować do osoby, którą opisuje.", "postAttemptExplanationPl": "Przy elle używamy formy żeńskiej: contente.", "feedbackCorrectPl": "Dobrze. Elle est contente.", "feedbackWrongPl": "Nie. Wybierz formę zgodną z elle.", "errorTags": ["adjective_feminine_missing_e"]
   },
   {
-    "id": "feminine-adjectives-rec-002",
-    "moduleId": "feminine-adjectives",
-    "phase": "recognition",
-    "type": "multiple_choice",
-    "difficulty": 1,
-    "promptPl": "Co znaczy „Elle est grande”?",
-    "instructionPl": "Wybierz poprawne tłumaczenie.",
-    "miniRulePl": "grande = wysoka / duża (rodzaj żeński).",
-    "targetGrammar": ["feminine-adjectives", "etre"],
-    "requires": [],
-    "options": ["Ona jest wysoka", "On jest wysoki", "Ona jest mała", "Ona jest zadowolona"],
-    "expectedAnswer": "Ona jest wysoka",
-    "acceptedAnswers": ["Ona jest wysoka", "jest wysoka"],
-    "feedbackCorrectPl": "Dobrze. Elle est grande = Ona jest wysoka.",
-    "feedbackWrongPl": "Nie. Elle est grande znaczy Ona jest wysoka.",
-    "errorTags": ["adjective-meaning"],
-    "correctAnswer": "Ona jest wysoka",
-    "preAttemptHintPl": "Elle oznacza 'ona', a grande to 'wysoka/duża'.",
-    "postAttemptExplanationPl": "Elle est grande = Ona jest wysoka.",
-    "teachingNotePl": "elle est grande = ona jest wysoka.",
-    "errorFocus": ["adjective-meaning", "feminine-adjectives"]
+    "id": "fem-adj-rec-002", "moduleId": "feminine-adjectives", "phase": "recognition", "type": "multiple_choice", "difficulty": 1, "generated": false,
+    "promptPl": "Wybierz poprawne zakończenie zdania: Elle est ___. (petit)", "targetGrammar": ["feminine-adjectives"], "grammarTargets": ["feminine_regular_e"], "grammarFocus": "feminine_regular_e", "errorFocus": ["adjective_feminine_missing_e"],
+    "options": ["petite", "petit", "petits"], "expectedAnswer": "petite", "correctAnswer": "petite", "acceptedAnswers": ["petite"],
+    "preAttemptHintPl": "W rodzaju żeńskim wiele przymiotników dostaje pisane końcowe -e.", "postAttemptExplanationPl": "Przy elle poprawna forma to petite.", "feedbackCorrectPl": "Dobrze. Elle est petite.", "feedbackWrongPl": "Nie. Wybierz formę zgodną z elle.", "errorTags": ["adjective_feminine_missing_e"]
   },
   {
-    "id": "feminine-adjectives-rec-003",
-    "moduleId": "feminine-adjectives",
-    "phase": "recognition",
-    "type": "multiple_choice",
-    "difficulty": 1,
-    "promptPl": "Co znaczy „une amie aimable”?",
-    "instructionPl": "Wybierz poprawne tłumaczenie.",
-    "miniRulePl": "aimable kończy się na -e w r. męskim, więc nie zmienia się w żeńskim.",
-    "targetGrammar": ["feminine-adjectives"],
-    "requires": [],
-    "options": ["sympatyczna przyjaciółka", "sympatyczny przyjaciel", "młoda przyjaciółka", "zadowolona przyjaciółka"],
-    "expectedAnswer": "sympatyczna przyjaciółka",
-    "acceptedAnswers": ["sympatyczna przyjaciółka"],
-    "feedbackCorrectPl": "Dobrze. une amie aimable = sympatyczna przyjaciółka.",
-    "feedbackWrongPl": "Nie. une amie aimable znaczy sympatyczna przyjaciółka.",
-    "errorTags": ["adjective-meaning"],
-    "correctAnswer": "sympatyczna przyjaciółka",
-    "preAttemptHintPl": "amie to 'przyjaciółka' (żeński), aimable to 'sympatyczna'.",
-    "postAttemptExplanationPl": "une amie aimable = sympatyczna przyjaciółka.",
-    "teachingNotePl": "une amie aimable = sympatyczna przyjaciółka.",
-    "errorFocus": ["adjective-meaning", "feminine-adjectives"]
+    "id": "fem-adj-rec-003", "moduleId": "feminine-adjectives", "phase": "recognition", "type": "multiple_choice", "difficulty": 1, "generated": false,
+    "promptPl": "Wybierz poprawne zakończenie zdania: Il est ___. (grand)", "targetGrammar": ["feminine-adjectives"], "grammarTargets": ["masculine_vs_feminine_adjective"], "grammarFocus": "masculine_vs_feminine_adjective", "errorFocus": ["adjective_feminine_used_for_masculine"],
+    "options": ["grand", "grande", "grandes"], "expectedAnswer": "grand", "correctAnswer": "grand", "acceptedAnswers": ["grand"],
+    "preAttemptHintPl": "Przymiotnik musi pasować do osoby, którą opisuje.", "postAttemptExplanationPl": "Przy il zachowujemy formę męską: grand.", "feedbackCorrectPl": "Dobrze. Il est grand.", "feedbackWrongPl": "Nie. Wybierz formę zgodną z il.", "errorTags": ["adjective_wrong_gender"]
   },
   {
-    "id": "feminine-adjectives-guided-001",
-    "moduleId": "feminine-adjectives",
-    "phase": "guided",
-    "type": "short_answer",
-    "difficulty": 2,
-    "promptPl": "Uzupełnij: Elle est ___ (grand).",
-    "instructionPl": "Wpisz przymiotnik grand w rodzaju żeńskim.",
-    "miniRulePl": "Do przymiotnika grand dodajemy końcówkę -e.",
-    "targetGrammar": ["feminine-adjectives"],
-    "grammarTargets": ["elle est grande"],
-    "glossItems": [
-      {
-        "surface": "Elle est",
-        "lexiconId": "etre",
-        "translationPl": "Ona jest",
-        "notePl": "Forma czasownika être."
-      }
-    ],
-    "requires": [],
-    "options": [],
-    "expectedAnswer": "grande",
-    "acceptedAnswers": ["grande"],
-    "feedbackCorrectPl": "Dobrze. Elle est grande.",
-    "feedbackWrongPl": "Nie. Rodzaj żeński od grand to 'grande'.",
-    "errorTags": ["wrong_feminine_ending"],
-    "correctAnswer": "grande",
-    "preAttemptHintPl": "Dodaj końcówkę -e do grand.",
-    "postAttemptExplanationPl": "Elle est grande = Ona jest wysoka.",
-    "teachingNotePl": "elle est grande = ona jest wysoka.",
-    "errorFocus": ["wrong_feminine_ending", "feminine-adjectives"]
+    "id": "fem-adj-rec-004", "moduleId": "feminine-adjectives", "phase": "recognition", "type": "multiple_choice", "difficulty": 1, "generated": false,
+    "promptPl": "Wybierz poprawne zakończenie zdania: Elle est ___. (calme)", "targetGrammar": ["feminine-adjectives"], "grammarTargets": ["feminine_no_change_e"], "grammarFocus": "feminine_no_change_e", "errorFocus": ["adjective_no_change_e"],
+    "options": ["calme", "calmee", "calmes"], "expectedAnswer": "calme", "correctAnswer": "calme", "acceptedAnswers": ["calme"],
+    "preAttemptHintPl": "Jeśli przymiotnik już kończy się na -e, często nie zmienia formy.", "postAttemptExplanationPl": "Calme ma tę samą formę po il i elle.", "feedbackCorrectPl": "Dobrze. Elle est calme.", "feedbackWrongPl": "Nie. Tu forma przymiotnika nie zmienia się.", "errorTags": ["adjective_no_change_e"]
   },
   {
-    "id": "feminine-adjectives-guided-002",
-    "moduleId": "feminine-adjectives",
-    "phase": "guided",
-    "type": "short_answer",
-    "difficulty": 2,
-    "promptPl": "Uzupełnij: J'ai une voiture ___ (petit).",
-    "instructionPl": "Wpisz przymiotnik petit w rodzaju żeńskim.",
-    "miniRulePl": "voiture jest rodzaju żeńskiego, więc dodajemy -e do petit.",
-    "targetGrammar": ["feminine-adjectives"],
-    "grammarTargets": ["une voiture petite"],
-    "glossItems": [
-      {
-        "surface": "une voiture",
-        "lexiconId": "car",
-        "translationPl": "samochód",
-        "notePl": "Rzeczownik r. żeńskiego."
-      }
-    ],
-    "requires": [],
-    "options": [],
-    "expectedAnswer": "petite",
-    "acceptedAnswers": ["petite"],
-    "feedbackCorrectPl": "Dobrze. J'ai une voiture petite.",
-    "feedbackWrongPl": "Nie. Rodzaj żeński od petit to 'petite'.",
-    "errorTags": ["wrong_feminine_ending"],
-    "correctAnswer": "petite",
-    "preAttemptHintPl": "Uzgadniasz z 'une voiture' (rodzaj żeński). Dodaj -e.",
-    "postAttemptExplanationPl": "J'ai une voiture petite = Mam mały samochód.",
-    "teachingNotePl": "une voiture petite = mały samochód.",
-    "errorFocus": ["wrong_feminine_ending", "feminine-adjectives"]
+    "id": "fem-adj-guided-001", "moduleId": "feminine-adjectives", "phase": "guided", "type": "short_answer", "difficulty": 2, "generated": false,
+    "promptPl": "Uzupełnij: Elle est ___ (content).", "targetGrammar": ["feminine-adjectives"], "grammarTargets": ["feminine_regular_e", "adjective_gender_agreement"], "grammarFocus": "feminine_regular_e", "errorFocus": ["adjective_feminine_missing_e"], "adjectiveMasculine": "content", "adjectiveFeminine": "contente", "subjectGender": "f",
+    "expectedAnswer": "contente", "correctAnswer": "contente", "acceptedAnswers": ["contente"],
+    "preAttemptHintPl": "W rodzaju żeńskim wiele przymiotników dostaje w pisowni końcowe -e.", "postAttemptExplanationPl": "Content zmienia się w rodzaju żeńskim na contente.", "feedbackCorrectPl": "Dobrze. Elle est contente.", "feedbackWrongPl": "Nie. Dopasuj przymiotnik do elle.", "errorTags": ["adjective_feminine_missing_e"]
   },
   {
-    "id": "feminine-adjectives-guided-003",
-    "moduleId": "feminine-adjectives",
-    "phase": "guided",
-    "type": "short_answer",
-    "difficulty": 2,
-    "promptPl": "Uzupełnij: Elle est ___ (content).",
-    "instructionPl": "Wpisz przymiotnik content w rodzaju żeńskim.",
-    "miniRulePl": "Do przymiotnika content dodajemy -e.",
-    "targetGrammar": ["feminine-adjectives"],
-    "grammarTargets": ["elle est contente"],
-    "glossItems": [
-      {
-        "surface": "Elle est",
-        "lexiconId": "etre",
-        "translationPl": "Ona jest",
-        "notePl": "Czasownik."
-      }
-    ],
-    "requires": [],
-    "options": [],
-    "expectedAnswer": "contente",
-    "acceptedAnswers": ["contente"],
-    "feedbackCorrectPl": "Dobrze. Elle est contente.",
-    "feedbackWrongPl": "Nie. Rodzaj żeński od content to 'contente'.",
-    "errorTags": ["wrong_feminine_ending"],
-    "correctAnswer": "contente",
-    "preAttemptHintPl": "Dodaj końcówkę -e.",
-    "postAttemptExplanationPl": "Elle est contente = Ona jest zadowolona.",
-    "teachingNotePl": "elle est contente = ona jest zadowolona.",
-    "errorFocus": ["wrong_feminine_ending", "feminine-adjectives"]
+    "id": "fem-adj-guided-002", "moduleId": "feminine-adjectives", "phase": "guided", "type": "short_answer", "difficulty": 2, "generated": false,
+    "promptPl": "Uzupełnij: Elle est ___ (petit).", "targetGrammar": ["feminine-adjectives"], "grammarTargets": ["feminine_regular_e", "adjective_gender_agreement"], "grammarFocus": "feminine_regular_e", "errorFocus": ["adjective_feminine_missing_e"], "adjectiveMasculine": "petit", "adjectiveFeminine": "petite", "subjectGender": "f",
+    "expectedAnswer": "petite", "correctAnswer": "petite", "acceptedAnswers": ["petite"],
+    "preAttemptHintPl": "Przymiotnik musi pasować do osoby żeńskiej.", "postAttemptExplanationPl": "Petit zmienia się w rodzaju żeńskim na petite.", "feedbackCorrectPl": "Dobrze. Elle est petite.", "feedbackWrongPl": "Nie. Dopasuj przymiotnik do elle.", "errorTags": ["adjective_feminine_missing_e"]
   },
   {
-    "id": "feminine-adjectives-prod-001",
-    "moduleId": "feminine-adjectives",
-    "phase": "production",
-    "type": "short_answer",
-    "difficulty": 3,
-    "promptPl": "Napisz po francusku: Ona jest zadowolona.",
-    "instructionPl": "Napisz całe zdanie.",
-    "miniRulePl": "Ona jest zadowolona = Elle est contente.",
-    "targetGrammar": ["feminine-adjectives"],
-    "grammarTargets": ["elle est contente"],
-    "lexicalItems": [
-      {
-        "plText": "Ona jest",
-        "lexiconId": "etre",
-        "requiredForm": "Elle est",
-        "role": "support_vocab"
-      },
-      {
-        "plText": "zadowolona",
-        "lexiconId": "content",
-        "requiredForm": "contente",
-        "role": "support_vocab"
-      }
-    ],
-    "requires": [],
-    "options": [],
-    "expectedAnswer": "Elle est contente.",
-    "acceptedAnswers": ["Elle est contente", "elle est contente", "Elle est contente.", "elle est contente."],
-    "feedbackCorrectPl": "Dobrze. Elle est contente.",
-    "feedbackWrongPl": "Nie. Poprawnie: Elle est contente.",
-    "errorTags": ["feminine-adjective-production"],
-    "correctAnswer": "Elle est contente.",
-    "preAttemptHintPl": "Użyj 'Elle est' + żeńską formę 'contente'.",
-    "postAttemptExplanationPl": "Elle est contente = Ona jest zadowolona.",
-    "teachingNotePl": "elle est contente = ona jest zadowolona.",
-    "errorFocus": ["feminine-adjective-production", "feminine-adjectives"]
+    "id": "fem-adj-guided-003", "moduleId": "feminine-adjectives", "phase": "guided", "type": "short_answer", "difficulty": 2, "generated": false,
+    "promptPl": "Uzupełnij: Elle est ___ (grand).", "targetGrammar": ["feminine-adjectives"], "grammarTargets": ["feminine_regular_e", "adjective_gender_agreement"], "grammarFocus": "feminine_regular_e", "errorFocus": ["adjective_feminine_missing_e"], "adjectiveMasculine": "grand", "adjectiveFeminine": "grande", "subjectGender": "f",
+    "expectedAnswer": "grande", "correctAnswer": "grande", "acceptedAnswers": ["grande"],
+    "preAttemptHintPl": "W rodzaju żeńskim wiele przymiotników dostaje pisane końcowe -e.", "postAttemptExplanationPl": "Grand zmienia się w rodzaju żeńskim na grande.", "feedbackCorrectPl": "Dobrze. Elle est grande.", "feedbackWrongPl": "Nie. Dopasuj przymiotnik do elle.", "errorTags": ["adjective_feminine_missing_e"]
   },
   {
-    "id": "feminine-adjectives-prod-002",
-    "moduleId": "feminine-adjectives",
-    "phase": "production",
-    "type": "short_answer",
-    "difficulty": 3,
-    "promptPl": "Napisz po francusku: Ona jest wysoka.",
-    "instructionPl": "Napisz całe zdanie.",
-    "miniRulePl": "Ona jest wysoka = Elle est grande.",
-    "targetGrammar": ["feminine-adjectives"],
-    "grammarTargets": ["elle est grande"],
-    "lexicalItems": [
-      {
-        "plText": "Ona jest",
-        "lexiconId": "etre",
-        "requiredForm": "Elle est",
-        "role": "support_vocab"
-      },
-      {
-        "plText": "wysoka",
-        "lexiconId": "adj-grand",
-        "requiredForm": "grande",
-        "role": "support_vocab"
-      }
-    ],
-    "requires": [],
-    "options": [],
-    "expectedAnswer": "Elle est grande.",
-    "acceptedAnswers": ["Elle est grande", "elle est grande", "Elle est grande.", "elle est grande."],
-    "feedbackCorrectPl": "Dobrze. Elle est grande.",
-    "feedbackWrongPl": "Nie. Poprawnie: Elle est grande.",
-    "errorTags": ["feminine-adjective-production"],
-    "correctAnswer": "Elle est grande.",
-    "preAttemptHintPl": "Użyj 'Elle est' + żeńską formę 'grande'.",
-    "postAttemptExplanationPl": "Elle est grande = Ona jest wysoka.",
-    "teachingNotePl": "elle est grande = ona jest wysoka.",
-    "errorFocus": ["feminine-adjective-production", "feminine-adjectives"]
+    "id": "fem-adj-guided-004", "moduleId": "feminine-adjectives", "phase": "guided", "type": "short_answer", "difficulty": 2, "generated": false,
+    "promptPl": "Uzupełnij: Elle est ___ (intelligent).", "targetGrammar": ["feminine-adjectives"], "grammarTargets": ["feminine_regular_e", "adjective_gender_agreement"], "grammarFocus": "feminine_regular_e", "errorFocus": ["adjective_feminine_missing_e"], "adjectiveMasculine": "intelligent", "adjectiveFeminine": "intelligente", "subjectGender": "f",
+    "expectedAnswer": "intelligente", "correctAnswer": "intelligente", "acceptedAnswers": ["intelligente"],
+    "preAttemptHintPl": "Przymiotnik musi pasować do osoby żeńskiej.", "postAttemptExplanationPl": "Intelligent zmienia się w rodzaju żeńskim na intelligente.", "feedbackCorrectPl": "Dobrze. Elle est intelligente.", "feedbackWrongPl": "Nie. Dopasuj przymiotnik do elle.", "errorTags": ["adjective_feminine_missing_e"]
   },
   {
-    "id": "feminine-adjectives-prod-003",
-    "moduleId": "feminine-adjectives",
-    "phase": "production",
-    "type": "short_answer",
-    "difficulty": 4,
-    "promptPl": "Napisz po francusku: Studentka jest inteligentna.",
-    "instructionPl": "Napisz całe zdanie.",
-    "miniRulePl": "Studentka jest inteligentna = L'étudiante est intelligente.",
-    "targetGrammar": ["feminine-adjectives"],
-    "grammarTargets": ["l'étudiante est intelligente"],
-    "lexicalItems": [
-      {
-        "plText": "Studentka",
-        "lexiconId": "student-etudiant",
-        "requiredForm": "L'étudiante",
-        "role": "support_vocab"
-      },
-      {
-        "plText": "jest",
-        "lexiconId": "etre",
-        "requiredForm": "est",
-        "role": "support_vocab"
-      },
-      {
-        "plText": "inteligentna",
-        "lexiconId": "adj-intelligent",
-        "requiredForm": "intelligente",
-        "role": "support_vocab"
-      }
-    ],
-    "requires": [],
-    "options": [],
-    "expectedAnswer": "L'étudiante est intelligente.",
-    "acceptedAnswers": ["L'étudiante est intelligente", "l'étudiante est intelligente", "L'etudiante est intelligente", "l'etudiante est intelligente", "L'étudiante est intelligente.", "l'étudiante est intelligente."],
-    "feedbackCorrectPl": "Dobrze. L'étudiante est intelligente.",
-    "feedbackWrongPl": "Nie. Poprawnie: L'étudiante est intelligente.",
-    "errorTags": ["feminine-adjective-production"],
-    "correctAnswer": "L'étudiante est intelligente.",
-    "preAttemptHintPl": "Użyj określonego 'L'étudiante' + 'est' + 'intelligente'.",
-    "postAttemptExplanationPl": "L'étudiante est intelligente = Studentka jest inteligentna.",
-    "teachingNotePl": "l'étudiante est intelligente = studentka jest inteligentna.",
-    "errorFocus": ["feminine-adjective-production", "feminine-adjectives"]
+    "id": "fem-adj-guided-005", "moduleId": "feminine-adjectives", "phase": "guided", "type": "short_answer", "difficulty": 2, "generated": false,
+    "promptPl": "Uzupełnij: Elle est ___ (calme).", "targetGrammar": ["feminine-adjectives"], "grammarTargets": ["feminine_no_change_e", "adjective_gender_agreement"], "grammarFocus": "feminine_no_change_e", "errorFocus": ["adjective_no_change_e"], "adjectiveMasculine": "calme", "adjectiveFeminine": "calme", "subjectGender": "f",
+    "expectedAnswer": "calme", "correctAnswer": "calme", "acceptedAnswers": ["calme"],
+    "preAttemptHintPl": "Jeśli przymiotnik już kończy się na -e, często nie zmienia formy.", "postAttemptExplanationPl": "Calme nie zmienia formy w rodzaju żeńskim.", "feedbackCorrectPl": "Dobrze. Elle est calme.", "feedbackWrongPl": "Nie. Tu forma pozostaje taka sama.", "errorTags": ["adjective_no_change_e"]
+  },
+  {
+    "id": "fem-adj-prod-001", "moduleId": "feminine-adjectives", "phase": "production", "type": "short_answer", "difficulty": 3, "generated": false,
+    "promptPl": "Napisz po francusku: Ona jest zadowolona.", "targetGrammar": ["feminine-adjectives"], "grammarTargets": ["feminine_regular_e", "adjective_gender_agreement"], "grammarFocus": "feminine_regular_e", "errorFocus": ["adjective_feminine_missing_e"], "adjectiveMasculine": "content", "adjectiveFeminine": "contente", "subjectGender": "f",
+    "lexicalItems": [{ "plText": "Ona jest", "lexiconId": "etre-est", "requiredForm": "Elle est", "role": "support_structure" }, { "plText": "zadowolona", "lexiconId": "content", "requiredForm": "content", "translationFr": "content", "notePl": "Dopasuj rodzaj samodzielnie.", "role": "support_vocab" }],
+    "expectedAnswer": "Elle est contente.", "correctAnswer": "Elle est contente.", "acceptedAnswers": ["Elle est contente.", "elle est contente"],
+    "preAttemptHintPl": "Dopasuj przymiotnik do osoby, którą opisujesz.", "postAttemptExplanationPl": "Przy elle poprawnie mówimy: Elle est contente.", "feedbackCorrectPl": "Dobrze. Elle est contente.", "feedbackWrongPl": "Nie. Sprawdź zgodność przymiotnika.", "errorTags": ["adjective_wrong_gender"]
+  },
+  {
+    "id": "fem-adj-prod-002", "moduleId": "feminine-adjectives", "phase": "production", "type": "short_answer", "difficulty": 3, "generated": false,
+    "promptPl": "Napisz po francusku: Ona jest mała.", "targetGrammar": ["feminine-adjectives"], "grammarTargets": ["feminine_regular_e", "adjective_gender_agreement"], "grammarFocus": "feminine_regular_e", "errorFocus": ["adjective_feminine_missing_e"], "adjectiveMasculine": "petit", "adjectiveFeminine": "petite", "subjectGender": "f",
+    "lexicalItems": [{ "plText": "Ona jest", "lexiconId": "etre-est", "requiredForm": "Elle est", "role": "support_structure" }, { "plText": "mała", "lexiconId": "adj-petit", "requiredForm": "petit", "translationFr": "petit", "notePl": "Dopasuj rodzaj samodzielnie.", "role": "support_vocab" }],
+    "expectedAnswer": "Elle est petite.", "correctAnswer": "Elle est petite.", "acceptedAnswers": ["Elle est petite.", "elle est petite"],
+    "preAttemptHintPl": "Dopasuj przymiotnik do osoby, którą opisujesz.", "postAttemptExplanationPl": "Przy elle poprawnie mówimy: Elle est petite.", "feedbackCorrectPl": "Dobrze. Elle est petite.", "feedbackWrongPl": "Nie. Sprawdź zgodność przymiotnika.", "errorTags": ["adjective_wrong_gender"]
+  },
+  {
+    "id": "fem-adj-prod-003", "moduleId": "feminine-adjectives", "phase": "production", "type": "short_answer", "difficulty": 3, "generated": false,
+    "promptPl": "Napisz po francusku: Ona jest wysoka.", "targetGrammar": ["feminine-adjectives"], "grammarTargets": ["feminine_regular_e", "adjective_gender_agreement"], "grammarFocus": "feminine_regular_e", "errorFocus": ["adjective_feminine_missing_e"], "adjectiveMasculine": "grand", "adjectiveFeminine": "grande", "subjectGender": "f",
+    "lexicalItems": [{ "plText": "Ona jest", "lexiconId": "etre-est", "requiredForm": "Elle est", "role": "support_structure" }, { "plText": "wysoka", "lexiconId": "adj-grand", "requiredForm": "grand", "translationFr": "grand", "notePl": "Dopasuj rodzaj samodzielnie.", "role": "support_vocab" }],
+    "expectedAnswer": "Elle est grande.", "correctAnswer": "Elle est grande.", "acceptedAnswers": ["Elle est grande.", "elle est grande"],
+    "preAttemptHintPl": "Dopasuj przymiotnik do osoby, którą opisujesz.", "postAttemptExplanationPl": "Przy elle poprawnie mówimy: Elle est grande.", "feedbackCorrectPl": "Dobrze. Elle est grande.", "feedbackWrongPl": "Nie. Sprawdź zgodność przymiotnika.", "errorTags": ["adjective_wrong_gender"]
+  },
+  {
+    "id": "fem-adj-prod-004", "moduleId": "feminine-adjectives", "phase": "production", "type": "short_answer", "difficulty": 3, "generated": false,
+    "promptPl": "Napisz po francusku: Ona jest spokojna.", "targetGrammar": ["feminine-adjectives"], "grammarTargets": ["feminine_no_change_e", "adjective_gender_agreement"], "grammarFocus": "feminine_no_change_e", "errorFocus": ["adjective_no_change_e"], "adjectiveMasculine": "calme", "adjectiveFeminine": "calme", "subjectGender": "f",
+    "lexicalItems": [{ "plText": "Ona jest", "lexiconId": "etre-est", "requiredForm": "Elle est", "role": "support_structure" }, { "plText": "spokojna", "lexiconId": "adj-calme", "requiredForm": "calme", "translationFr": "calme", "notePl": "Ta forma jest bezpiecznym przypadkiem bez zmiany.", "role": "support_vocab" }],
+    "expectedAnswer": "Elle est calme.", "correctAnswer": "Elle est calme.", "acceptedAnswers": ["Elle est calme.", "elle est calme"],
+    "preAttemptHintPl": "Jeśli przymiotnik już kończy się na -e, często nie zmienia formy.", "postAttemptExplanationPl": "Calme ma tę samą formę po elle: Elle est calme.", "feedbackCorrectPl": "Dobrze. Elle est calme.", "feedbackWrongPl": "Nie. Sprawdź zgodność przymiotnika.", "errorTags": ["adjective_no_change_e"]
+  },
+  {
+    "id": "fem-adj-prod-005", "moduleId": "feminine-adjectives", "phase": "guided", "type": "short_answer", "difficulty": 3, "generated": false,
+    "promptPl": "Popraw zdanie: Elle est content.", "targetGrammar": ["feminine-adjectives"], "grammarTargets": ["feminine_regular_e", "feminine_missing_e"], "grammarFocus": "feminine_regular_e", "errorFocus": ["adjective_feminine_missing_e"], "adjectiveMasculine": "content", "adjectiveFeminine": "contente", "subjectGender": "f",
+    "expectedAnswer": "Elle est contente.", "correctAnswer": "Elle est contente.", "acceptedAnswers": ["Elle est contente.", "elle est contente"],
+    "preAttemptHintPl": "Zastosuj zasadę zgodności rodzaju.", "postAttemptExplanationPl": "Przy elle forma content zmienia się na contente.", "feedbackCorrectPl": "Dobrze poprawione.", "feedbackWrongPl": "Nie. Popraw zgodność rodzaju.", "errorTags": ["adjective_feminine_missing_e"]
+  },
+  {
+    "id": "fem-adj-prod-006", "moduleId": "feminine-adjectives", "phase": "guided", "type": "short_answer", "difficulty": 3, "generated": false,
+    "promptPl": "Popraw zdanie: Il est petite.", "targetGrammar": ["feminine-adjectives"], "grammarTargets": ["masculine_vs_feminine_adjective"], "grammarFocus": "masculine_vs_feminine_adjective", "errorFocus": ["adjective_feminine_used_for_masculine"], "adjectiveMasculine": "petit", "adjectiveFeminine": "petite", "subjectGender": "m",
+    "expectedAnswer": "Il est petit.", "correctAnswer": "Il est petit.", "acceptedAnswers": ["Il est petit.", "il est petit"],
+    "preAttemptHintPl": "Zastosuj zasadę zgodności rodzaju.", "postAttemptExplanationPl": "Przy il używamy formy męskiej: petit.", "feedbackCorrectPl": "Dobrze poprawione.", "feedbackWrongPl": "Nie. Popraw zgodność rodzaju.", "errorTags": ["adjective_wrong_gender"]
+  },
+  {
+    "id": "fem-adj-check-001", "moduleId": "feminine-adjectives", "phase": "checkpoint", "type": "multiple_choice", "difficulty": 3, "generated": false,
+    "promptPl": "Wybierz poprawne zakończenie zdania: Elle est ___. (intelligent)", "targetGrammar": ["feminine-adjectives"], "grammarTargets": ["feminine_regular_e"], "grammarFocus": "feminine_regular_e", "errorFocus": ["adjective_feminine_missing_e"],
+    "options": ["intelligente", "intelligent", "intelligents"], "expectedAnswer": "intelligente", "correctAnswer": "intelligente", "acceptedAnswers": ["intelligente"],
+    "preAttemptHintPl": "Przymiotnik musi pasować do osoby żeńskiej.", "postAttemptExplanationPl": "Przy elle używamy intelligente.", "feedbackCorrectPl": "Dobrze.", "feedbackWrongPl": "Nie. Dobierz formę żeńską.", "errorTags": ["adjective_feminine_missing_e"]
+  },
+  {
+    "id": "fem-adj-check-002", "moduleId": "feminine-adjectives", "phase": "checkpoint", "type": "short_answer", "difficulty": 3, "generated": false,
+    "promptPl": "Uzupełnij: Elle est ___ (grand).", "targetGrammar": ["feminine-adjectives"], "grammarTargets": ["feminine_regular_e"], "grammarFocus": "feminine_regular_e", "errorFocus": ["adjective_feminine_missing_e"], "adjectiveMasculine": "grand", "adjectiveFeminine": "grande", "subjectGender": "f",
+    "expectedAnswer": "grande", "correctAnswer": "grande", "acceptedAnswers": ["grande"],
+    "preAttemptHintPl": "W rodzaju żeńskim wiele przymiotników dostaje pisane końcowe -e.", "postAttemptExplanationPl": "Grand zmienia się na grande.", "feedbackCorrectPl": "Dobrze.", "feedbackWrongPl": "Nie. Dobierz formę żeńską.", "errorTags": ["adjective_feminine_missing_e"]
+  },
+  {
+    "id": "fem-adj-check-003", "moduleId": "feminine-adjectives", "phase": "checkpoint", "type": "short_answer", "difficulty": 4, "generated": false,
+    "promptPl": "Napisz po francusku: Ona jest inteligentna.", "targetGrammar": ["feminine-adjectives"], "grammarTargets": ["feminine_regular_e", "adjective_gender_agreement"], "grammarFocus": "feminine_regular_e", "errorFocus": ["adjective_wrong_gender"], "adjectiveMasculine": "intelligent", "adjectiveFeminine": "intelligente", "subjectGender": "f",
+    "lexicalItems": [{ "plText": "Ona jest", "lexiconId": "etre-est", "requiredForm": "Elle est", "role": "support_structure" }, { "plText": "inteligentna", "lexiconId": "adj-intelligent", "requiredForm": "intelligent", "translationFr": "intelligent", "notePl": "Dopasuj rodzaj samodzielnie.", "role": "support_vocab" }],
+    "expectedAnswer": "Elle est intelligente.", "correctAnswer": "Elle est intelligente.", "acceptedAnswers": ["Elle est intelligente.", "elle est intelligente"],
+    "preAttemptHintPl": "Dopasuj przymiotnik do osoby, którą opisujesz.", "postAttemptExplanationPl": "Poprawnie: Elle est intelligente.", "feedbackCorrectPl": "Dobrze.", "feedbackWrongPl": "Nie. Sprawdź zgodność rodzaju.", "errorTags": ["adjective_wrong_gender"]
+  },
+  {
+    "id": "fem-adj-check-004", "moduleId": "feminine-adjectives", "phase": "checkpoint", "type": "short_answer", "difficulty": 3, "generated": false,
+    "promptPl": "Uzupełnij: Elle est ___ (calme).", "targetGrammar": ["feminine-adjectives"], "grammarTargets": ["feminine_no_change_e", "adjective_gender_agreement"], "grammarFocus": "feminine_no_change_e", "errorFocus": ["adjective_no_change_e"], "adjectiveMasculine": "calme", "adjectiveFeminine": "calme", "subjectGender": "f",
+    "expectedAnswer": "calme", "correctAnswer": "calme", "acceptedAnswers": ["calme"],
+    "preAttemptHintPl": "Jeśli przymiotnik już kończy się na -e, często nie zmienia formy.", "postAttemptExplanationPl": "Calme ma tę samą formę po il i elle.", "feedbackCorrectPl": "Dobrze. Elle est calme.", "feedbackWrongPl": "Nie. Sprawdź formę przymiotnika.", "errorTags": ["adjective_no_change_e"]
+  },
+  {
+    "id": "fem-adj-check-005", "moduleId": "feminine-adjectives", "phase": "checkpoint", "type": "short_answer", "difficulty": 4, "generated": false,
+    "promptPl": "Popraw zdanie: Elle est petit.", "targetGrammar": ["feminine-adjectives"], "grammarTargets": ["feminine_regular_e", "feminine_missing_e"], "grammarFocus": "feminine_regular_e", "errorFocus": ["adjective_feminine_missing_e"], "adjectiveMasculine": "petit", "adjectiveFeminine": "petite", "subjectGender": "f",
+    "expectedAnswer": "Elle est petite.", "correctAnswer": "Elle est petite.", "acceptedAnswers": ["Elle est petite.", "elle est petite"],
+    "preAttemptHintPl": "Zastosuj zasadę zgodności rodzaju.", "postAttemptExplanationPl": "Przy elle forma petit zmienia się na petite.", "feedbackCorrectPl": "Dobrze poprawione.", "feedbackWrongPl": "Nie. Popraw zgodność rodzaju.", "errorTags": ["adjective_feminine_missing_e"]
   }
 ]

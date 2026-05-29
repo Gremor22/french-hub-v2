@@ -1,67 +1,113 @@
 {
   "id": "imperatif",
   "level": "A1",
-  "order": 208,
-  "status": "planned",
-  "prerequisites": ["subject-pronouns", "er-verbs-present", "etre", "avoir"],
-  "titlePl": "Impératif",
+  "order": 26,
+  "status": "active",
+  "prerequisites": [
+    "subject-pronouns",
+    "etre",
+    "avoir",
+    "simple-sentence",
+    "er-verbs-present",
+    "negation-ne-pas",
+    "simple-questions",
+    "indefinite-articles",
+    "definite-articles",
+    "partitive-articles",
+    "contracted-forms",
+    "noun-plurals",
+    "feminine-adjectives",
+    "adjective-position",
+    "possessives",
+    "demonstratives",
+    "place-prepositions",
+    "countries-cities-prepositions",
+    "aller",
+    "faire",
+    "modal-verbs",
+    "reflexive-verbs",
+    "present-progressive",
+    "futur-proche",
+    "passe-recent"
+  ],
+  "titlePl": "Impératif — tryb rozkazujący",
   "titleFr": "L'impératif",
-  "shortDescription": "Polecenia, rozkazy i zakazy.",
-  "descriptionPl": "Tryb rozkazujący (l'impératif) służy do wydawania poleceń, dawania rad lub wyrażania zakazów. Występuje tylko w trzech osobach i nie używa się w nim zaimków osobowych.",
+  "shortDescription": "Polecenia i prośby: parle, parlons, parlez.",
+  "descriptionPl": "Twierdzący impératif służy do poleceń, instrukcji, próśb i zachęt. W tym module ćwiczymy tylko kontrolowane formy bez zaimka osobowego.",
   "learningGoals": [
-    "Znam formy trybu rozkazującego dla tu, nous i vous.",
-    "Pamiętam o usunięciu litery -s w formie tu dla czasowników zakończonych na -er oraz czasownika aller.",
-    "Znam formy nieregularne czasowników être (sois, soyons, soyez) i avoir (aie, ayons, ayez)."
+    "Rozpoznaję, że w impératif nie używa się zaimka podmiotu.",
+    "Tworzę podstawowe formy tu, nous i vous dla czasowników -er.",
+    "Znam kontrolowane formy être, avoir, aller i faire w trybie rozkazującym."
+  ],
+  "sourceRefs": [
+    {
+      "file": "/Users/damiangronkowski/Desktop/French HUB/grammar/imperatif_fr_a1.json",
+      "sections": ["imperatif-basic-affirmative", "imperatif-er-basic", "imperatif-controlled-irregulars"]
+    }
   ],
   "lessonSteps": ["lesson"],
   "exerciseFlow": ["lesson", "recognition", "guided", "production", "checkpoint", "summary"],
   "masteryCriteria": {
-    "requiredCorrectRate": 0.85,
-    "priorityWeakTagThreshold": 3
+    "requiredCorrectRate": 0.8,
+    "maxSeriousErrors": {
+      "imperative_wrong_form": 2,
+      "imperative_subject_pronoun_used": 2,
+      "imperative_er_tu_s_not_dropped": 2,
+      "imperative_irregular_wrong_form": 2
+    }
   },
   "lesson": {
     "sections": [
       {
-        "titlePl": "Budowa trybu rozkazującego",
-        "contentPl": "Impératif ma tylko trzy formy:\n- **tu** (ty)\n- **nous** (my - zróbmy coś)\n- **vous** (wy / forma grzecznościowa)\n\nNie stosuje się zaimków podmiotu (np. Regarde! zamiast Tu regarde)."
+        "titlePl": "Do czego służy impératif?",
+        "contentPl": "Impératif to tryb rozkazujący. Używasz go do poleceń, próśb, instrukcji i zaproszeń: Parle ! Regardez le film ! Travaillons !"
       },
       {
-        "titlePl": "Zasada drop -s i czasowniki regularne",
-        "contentPl": "Dla czasowników regularnych na **-er** (oraz czasownika **aller**) usuwamy literę **-s** w formie *tu*:\n- chanter: Chante! (Śpiewaj!), Chantons! (Śpiewajmy!), Chantez! (Śpiewajcie!)\n- aller: Va! (Idź!), Allons! (Idźmy!), Allez! (Idźcie!)\n\nDla innych czasowników (np. kończących się na -ir lub -re) końcówka zostaje bez zmian:\n- finir: Finis! (Skończ!), Finissons! (Skończmy!), Finissez! (Skończcie!)"
+        "titlePl": "Bez zaimka osobowego",
+        "contentPl": "W impératif zwykle nie mówimy tu, nous ani vous przed czasownikiem. Poprawnie: Regarde ! Nie: Tu regarde !"
       },
       {
-        "titlePl": "Formy nieregularne",
-        "contentPl": "- **être**: Sois! (Bądź!), Soyons! (Bądźmy!), Soyez! (Bądźcie!)\n- **avoir**: Aie! (Miej!), Ayons! (Miejmy!), Ayez! (Miejcie!)"
+        "titlePl": "Czasowniki -er",
+        "contentPl": "Dla regularnych czasowników -er forma tu zwykle traci końcowe -s: tu parles → parle, tu regardes → regarde, tu travailles → travaille. Formy nous i vous są jak w présent, ale bez zaimka: parlons, parlez."
+      },
+      {
+        "titlePl": "Kontrolowane nieregularne formy",
+        "contentPl": "être: sois, soyons, soyez. avoir: aie, ayons, ayez. aller: va, allons, allez. faire: fais, faisons, faites."
+      },
+      {
+        "titlePl": "Czego tu nie ćwiczymy",
+        "contentPl": "Ten moduł nie uczy przeczącego impératif, zaimków dopełnienia, czasowników zwrotnych w rozkazie ani y/en."
       }
     ],
     "examples": [
-      { "fr": "Mange tes devoirs!", "pl": "Zjedz swoje zadania domowe!", "notePl": "Drop -s w mange." },
-      { "fr": "Finissons le travail.", "pl": "Skończmy pracę.", "notePl": "Forma dla nous." },
-      { "fr": "N'oubliez pas!", "pl": "Nie zapominajcie! / Proszę nie zapomnieć!", "notePl": "Przeczenie w trybie rozkazującym." },
-      { "fr": "Sois calme!", "pl": "Bądź spokojny!", "notePl": "Nieregularny czasownik être." }
+      { "fr": "Parle français !", "pl": "Mów po francusku!", "notePl": "tu bez końcowego -s" },
+      { "fr": "Regardez le film !", "pl": "Oglądajcie film! / Proszę obejrzeć film!", "notePl": "forma vous bez zaimka" },
+      { "fr": "Va à la maison !", "pl": "Idź do domu!", "notePl": "aller: va" },
+      { "fr": "Fais un exercice !", "pl": "Zrób ćwiczenie!", "notePl": "faire: fais" },
+      { "fr": "Soyez calme !", "pl": "Bądźcie spokojni! / Proszę być spokojnym.", "notePl": "être: soyez" }
     ],
     "warnings": [
       {
-        "id": "imperatif-drop-s",
-        "textPl": "Nie pisz „Vas-y” z -s w standardowym rozkazie „Va!” (Idź!). Litera -s w formie tu odpada dla aller i wszystkich czasowników na -er."
+        "id": "imperatif-common-errors",
+        "textPl": "Typowe błędy: tu parle, parles, vas à la maison, faisez, vous faites, fais exercice."
       }
     ]
   },
   "rules": [
     {
-      "id": "imperatif-forms",
-      "titlePl": "Trzy formy rozkazujące",
-      "explanationPl": "Użycie form tu, nous, vous bez zaimka osobowego."
+      "id": "imperatif-no-subject-pronoun",
+      "titlePl": "Bez zaimka",
+      "explanationPl": "W twierdzącym impératif pomijamy zaimek osobowy."
     },
     {
-      "id": "imperatif-drop-s-rule",
-      "titlePl": "Usuwanie końcowego -s",
-      "explanationPl": "Usunięcie -s w formie tu dla czasowników -er i aller."
+      "id": "imperatif-er-tu-drop-s",
+      "titlePl": "Tu w -er bez -s",
+      "explanationPl": "W regularnych czasownikach -er forma tu zwykle traci końcowe -s."
     },
     {
-      "id": "imperatif-irregulars",
-      "titlePl": "Nieregularny impératif",
-      "explanationPl": "sois/soyons/soyez (être) oraz aie/ayons/ayez (avoir)."
+      "id": "imperatif-controlled-irregulars",
+      "titlePl": "Formy nieregularne",
+      "explanationPl": "Kontrolowane formy: sois/soyons/soyez, aie/ayons/ayez, va/allons/allez, fais/faisons/faites."
     }
   ]
 }

@@ -1172,6 +1172,1765 @@ function diagnoseContractedForms(exercise, userAnswer, normalizedAnswer) {
   );
 }
 
+const REGULAR_PLURAL_NOUNS = {
+  "cafés": "café",
+  "livres": "livre",
+  "voitures": "voiture",
+  "maisons": "maison",
+  "écoles": "école",
+  "films": "film",
+  "étudiants": "étudiant",
+  "étudiantes": "étudiante"
+};
+
+function pluralErrorResult(exercise, userAnswer, normalizedAnswer, errorTags, explanationPl, wrongFragment, correctFragment) {
+  return result({
+    status: "wrong",
+    finalStatus: "wrong",
+    grammarStatus: "wrong",
+    ...lexicalDecorations(exercise, userAnswer),
+    score: 0,
+    messagePl: explanationPl,
+    explanationPl,
+    correction: exercise.expectedAnswer,
+    errorTags,
+    errorTag: errorTags[0],
+    structuredDiagnosis: buildDiagnosis(exercise, userAnswer, {
+      errorType: errorTags[0],
+      targetGrammar: "noun-plurals",
+      wrongFragment,
+      correctFragment,
+      shortRulePl: explanationPl,
+      allowedExplanationPl: explanationPl,
+      examples: [exercise.expectedAnswer]
+    }),
+    debug: {
+      normalizedAnswer,
+      expectedNormalized: normalizeAnswer(exercise.expectedAnswer),
+      matchedRule: "noun-plurals",
+      matchedError: errorTags[0]
+    }
+  });
+}
+
+function diagnoseNounPlurals(exercise, userAnswer, normalizedAnswer) {
+  if (!(exercise.targetGrammar || []).includes("noun-plurals")) return null;
+  const plural = normalizeAnswer(exercise.pluralNoun || "");
+  const singular = REGULAR_PLURAL_NOUNS[plural];
+  const expectedArticle = normalizeAnswer(exercise.pluralArticle || "");
+  if (!plural || !singular) return null;
+
+  const pluralPattern = plural.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const singularPattern = singular.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const hasPlural = new RegExp(`(?:^|\\s)${pluralPattern}(?=\\s|$)`, "u").test(normalizedAnswer) || normalizedAnswer === plural;
+  const hasSingular = new RegExp(`(?:^|\\s)${singularPattern}(?=\\s|$)`, "u").test(normalizedAnswer) || normalizedAnswer === singular;
+  const article = normalizedAnswer.match(new RegExp(`(?:^|\\s)(un|une|des|le|la|l'|les)\\s+${pluralPattern}(?=\\s|$)`, "u"))?.[1] || null;
+
+  if (hasSingular && !hasPlural) {
+    return pluralErrorResult(
+      exercise,
+      userAnswer,
+      normalizedAnswer,
+      ["plural_missing_s"],
+      `W regularnej liczbie mnogiej dodajemy -s: ${singular} → ${plural}.`,
+      singular,
+      plural
+    );
+  }
+  if (hasPlural && article && expectedArticle && article !== expectedArticle) {
+    const mismatch = ["un", "une", "le", "la", "l'"].includes(article);
+    return pluralErrorResult(
+      exercise,
+      userAnswer,
+      normalizedAnswer,
+      mismatch
+        ? ["plural_article_number_mismatch", "plural_singular_article_with_plural"]
+        : ["plural_wrong_article", "plural_des_vs_les_basic"],
+      `Rzeczownik „${plural}” jest w liczbie mnogiej; w tym zdaniu użyj „${expectedArticle}”, nie „${article}”.`,
+      article,
+      expectedArticle
+    );
+  }
+  return null;
+}
+
+const CONTROLLED_ADJECTIVE_GENDER_FORMS = {
+  "content": { masculine: "content", feminine: "contente", changes: true },
+  "petit": { masculine: "petit", feminine: "petite", changes: true },
+  "grand": { masculine: "grand", feminine: "grande", changes: true },
+  "intelligent": { masculine: "intelligent", feminine: "intelligente", changes: true },
+  "amusant": { masculine: "amusant", feminine: "amusante", changes: true },
+  "calme": { masculine: "calme", feminine: "calme", changes: false },
+  "jeune": { masculine: "jeune", feminine: "jeune", changes: false }
+};
+
+function adjectiveGenderErrorResult(exercise, userAnswer, normalizedAnswer, errorTags, explanationPl, wrongFragment, correctFragment) {
+  return result({
+    status: "wrong",
+    finalStatus: "wrong",
+    grammarStatus: "wrong",
+    ...lexicalDecorations(exercise, userAnswer),
+    score: 0,
+    messagePl: explanationPl,
+    explanationPl,
+    correction: exercise.expectedAnswer,
+    errorTags,
+    errorTag: errorTags[0],
+    structuredDiagnosis: buildDiagnosis(exercise, userAnswer, {
+      errorType: errorTags[0],
+      targetGrammar: "feminine-adjectives",
+      wrongFragment,
+      correctFragment,
+      shortRulePl: explanationPl,
+      allowedExplanationPl: explanationPl,
+      examples: [exercise.expectedAnswer]
+    }),
+    debug: {
+      normalizedAnswer,
+      expectedNormalized: normalizeAnswer(exercise.expectedAnswer),
+      matchedRule: "feminine-adjectives",
+      matchedError: errorTags[0]
+    }
+  });
+}
+
+function diagnoseFeminineAdjectives(exercise, userAnswer, normalizedAnswer) {
+  if (!(exercise.targetGrammar || []).includes("feminine-adjectives")) return null;
+  const masculine = normalizeAnswer(exercise.adjectiveMasculine || "");
+  const form = CONTROLLED_ADJECTIVE_GENDER_FORMS[masculine];
+  if (!form || !form.changes) return null;
+  const expectedForm = exercise.subjectGender === "m" ? form.masculine : form.feminine;
+  const wrongForm = exercise.subjectGender === "m" ? form.feminine : form.masculine;
+  const wrongPattern = wrongForm.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  if (!new RegExp(`(?:^|\\s)${wrongPattern}(?=\\s|$)`, "u").test(normalizedAnswer) && normalizedAnswer !== wrongForm) return null;
+
+  if (exercise.subjectGender === "f") {
+    return adjectiveGenderErrorResult(
+      exercise,
+      userAnswer,
+      normalizedAnswer,
+      ["adjective_feminine_missing_e", "adjective_masculine_used_for_feminine", "adjective_wrong_gender"],
+      `Przy elle używamy formy żeńskiej przymiotnika: ${expectedForm}.`,
+      wrongForm,
+      expectedForm
+    );
+  }
+  return adjectiveGenderErrorResult(
+    exercise,
+    userAnswer,
+    normalizedAnswer,
+    ["adjective_wrong_gender", "adjective_feminine_used_for_masculine"],
+    `Przy il używamy formy męskiej przymiotnika: ${expectedForm}.`,
+    wrongForm,
+    expectedForm
+  );
+}
+
+const CONTROLLED_ADJECTIVE_POSITION_ERRORS = {
+  "une rouge voiture": {
+    correct: "une voiture rouge",
+    tag: "adjective_position_after_noun_expected",
+    rulePl: "Kolor rouge stoi po rzeczowniku: une voiture rouge."
+  },
+  "un intéressant livre": {
+    correct: "un livre intéressant",
+    tag: "adjective_position_after_noun_expected",
+    rulePl: "W tym opisie intéressant stoi po rzeczowniku: un livre intéressant."
+  },
+  "une calme maison": {
+    correct: "une maison calme",
+    tag: "adjective_position_after_noun_expected",
+    rulePl: "W tym kontrolowanym wzorcu calme stoi po rzeczowniku: une maison calme."
+  },
+  "une voiture petite": {
+    correct: "une petite voiture",
+    tag: "adjective_position_before_noun_expected",
+    rulePl: "Częsty krótki przymiotnik petite stoi przed rzeczownikiem: une petite voiture."
+  },
+  "un livre petit": {
+    correct: "un petit livre",
+    tag: "adjective_position_before_noun_expected",
+    rulePl: "Częsty krótki przymiotnik petit stoi przed rzeczownikiem: un petit livre."
+  },
+  "une petit voiture": {
+    correct: "une petite voiture",
+    tag: "adjective_position_wrong_agreement",
+    rulePl: "Przy rzeczowniku żeńskim voiture używamy petite: une petite voiture."
+  },
+  "un petite livre": {
+    correct: "un petit livre",
+    tag: "adjective_position_wrong_agreement",
+    rulePl: "Przy rzeczowniku męskim livre używamy petit: un petit livre."
+  },
+  "j'ai une voiture petite": {
+    correct: "j'ai une petite voiture",
+    tag: "adjective_position_before_noun_expected",
+    rulePl: "W zdaniu zachowujemy szyk: J'ai une petite voiture."
+  },
+  "c'est une rouge voiture": {
+    correct: "c'est une voiture rouge",
+    tag: "adjective_position_after_noun_expected",
+    rulePl: "Kolor rouge stoi po rzeczowniku: C'est une voiture rouge."
+  }
+};
+
+function diagnoseAdjectivePosition(exercise, userAnswer, normalizedAnswer) {
+  if (!(exercise.targetGrammar || []).includes("adjective-position")) return null;
+  const controlledError = CONTROLLED_ADJECTIVE_POSITION_ERRORS[normalizedAnswer];
+  if (!controlledError || normalizeAnswer(exercise.expectedAnswer) !== controlledError.correct) return null;
+  const errorTags = controlledError.tag === "adjective_position_wrong_agreement"
+    ? ["adjective_position_wrong_agreement"]
+    : [controlledError.tag, "adjective_position_wrong_order"];
+  return result({
+    status: "wrong",
+    finalStatus: "wrong",
+    grammarStatus: "wrong",
+    ...lexicalDecorations(exercise, userAnswer),
+    score: 0,
+    messagePl: controlledError.rulePl,
+    explanationPl: controlledError.rulePl,
+    correction: exercise.expectedAnswer,
+    errorTags,
+    errorTag: errorTags[0],
+    structuredDiagnosis: buildDiagnosis(exercise, userAnswer, {
+      errorType: errorTags[0],
+      targetGrammar: "adjective-position",
+      wrongFragment: userAnswer,
+      correctFragment: exercise.expectedAnswer,
+      shortRulePl: controlledError.rulePl,
+      allowedExplanationPl: controlledError.rulePl,
+      examples: [exercise.expectedAnswer]
+    }),
+    debug: {
+      normalizedAnswer,
+      expectedNormalized: normalizeAnswer(exercise.expectedAnswer),
+      matchedRule: "adjective-position",
+      matchedError: errorTags[0]
+    }
+  });
+}
+
+const POSSESSIVE_NOUNS = {
+  "livre": { gender: "m", number: "singular", vowelStart: false },
+  "livres": { gender: "m", number: "plural", vowelStart: false },
+  "café": { gender: "m", number: "singular", vowelStart: false },
+  "cafés": { gender: "m", number: "plural", vowelStart: false },
+  "film": { gender: "m", number: "singular", vowelStart: false },
+  "films": { gender: "m", number: "plural", vowelStart: false },
+  "voiture": { gender: "f", number: "singular", vowelStart: false },
+  "voitures": { gender: "f", number: "plural", vowelStart: false },
+  "maison": { gender: "f", number: "singular", vowelStart: false },
+  "maisons": { gender: "f", number: "plural", vowelStart: false },
+  "école": { gender: "f", number: "singular", vowelStart: true },
+  "écoles": { gender: "f", number: "plural", vowelStart: false }
+};
+
+const POSSESSIVE_FORMS = {
+  je: { m: "mon", f: "ma", plural: "mes", vowel: "mon" },
+  tu: { m: "ton", f: "ta", plural: "tes", vowel: "ton" },
+  il: { m: "son", f: "sa", plural: "ses", vowel: "son" },
+  elle: { m: "son", f: "sa", plural: "ses", vowel: "son" },
+  nous: { m: "notre", f: "notre", plural: "nos", vowel: "notre" },
+  vous: { m: "votre", f: "votre", plural: "vos", vowel: "votre" },
+  ils: { m: "leur", f: "leur", plural: "leurs", vowel: "leur" },
+  elles: { m: "leur", f: "leur", plural: "leurs", vowel: "leur" }
+};
+
+function expectedPossessiveFor(owner, noun) {
+  const forms = POSSESSIVE_FORMS[owner];
+  if (!forms || !noun) return null;
+  if (noun.number === "plural") return forms.plural;
+  if (noun.vowelStart && ["je", "tu", "il", "elle"].includes(owner)) return forms.vowel;
+  return forms[noun.gender];
+}
+
+function possessiveErrorResult(exercise, userAnswer, normalizedAnswer, errorTags, explanationPl, wrongForm, correctForm) {
+  return result({
+    status: "wrong",
+    finalStatus: "wrong",
+    grammarStatus: "wrong",
+    ...lexicalDecorations(exercise, userAnswer),
+    score: 0,
+    messagePl: explanationPl,
+    explanationPl,
+    correction: exercise.expectedAnswer,
+    errorTags,
+    errorTag: errorTags[0],
+    structuredDiagnosis: buildDiagnosis(exercise, userAnswer, {
+      errorType: errorTags[0],
+      targetGrammar: "possessives",
+      wrongFragment: wrongForm,
+      correctFragment: correctForm,
+      shortRulePl: explanationPl,
+      allowedExplanationPl: explanationPl,
+      examples: [exercise.expectedAnswer]
+    }),
+    debug: {
+      normalizedAnswer,
+      expectedNormalized: normalizeAnswer(exercise.expectedAnswer),
+      matchedRule: "possessives",
+      matchedError: errorTags[0]
+    }
+  });
+}
+
+function diagnosePossessives(exercise, userAnswer, normalizedAnswer) {
+  if (!(exercise.targetGrammar || []).includes("possessives")) return null;
+  const owner = normalizeAnswer(exercise.possessiveOwner || "");
+  const nounKey = normalizeAnswer(exercise.possessiveNoun || "");
+  const noun = POSSESSIVE_NOUNS[nounKey];
+  const correctForm = expectedPossessiveFor(owner, noun);
+  if (!noun || !correctForm) return null;
+
+  const possessiveForms = "(mon|ma|mes|ton|ta|tes|son|sa|ses|notre|nos|votre|vos|leur|leurs)";
+  const nounPattern = nounKey.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const usedForm = /^(mon|ma|mes|ton|ta|tes|son|sa|ses|notre|nos|votre|vos|leur|leurs)$/u.test(normalizedAnswer)
+    ? normalizedAnswer
+    : normalizedAnswer.match(new RegExp(`(?:^|\\s)${possessiveForms}\\s+${nounPattern}(?=\\s|$)`, "u"))?.[1] || null;
+  if (!usedForm && new RegExp(`(?:^|\\s)${nounPattern}(?=\\s|$)`, "u").test(normalizedAnswer)) {
+    return possessiveErrorResult(
+      exercise, userAnswer, normalizedAnswer, ["possessive_missing"],
+      `Przed rzeczownikiem „${nounKey}” potrzebna jest forma dzierżawcza.`, "", correctForm
+    );
+  }
+  if (!usedForm || usedForm === correctForm) return null;
+
+  if (noun.vowelStart && ["ma", "ta", "sa"].includes(usedForm)) {
+    return possessiveErrorResult(
+      exercise, userAnswer, normalizedAnswer, ["possessive_vowel_exception", "possessive_form_mismatch"],
+      `Przed żeńskim rzeczownikiem zaczynającym się od samogłoski użyj „${correctForm}”, nie „${usedForm}”.`,
+      usedForm, correctForm
+    );
+  }
+  const pluralForms = new Set(["mes", "tes", "ses", "nos", "vos", "leurs"]);
+  if (noun.number === "plural" || pluralForms.has(usedForm)) {
+    const tag = noun.number === "plural" ? "possessive_plural_required" : "possessive_singular_required";
+    return possessiveErrorResult(
+      exercise, userAnswer, normalizedAnswer, ["possessive_wrong_number", tag],
+      `Forma dzierżawcza musi zgadzać się z liczbą rzeczownika „${nounKey}”: użyj „${correctForm}”, nie „${usedForm}”.`,
+      usedForm, correctForm
+    );
+  }
+  return possessiveErrorResult(
+    exercise, userAnswer, normalizedAnswer, ["possessive_wrong_gender", "possessive_form_mismatch"],
+    `Forma dzierżawcza musi zgadzać się z rzeczownikiem „${nounKey}”: użyj „${correctForm}”, nie „${usedForm}”.`,
+    usedForm, correctForm
+  );
+}
+
+const DEMONSTRATIVE_NOUNS = {
+  "livre": { gender: "m", number: "singular", vowelStart: false },
+  "livres": { gender: "m", number: "plural", vowelStart: false },
+  "café": { gender: "m", number: "singular", vowelStart: false },
+  "cafés": { gender: "m", number: "plural", vowelStart: false },
+  "film": { gender: "m", number: "singular", vowelStart: false },
+  "films": { gender: "m", number: "plural", vowelStart: false },
+  "étudiant": { gender: "m", number: "singular", vowelStart: true },
+  "étudiants": { gender: "m", number: "plural", vowelStart: false },
+  "hôtel": { gender: "m", number: "singular", vowelStart: true },
+  "voiture": { gender: "f", number: "singular", vowelStart: false },
+  "voitures": { gender: "f", number: "plural", vowelStart: false },
+  "maison": { gender: "f", number: "singular", vowelStart: false },
+  "maisons": { gender: "f", number: "plural", vowelStart: false },
+  "école": { gender: "f", number: "singular", vowelStart: true },
+  "écoles": { gender: "f", number: "plural", vowelStart: false }
+};
+
+function expectedDemonstrativeFor(noun) {
+  if (!noun) return null;
+  if (noun.number === "plural") return "ces";
+  if (noun.gender === "f") return "cette";
+  return noun.vowelStart ? "cet" : "ce";
+}
+
+function demonstrativeErrorResult(exercise, userAnswer, normalizedAnswer, errorTags, explanationPl, wrongForm, correctForm) {
+  return result({
+    status: "wrong",
+    finalStatus: "wrong",
+    grammarStatus: "wrong",
+    ...lexicalDecorations(exercise, userAnswer),
+    score: 0,
+    messagePl: explanationPl,
+    explanationPl,
+    correction: exercise.expectedAnswer,
+    errorTags,
+    errorTag: errorTags[0],
+    structuredDiagnosis: buildDiagnosis(exercise, userAnswer, {
+      errorType: errorTags[0],
+      targetGrammar: "demonstratives",
+      wrongFragment: wrongForm,
+      correctFragment: correctForm,
+      shortRulePl: explanationPl,
+      allowedExplanationPl: explanationPl,
+      examples: [exercise.expectedAnswer]
+    }),
+    debug: {
+      normalizedAnswer,
+      expectedNormalized: normalizeAnswer(exercise.expectedAnswer),
+      matchedRule: "demonstratives",
+      matchedError: errorTags[0]
+    }
+  });
+}
+
+function diagnoseDemonstratives(exercise, userAnswer, normalizedAnswer) {
+  if (!(exercise.targetGrammar || []).includes("demonstratives")) return null;
+  const nounKey = normalizeAnswer(exercise.demonstrativeNoun || "");
+  const noun = DEMONSTRATIVE_NOUNS[nounKey];
+  const correctForm = expectedDemonstrativeFor(noun);
+  if (!noun || !correctForm) return null;
+
+  const forms = "(ce|cet|cette|ces)";
+  const nounPattern = nounKey.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const usedForm = /^(ce|cet|cette|ces)$/u.test(normalizedAnswer)
+    ? normalizedAnswer
+    : normalizedAnswer.match(new RegExp(`(?:^|\\s)${forms}\\s+${nounPattern}(?=\\s|$)`, "u"))?.[1] || null;
+  if (!usedForm && new RegExp(`(?:^|\\s)${nounPattern}(?=\\s|$)`, "u").test(normalizedAnswer)) {
+    return demonstrativeErrorResult(
+      exercise, userAnswer, normalizedAnswer, ["demonstrative_missing"],
+      `Przed rzeczownikiem „${nounKey}” potrzebna jest forma wskazująca.`, "", correctForm
+    );
+  }
+  if (!usedForm || usedForm === correctForm) return null;
+
+  if (noun.number === "plural" || usedForm === "ces") {
+    const tag = noun.number === "plural" ? "demonstrative_ces_required" : "demonstrative_plural_used_for_singular";
+    return demonstrativeErrorResult(
+      exercise, userAnswer, normalizedAnswer, ["demonstrative_wrong_number", tag],
+      `Forma wskazująca musi zgadzać się z liczbą rzeczownika „${nounKey}”: użyj „${correctForm}”, nie „${usedForm}”.`,
+      usedForm, correctForm
+    );
+  }
+  if (noun.gender === "m" && noun.vowelStart) {
+    return demonstrativeErrorResult(
+      exercise, userAnswer, normalizedAnswer, ["demonstrative_vowel_exception", "demonstrative_cet_required"],
+      `Przed męskim rzeczownikiem zaczynającym się od samogłoski lub h niemego użyj „${correctForm}”, nie „${usedForm}”.`,
+      usedForm, correctForm
+    );
+  }
+  const mismatchTag = noun.gender === "f" ? "demonstrative_ce_for_feminine" : "demonstrative_cette_for_masculine";
+  return demonstrativeErrorResult(
+    exercise, userAnswer, normalizedAnswer, ["demonstrative_wrong_gender", mismatchTag],
+    `Forma wskazująca musi zgadzać się z rodzajem rzeczownika „${nounKey}”: użyj „${correctForm}”, nie „${usedForm}”.`,
+    usedForm, correctForm
+  );
+}
+
+function placeErrorResult(exercise, userAnswer, normalizedAnswer, errorTags, explanationPl) {
+  return result({
+    status: "wrong",
+    finalStatus: "wrong",
+    grammarStatus: "wrong",
+    ...lexicalDecorations(exercise, userAnswer),
+    score: 0,
+    messagePl: explanationPl,
+    explanationPl,
+    correction: exercise.expectedAnswer,
+    errorTags,
+    errorTag: errorTags[0],
+    structuredDiagnosis: buildDiagnosis(exercise, userAnswer, {
+      errorType: errorTags[0],
+      targetGrammar: "place-prepositions",
+      wrongFragment: userAnswer,
+      correctFragment: exercise.expectedAnswer,
+      shortRulePl: explanationPl,
+      allowedExplanationPl: explanationPl,
+      examples: [exercise.expectedAnswer]
+    }),
+    debug: {
+      normalizedAnswer,
+      expectedNormalized: normalizeAnswer(exercise.expectedAnswer),
+      matchedRule: "place-prepositions",
+      matchedError: errorTags[0]
+    }
+  });
+}
+
+function diagnosePlacePrepositions(exercise, userAnswer, normalizedAnswer) {
+  if (!(exercise.targetGrammar || []).includes("place-prepositions")) return null;
+  const expected = normalizeAnswer(exercise.expectedAnswer);
+
+  if (expected.includes("sur") && (normalizedAnswer === "sous" || normalizedAnswer.includes("sous la table"))) {
+    return placeErrorResult(exercise, userAnswer, normalizedAnswer, ["place_preposition_wrong_choice", "place_sur_sous_confusion"], "Sur oznacza położenie na powierzchni, a sous pod nią.");
+  }
+  if (expected.includes("sous") && (normalizedAnswer === "sur" || normalizedAnswer.includes("sur la table"))) {
+    return placeErrorResult(exercise, userAnswer, normalizedAnswer, ["place_preposition_wrong_choice", "place_sur_sous_confusion"], "Sous oznacza położenie pod obiektem, a sur na nim.");
+  }
+  if (expected.includes("devant") && (normalizedAnswer === "derrière" || normalizedAnswer.includes("derrière la maison"))) {
+    return placeErrorResult(exercise, userAnswer, normalizedAnswer, ["place_preposition_wrong_choice", "place_devant_derriere_confusion"], "Devant oznacza „przed”, a derrière „za”.");
+  }
+  if (expected.includes("derrière") && (normalizedAnswer === "devant" || normalizedAnswer.includes("devant la maison"))) {
+    return placeErrorResult(exercise, userAnswer, normalizedAnswer, ["place_preposition_wrong_choice", "place_devant_derriere_confusion"], "Derrière oznacza „za”, a devant „przed”.");
+  }
+  if (expected.includes("à côté de l'école") && normalizedAnswer.includes("à côté de école")) {
+    return placeErrorResult(exercise, userAnswer, normalizedAnswer, ["place_expression_wrong_de_elision", "place_a_cote_de_error"], "Przed école zapisujemy l’: à côté de l’école.");
+  }
+  if (expected.includes("à côté de l'école") && (normalizedAnswer.includes("à côté l'école") || normalizedAnswer === "à côté")) {
+    return placeErrorResult(exercise, userAnswer, normalizedAnswer, ["place_expression_missing_de", "place_a_cote_de_error"], "Wyrażenie à côté de wymaga członu de.");
+  }
+  if (expected.includes("près de") && (normalizedAnswer === "près" || normalizedAnswer.includes("près la gare"))) {
+    return placeErrorResult(exercise, userAnswer, normalizedAnswer, ["place_expression_missing_de", "place_pres_de_error"], "Wyrażenie près de wymaga członu de.");
+  }
+  if (expected.includes("loin de") && (normalizedAnswer === "loin" || normalizedAnswer.includes("loin la maison"))) {
+    return placeErrorResult(exercise, userAnswer, normalizedAnswer, ["place_expression_missing_de", "place_loin_de_error"], "Wyrażenie loin de wymaga członu de.");
+  }
+  if (expected.includes("chez moi") && normalizedAnswer.includes("chez maison")) {
+    return placeErrorResult(exercise, userAnswer, normalizedAnswer, ["place_preposition_wrong_choice", "place_chez_error"], "W kontrolowanym zwrocie mówimy chez moi: „u siebie”.");
+  }
+  if (expected.includes("est sur la table") && normalizedAnswer.includes("le livre sur la table") && !normalizedAnswer.includes("est")) {
+    return placeErrorResult(exercise, userAnswer, normalizedAnswer, ["place_sentence_missing_etre"], "Zdanie o położeniu potrzebuje odmienionego être: Le livre est sur la table.");
+  }
+  if (expected.includes("à la maison") && normalizedAnswer.includes("dans la maison")) {
+    return placeErrorResult(exercise, userAnswer, normalizedAnswer, ["place_preposition_wrong_choice"], "W tym ustalonym zwrocie używamy à la maison.");
+  }
+  return null;
+}
+
+function countryCityErrorResult(exercise, userAnswer, normalizedAnswer, errorTags, explanationPl) {
+  return result({
+    status: "wrong",
+    finalStatus: "wrong",
+    grammarStatus: "wrong",
+    ...lexicalDecorations(exercise, userAnswer),
+    score: 0,
+    messagePl: explanationPl,
+    explanationPl,
+    correction: exercise.expectedAnswer,
+    errorTags,
+    errorTag: errorTags[0],
+    structuredDiagnosis: buildDiagnosis(exercise, userAnswer, {
+      errorType: errorTags[0],
+      targetGrammar: "countries-cities-prepositions",
+      wrongFragment: userAnswer,
+      correctFragment: exercise.expectedAnswer,
+      shortRulePl: explanationPl,
+      allowedExplanationPl: explanationPl,
+      examples: [exercise.expectedAnswer]
+    }),
+    debug: {
+      normalizedAnswer,
+      expectedNormalized: normalizeAnswer(exercise.expectedAnswer),
+      matchedRule: "countries-cities-prepositions",
+      matchedError: errorTags[0]
+    }
+  });
+}
+
+function diagnoseCountriesCitiesPrepositions(exercise, userAnswer, normalizedAnswer) {
+  if (!(exercise.targetGrammar || []).includes("countries-cities-prepositions")) return null;
+  const categoryRules = {
+    city: {
+      expected: "à",
+      tag: "city_preposition_a_required",
+      explanation: "Przed miastem w tym kontrolowanym zakresie używamy à."
+    },
+    feminine_country: {
+      expected: "en",
+      tag: "feminine_country_en_required",
+      explanation: "Przed krajem żeńskim z kontrolowanej listy używamy en."
+    },
+    masculine_country: {
+      expected: "au",
+      tag: "masculine_country_au_required",
+      explanation: "Przed krajem męskim z kontrolowanej listy używamy au."
+    },
+    plural_country: {
+      expected: "aux",
+      tag: "plural_country_aux_required",
+      explanation: "Przed nazwą kraju w liczbie mnogiej używamy aux."
+    }
+  };
+  const rule = categoryRules[exercise.countryCityCategory];
+  const place = normalizeAnswer(exercise.countryCityPlace || "");
+  if (!rule || !place) return null;
+  const forms = ["à", "en", "au", "aux"];
+  const usedForm = forms.find((form) => normalizedAnswer === form || normalizedAnswer.includes(`${form} ${place}`));
+  if (usedForm && usedForm !== rule.expected) {
+    return countryCityErrorResult(
+      exercise,
+      userAnswer,
+      normalizedAnswer,
+      ["country_city_preposition_wrong_choice", rule.tag],
+      rule.explanation
+    );
+  }
+  if (normalizedAnswer.includes(place) && !usedForm) {
+    return countryCityErrorResult(
+      exercise,
+      userAnswer,
+      normalizedAnswer,
+      ["country_city_preposition_missing", rule.tag],
+      rule.explanation
+    );
+  }
+  return null;
+}
+
+function allerErrorResult(exercise, userAnswer, normalizedAnswer, errorTags, explanationPl) {
+  return result({
+    status: "wrong",
+    finalStatus: "wrong",
+    grammarStatus: "wrong",
+    ...lexicalDecorations(exercise, userAnswer),
+    score: 0,
+    messagePl: explanationPl,
+    explanationPl,
+    correction: exercise.expectedAnswer,
+    errorTags,
+    errorTag: errorTags[0],
+    structuredDiagnosis: buildDiagnosis(exercise, userAnswer, {
+      errorType: errorTags[0],
+      targetGrammar: "aller",
+      wrongFragment: userAnswer,
+      correctFragment: exercise.expectedAnswer,
+      shortRulePl: explanationPl,
+      allowedExplanationPl: explanationPl,
+      examples: [exercise.expectedAnswer]
+    }),
+    debug: {
+      normalizedAnswer,
+      expectedNormalized: normalizeAnswer(exercise.expectedAnswer),
+      matchedRule: "aller-present-controlled",
+      matchedError: errorTags[0]
+    }
+  });
+}
+
+function diagnoseAller(exercise, userAnswer, normalizedAnswer) {
+  if (!(exercise.targetGrammar || []).includes("aller")) return null;
+  const forms = {
+    je: { form: "vais", tag: "aller_je_vais_error" },
+    tu: { form: "vas", tag: "aller_tu_vas_error" },
+    il: { form: "va", tag: "aller_il_va_error" },
+    elle: { form: "va", tag: "aller_il_va_error" },
+    on: { form: "va", tag: "aller_il_va_error" },
+    nous: { form: "allons", tag: "aller_nous_allons_error" },
+    vous: { form: "allez", tag: "aller_vous_allez_error" },
+    ils: { form: "vont", tag: "aller_ils_vont_error" },
+    elles: { form: "vont", tag: "aller_ils_vont_error" }
+  };
+  const subject = normalizeAnswer(exercise.allerSubject || "");
+  const rule = forms[subject];
+  const knownForms = ["vais", "vas", "va", "allons", "allez", "vont"];
+  const usedForm = knownForms.find((form) =>
+    normalizedAnswer === form || new RegExp(`(?:^|\\s)${subject}\\s+${form}(?:\\s|$)`, "u").test(normalizedAnswer)
+  );
+  if (rule && usedForm && usedForm !== rule.form) {
+    return allerErrorResult(
+      exercise,
+      userAnswer,
+      normalizedAnswer,
+      ["aller_wrong_form", rule.tag],
+      `Forma aller musi pasować do osoby ${subject}: ${subject} ${rule.form}.`
+    );
+  }
+  if (/\b(?:vais|vas|va|allons|allez|vont)\s+[a-zàâçéèêëîïôùûüœ-]+er\b/u.test(normalizedAnswer)) {
+    return allerErrorResult(
+      exercise,
+      userAnswer,
+      normalizedAnswer,
+      ["aller_futur_proche_confusion"],
+      "W tej lekcji po aller podajemy miejsce, a nie bezokolicznik."
+    );
+  }
+  if (normalizeAnswer(exercise.expectedAnswer).includes("à la maison") &&
+      /\bvais\s+(?:la\s+)?maison\b/u.test(normalizedAnswer)) {
+    return allerErrorResult(
+      exercise,
+      userAnswer,
+      normalizedAnswer,
+      ["aller_missing_place_preposition"],
+      "Po aller przed tym miejscem potrzebujesz poznanej frazy miejsca: à la maison."
+    );
+  }
+  const wrongPlacePatterns = [
+    /\bau maison\b/u,
+    /(?:^|\s)à le école(?:\s|$)/u,
+    /(?:^|\s)à le cinéma(?:\s|$)/u,
+    /(?:^|\s)à les toilettes(?:\s|$)/u
+  ];
+  if (wrongPlacePatterns.some((pattern) => pattern.test(normalizedAnswer))) {
+    return allerErrorResult(
+      exercise,
+      userAnswer,
+      normalizedAnswer,
+      ["aller_wrong_place_contraction"],
+      "Forma aller jest połączona z miejscem przez wcześniej poznaną poprawną frazę."
+    );
+  }
+  return null;
+}
+
+function faireErrorResult(exercise, userAnswer, normalizedAnswer, errorTags, explanationPl) {
+  return result({
+    status: "wrong",
+    finalStatus: "wrong",
+    grammarStatus: "wrong",
+    ...lexicalDecorations(exercise, userAnswer),
+    score: 0,
+    messagePl: explanationPl,
+    explanationPl,
+    correction: exercise.expectedAnswer,
+    errorTags,
+    errorTag: errorTags[0],
+    structuredDiagnosis: buildDiagnosis(exercise, userAnswer, {
+      errorType: errorTags[0],
+      targetGrammar: "faire",
+      wrongFragment: userAnswer,
+      correctFragment: exercise.expectedAnswer,
+      shortRulePl: explanationPl,
+      allowedExplanationPl: explanationPl,
+      examples: [exercise.expectedAnswer]
+    }),
+    debug: {
+      normalizedAnswer,
+      expectedNormalized: normalizeAnswer(exercise.expectedAnswer),
+      matchedRule: "faire-present-controlled",
+      matchedError: errorTags[0]
+    }
+  });
+}
+
+function diagnoseFaire(exercise, userAnswer, normalizedAnswer) {
+  if (!(exercise.targetGrammar || []).includes("faire")) return null;
+  const forms = {
+    je: { form: "fais", tag: "faire_je_fais_error" },
+    tu: { form: "fais", tag: "faire_tu_fais_error" },
+    il: { form: "fait", tag: "faire_il_fait_error" },
+    elle: { form: "fait", tag: "faire_il_fait_error" },
+    on: { form: "fait", tag: "faire_il_fait_error" },
+    nous: { form: "faisons", tag: "faire_nous_faisons_error" },
+    vous: { form: "faites", tag: "faire_vous_faites_error" },
+    ils: { form: "font", tag: "faire_ils_font_error" },
+    elles: { form: "font", tag: "faire_ils_font_error" }
+  };
+  const subject = normalizeAnswer(exercise.faireSubject || "");
+  const rule = forms[subject];
+  const knownForms = ["fais", "fait", "faisons", "faites", "font", "faisez", "faison"];
+  const usedForm = knownForms.find((form) =>
+    normalizedAnswer === form || new RegExp(`(?:^|\\s)${subject}\\s+${form}(?:\\s|$)`, "u").test(normalizedAnswer)
+  );
+  if (rule && usedForm && usedForm !== rule.form) {
+    return faireErrorResult(
+      exercise,
+      userAnswer,
+      normalizedAnswer,
+      ["faire_wrong_form", rule.tag],
+      `Forma faire musi pasować do osoby ${subject}: ${subject} ${rule.form}.`
+    );
+  }
+  const noun = normalizeAnswer(exercise.faireObject || "");
+  const requiredArticle = normalizeAnswer(exercise.faireArticle || "");
+  if (!noun || !requiredArticle) return null;
+  const nounPattern = noun.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  if (!new RegExp(`(?:^|\\s)${nounPattern}(?=\\s|$)`, "u").test(normalizedAnswer)) return null;
+  const article = normalizedAnswer.match(new RegExp(`(?:^|\\s)(un|une|des)\\s+${nounPattern}(?=\\s|$)`, "u"))?.[1] || null;
+  if (!article) {
+    return faireErrorResult(
+      exercise,
+      userAnswer,
+      normalizedAnswer,
+      ["faire_missing_article"],
+      "W kontrolowanym zdaniu z faire przed rzeczownikiem potrzebujesz rodzajnika."
+    );
+  }
+  if (article !== requiredArticle) {
+    const tag = requiredArticle === "des" || article === "des"
+      ? "faire_wrong_article_number"
+      : "faire_wrong_article_gender";
+    return faireErrorResult(
+      exercise,
+      userAnswer,
+      normalizedAnswer,
+      [tag],
+      "Dobierz rodzajnik do rodzaju i liczby rzeczownika po faire."
+    );
+  }
+  return null;
+}
+
+function modalErrorResult(exercise, userAnswer, normalizedAnswer, errorTags, explanationPl) {
+  return result({
+    status: "wrong",
+    finalStatus: "wrong",
+    grammarStatus: "wrong",
+    ...lexicalDecorations(exercise, userAnswer),
+    score: 0,
+    messagePl: explanationPl,
+    explanationPl,
+    correction: exercise.expectedAnswer,
+    errorTags,
+    errorTag: errorTags[0],
+    structuredDiagnosis: buildDiagnosis(exercise, userAnswer, {
+      errorType: errorTags[0],
+      targetGrammar: "modal-verbs",
+      wrongFragment: userAnswer,
+      correctFragment: exercise.expectedAnswer,
+      shortRulePl: explanationPl,
+      allowedExplanationPl: explanationPl,
+      examples: [exercise.expectedAnswer]
+    }),
+    debug: {
+      normalizedAnswer,
+      expectedNormalized: normalizeAnswer(exercise.expectedAnswer),
+      matchedRule: "modal-verbs-present-controlled",
+      matchedError: errorTags[0]
+    }
+  });
+}
+
+function diagnoseModalVerbs(exercise, userAnswer, normalizedAnswer) {
+  if (!(exercise.targetGrammar || []).includes("modal-verbs")) return null;
+  const forms = {
+    pouvoir: { je: "peux", tu: "peux", il: "peut", elle: "peut", on: "peut", nous: "pouvons", vous: "pouvez", ils: "peuvent", elles: "peuvent" },
+    vouloir: { je: "veux", tu: "veux", il: "veut", elle: "veut", on: "veut", nous: "voulons", vous: "voulez", ils: "veulent", elles: "veulent" },
+    devoir: { je: "dois", tu: "dois", il: "doit", elle: "doit", on: "doit", nous: "devons", vous: "devez", ils: "doivent", elles: "doivent" }
+  };
+  const lemma = normalizeAnswer(exercise.modalLemma || "");
+  const subject = normalizeAnswer(exercise.modalSubject || "");
+  const correctForm = forms[lemma]?.[subject];
+  const lemmaTag = `${lemma}_wrong_form`;
+  const knownForms = forms[lemma] ? [...new Set(Object.values(forms[lemma]))] : [];
+  const usedForm = knownForms.find((form) =>
+    normalizedAnswer === form || new RegExp(`(?:^|\\s)${subject}\\s+${form}(?:\\s|$)`, "u").test(normalizedAnswer)
+  );
+  if (correctForm && usedForm && usedForm !== correctForm) {
+    return modalErrorResult(
+      exercise,
+      userAnswer,
+      normalizedAnswer,
+      ["modal_wrong_form", lemmaTag, "modal_subject_form_mismatch"],
+      `Forma ${lemma} musi pasować do osoby ${subject}: ${subject} ${correctForm}.`
+    );
+  }
+  const infinitive = normalizeAnswer(exercise.modalInfinitive || "");
+  if (!infinitive || !correctForm) return null;
+  const correctModalPattern = new RegExp(`(?:^|\\s)${subject}\\s+${correctForm}(?:\\s|$)`, "u");
+  if (!correctModalPattern.test(normalizedAnswer)) return null;
+  const incorrectSecondForms = {
+    parler: ["parle", "parles", "parlons", "parlez", "parlent", "parleres"],
+    travailler: ["travaille", "travailles", "travaillons", "travaillez", "travaillent"],
+    regarder: ["regarde", "regardes", "regardons", "regardez", "regardent"],
+    "étudier": ["étudie", "étudies", "étudions", "étudiez", "étudient"]
+  };
+  if ((incorrectSecondForms[infinitive] || []).some((form) =>
+    new RegExp(`(?:^|\\s)${form}(?:\\s|$)`, "u").test(normalizedAnswer)
+  )) {
+    return modalErrorResult(
+      exercise,
+      userAnswer,
+      normalizedAnswer,
+      ["modal_infinitive_required", "modal_conjugated_second_verb"],
+      `Po ${lemma} drugi czasownik pozostaje w bezokoliczniku: ${infinitive}.`
+    );
+  }
+  if (!new RegExp(`(?:^|\\s)${infinitive}(?:\\s|$)`, "u").test(normalizedAnswer)) {
+    return modalErrorResult(
+      exercise,
+      userAnswer,
+      normalizedAnswer,
+      ["modal_infinitive_required", "modal_missing_infinitive"],
+      `Po ${lemma} potrzebny jest bezokolicznik: ${infinitive}.`
+    );
+  }
+  return null;
+}
+
+function reflexiveErrorResult(exercise, userAnswer, normalizedAnswer, errorTags, explanationPl) {
+  return result({
+    status: "wrong",
+    finalStatus: "wrong",
+    grammarStatus: "wrong",
+    ...lexicalDecorations(exercise, userAnswer),
+    score: 0,
+    messagePl: explanationPl,
+    explanationPl,
+    correction: exercise.expectedAnswer,
+    errorTags,
+    errorTag: errorTags[0],
+    structuredDiagnosis: buildDiagnosis(exercise, userAnswer, {
+      errorType: errorTags[0],
+      targetGrammar: "reflexive-verbs",
+      wrongFragment: userAnswer,
+      correctFragment: exercise.expectedAnswer,
+      shortRulePl: explanationPl,
+      allowedExplanationPl: explanationPl,
+      examples: [exercise.expectedAnswer]
+    }),
+    debug: {
+      normalizedAnswer,
+      expectedNormalized: normalizeAnswer(exercise.expectedAnswer),
+      matchedRule: "reflexive-verbs-present-controlled",
+      matchedError: errorTags[0]
+    }
+  });
+}
+
+function diagnoseReflexiveVerbs(exercise, userAnswer, normalizedAnswer) {
+  if (!(exercise.targetGrammar || []).includes("reflexive-verbs")) return null;
+  const forms = {
+    laver: {
+      je: ["me", "lave"], tu: ["te", "laves"], il: ["se", "lave"], elle: ["se", "lave"], on: ["se", "lave"],
+      nous: ["nous", "lavons"], vous: ["vous", "lavez"], ils: ["se", "lavent"], elles: ["se", "lavent"]
+    },
+    lever: {
+      je: ["me", "lève"], tu: ["te", "lèves"], il: ["se", "lève"], elle: ["se", "lève"], on: ["se", "lève"],
+      nous: ["nous", "levons"], vous: ["vous", "levez"], ils: ["se", "lèvent"], elles: ["se", "lèvent"]
+    },
+    coucher: {
+      je: ["me", "couche"], tu: ["te", "couches"], il: ["se", "couche"], elle: ["se", "couche"], on: ["se", "couche"],
+      nous: ["nous", "couchons"], vous: ["vous", "couchez"], ils: ["se", "couchent"], elles: ["se", "couchent"]
+    },
+    appeler: {
+      je: ["m'", "appelle"], tu: ["t'", "appelles"], il: ["s'", "appelle"], elle: ["s'", "appelle"], on: ["s'", "appelle"],
+      nous: ["nous", "appelons"], vous: ["vous", "appelez"], ils: ["s'", "appellent"], elles: ["s'", "appellent"]
+    }
+  };
+  const verb = normalizeAnswer(exercise.reflexiveVerb || "");
+  const subject = normalizeAnswer(exercise.reflexiveSubject || "");
+  const rule = forms[verb]?.[subject];
+  if (!rule || !normalizedAnswer.startsWith(`${subject} `)) return null;
+  const [correctPronoun, correctVerb] = rule;
+  const verbTag = {
+    laver: "reflexive_laver_error",
+    lever: "reflexive_lever_error",
+    coucher: "reflexive_coucher_error",
+    appeler: "reflexive_appeler_spelling_error"
+  }[verb];
+  const afterSubject = normalizedAnswer.slice(subject.length + 1);
+
+  if (verb === "appeler" && /^(?:me|te|se)\s+appell/u.test(afterSubject)) {
+    return reflexiveErrorResult(
+      exercise,
+      userAnswer,
+      normalizedAnswer,
+      ["reflexive_elision_missing"],
+      "Przed samogłoską me, te i se skracają się do m', t' lub s'."
+    );
+  }
+
+  const candidatePronoun = afterSubject.match(/^(m'|t'|s'|me|te|se|nous|vous)(?:\s|(?=appel))/u)?.[1] || null;
+  if (!candidatePronoun) {
+    return reflexiveErrorResult(
+      exercise,
+      userAnswer,
+      normalizedAnswer,
+      ["reflexive_pronoun_missing"],
+      "Czasownik zwrotny wymaga zaimka zwrotnego przed odmienioną formą."
+    );
+  }
+  if (candidatePronoun !== correctPronoun) {
+    return reflexiveErrorResult(
+      exercise,
+      userAnswer,
+      normalizedAnswer,
+      ["reflexive_pronoun_wrong", "reflexive_subject_pronoun_mismatch"],
+      `Zaimek zwrotny musi pasować do podmiotu ${subject}.`
+    );
+  }
+
+  const afterPronoun = correctPronoun.endsWith("'")
+    ? afterSubject.slice(correctPronoun.length)
+    : afterSubject.slice(correctPronoun.length).trimStart();
+  const candidateVerb = afterPronoun.split(/\s/u)[0] || "";
+  if (candidateVerb && candidateVerb !== correctVerb) {
+    const tags = ["reflexive_wrong_verb_form", verbTag];
+    if (candidateVerb === verb || candidateVerb === `${verb}r`) tags.push("reflexive_infinitive_used");
+    return reflexiveErrorResult(
+      exercise,
+      userAnswer,
+      normalizedAnswer,
+      tags,
+      `Odmień czasownik zwrotny do podmiotu ${subject}; poprawna forma czasownika to ${correctVerb}.`
+    );
+  }
+  return null;
+}
+
+function progressiveErrorResult(exercise, userAnswer, normalizedAnswer, errorTags, explanationPl) {
+  return result({
+    status: "wrong",
+    finalStatus: "wrong",
+    grammarStatus: "wrong",
+    ...lexicalDecorations(exercise, userAnswer),
+    score: 0,
+    messagePl: explanationPl,
+    explanationPl,
+    correction: exercise.expectedAnswer,
+    errorTags,
+    errorTag: errorTags[0],
+    structuredDiagnosis: buildDiagnosis(exercise, userAnswer, {
+      errorType: errorTags[0],
+      targetGrammar: "present-progressive",
+      wrongFragment: userAnswer,
+      correctFragment: exercise.expectedAnswer,
+      shortRulePl: explanationPl,
+      allowedExplanationPl: explanationPl,
+      examples: [exercise.expectedAnswer]
+    }),
+    debug: {
+      normalizedAnswer,
+      expectedNormalized: normalizeAnswer(exercise.expectedAnswer),
+      matchedRule: "present-progressive-controlled",
+      matchedError: errorTags[0]
+    }
+  });
+}
+
+function diagnosePresentProgressive(exercise, userAnswer, normalizedAnswer) {
+  if (!(exercise.targetGrammar || []).includes("present-progressive")) return null;
+  const subject = normalizeAnswer(exercise.progressiveSubject || "");
+  const infinitive = normalizeAnswer(exercise.progressiveInfinitive || "");
+  const etreForms = {
+    je: "suis", tu: "es", il: "est", elle: "est", on: "est",
+    nous: "sommes", vous: "êtes", ils: "sont", elles: "sont"
+  };
+  const correctEtre = etreForms[subject];
+  if (!subject || !infinitive || !correctEtre || !normalizedAnswer.startsWith(`${subject} `)) return null;
+  const knownEtre = [...new Set(Object.values(etreForms))];
+  const usedEtre = knownEtre.find((form) =>
+    new RegExp(`^${subject}\\s+${form}(?:\\s|$)`, "u").test(normalizedAnswer)
+  );
+  if (usedEtre && usedEtre !== correctEtre) {
+    return progressiveErrorResult(
+      exercise,
+      userAnswer,
+      normalizedAnswer,
+      ["present_progressive_wrong_etre"],
+      `Forma être musi pasować do osoby ${subject}: ${subject} ${correctEtre}.`
+    );
+  }
+  if (!usedEtre) return null;
+  if (!new RegExp(`^${subject}\\s+${correctEtre}\\s+en\\s+train(?:\\s|$)`, "u").test(normalizedAnswer)) {
+    return progressiveErrorResult(
+      exercise,
+      userAnswer,
+      normalizedAnswer,
+      ["present_progressive_missing_en_train", "present_progressive_word_order_error"],
+      "Présent progressif wymaga stałej ramy être + en train de/d' + bezokolicznik."
+    );
+  }
+  if (infinitive === "étudier" && /\ben\s+train\s+de\s+étudier\b/u.test(normalizedAnswer)) {
+    return progressiveErrorResult(
+      exercise,
+      userAnswer,
+      normalizedAnswer,
+      ["present_progressive_de_elision_required"],
+      "Przed samogłoską de skraca się do d': en train d'étudier."
+    );
+  }
+  if (infinitive !== "étudier" && new RegExp(`\\ben\\s+train\\s+d'${infinitive}\\b`, "u").test(normalizedAnswer)) {
+    return progressiveErrorResult(
+      exercise,
+      userAnswer,
+      normalizedAnswer,
+      ["present_progressive_wrong_elision"],
+      `Przed ${infinitive} używamy pełnego de, ponieważ czasownik zaczyna się spółgłoską.`
+    );
+  }
+  const requiredJoiner = infinitive === "étudier" ? "d'" : "de ";
+  const correctFrame = `en train ${requiredJoiner}${infinitive}`;
+  if (!normalizedAnswer.includes(correctFrame)) {
+    const secondForms = {
+      parler: ["parle", "parles", "parlons", "parlez", "parlent"],
+      travailler: ["travaille", "travailles", "travaillons", "travaillez", "travaillent"],
+      regarder: ["regarde", "regardes", "regardons", "regardez", "regardent"],
+      "étudier": ["étudie", "étudies", "étudions", "étudiez", "étudient"]
+    }[infinitive] || [];
+    if (secondForms.some((form) => normalizedAnswer.includes(`en train ${requiredJoiner}${form}`))) {
+      return progressiveErrorResult(
+        exercise,
+        userAnswer,
+        normalizedAnswer,
+        ["present_progressive_infinitive_required", "present_progressive_conjugated_second_verb"],
+        `Po en train de/d' drugi czasownik pozostaje w bezokoliczniku: ${infinitive}.`
+      );
+    }
+    if (normalizedAnswer.includes(`en train ${infinitive}`)) {
+      return progressiveErrorResult(
+        exercise,
+        userAnswer,
+        normalizedAnswer,
+        ["present_progressive_missing_de"],
+        "Po en train potrzebujesz de albo d' przed bezokolicznikiem."
+      );
+    }
+  }
+  return null;
+}
+
+function futurProcheErrorResult(exercise, userAnswer, normalizedAnswer, errorTags, explanationPl) {
+  return result({
+    status: "wrong",
+    finalStatus: "wrong",
+    grammarStatus: "wrong",
+    ...lexicalDecorations(exercise, userAnswer),
+    score: 0,
+    messagePl: explanationPl,
+    explanationPl,
+    correction: exercise.expectedAnswer,
+    errorTags,
+    errorTag: errorTags[0],
+    structuredDiagnosis: buildDiagnosis(exercise, userAnswer, {
+      errorType: errorTags[0],
+      targetGrammar: "futur-proche",
+      wrongFragment: userAnswer,
+      correctFragment: exercise.expectedAnswer,
+      shortRulePl: explanationPl,
+      allowedExplanationPl: explanationPl,
+      examples: [exercise.expectedAnswer]
+    }),
+    debug: {
+      normalizedAnswer,
+      expectedNormalized: normalizeAnswer(exercise.expectedAnswer),
+      matchedRule: "futur-proche-controlled",
+      matchedError: errorTags[0]
+    }
+  });
+}
+
+function diagnoseFuturProche(exercise, userAnswer, normalizedAnswer) {
+  if (!(exercise.targetGrammar || []).includes("futur-proche")) return null;
+  const subject = normalizeAnswer(exercise.futureSubject || "");
+  const infinitive = normalizeAnswer(exercise.futureInfinitive || "");
+  const allerForms = {
+    je: "vais", tu: "vas", il: "va", elle: "va", on: "va",
+    nous: "allons", vous: "allez", ils: "vont", elles: "vont"
+  };
+  const correctAller = allerForms[subject];
+  if (!subject || !infinitive || !correctAller || !normalizedAnswer.startsWith(`${subject} `)) return null;
+  if (/\ben\s+train\s+de\b|\ben\s+train\s+d'/u.test(normalizedAnswer)) {
+    return futurProcheErrorResult(
+      exercise,
+      userAnswer,
+      normalizedAnswer,
+      ["futur_proche_confused_with_present_progressive", "futur_proche_wrong_structure"],
+      "Futur proche używa aller + bezokolicznik, nie être en train de."
+    );
+  }
+  const knownAller = [...new Set(Object.values(allerForms)), "va", "vas", "vais", "vont", "allez", "allons"];
+  const usedAller = knownAller.find((form) =>
+    new RegExp(`^${subject}\\s+${form}(?:\\s|$)`, "u").test(normalizedAnswer)
+  );
+  if (!usedAller) {
+    return futurProcheErrorResult(
+      exercise,
+      userAnswer,
+      normalizedAnswer,
+      ["futur_proche_wrong_structure"],
+      "Futur proche wymaga: podmiot + odmienione aller + bezokolicznik."
+    );
+  }
+  if (usedAller !== correctAller) {
+    return futurProcheErrorResult(
+      exercise,
+      userAnswer,
+      normalizedAnswer,
+      ["futur_proche_wrong_aller", "futur_proche_aller_subject_mismatch"],
+      `Forma aller musi pasować do osoby ${subject}: ${subject} ${correctAller}.`
+    );
+  }
+  const afterAller = normalizedAnswer.replace(new RegExp(`^${subject}\\s+${correctAller}\\s*`, "u"), "").trim();
+  if (!afterAller) {
+    return futurProcheErrorResult(
+      exercise,
+      userAnswer,
+      normalizedAnswer,
+      ["futur_proche_missing_infinitive", "futur_proche_infinitive_required"],
+      `Po ${correctAller} potrzebny jest bezokolicznik: ${infinitive}.`
+    );
+  }
+  if (/^(?:à|a|au|aux|en|chez)\b/u.test(afterAller)) {
+    return futurProcheErrorResult(
+      exercise,
+      userAnswer,
+      normalizedAnswer,
+      ["futur_proche_confused_with_aller_motion", "futur_proche_missing_infinitive"],
+      "Tu aller nie opisuje ruchu do miejsca; po nim ma stać bezokolicznik."
+    );
+  }
+  const secondForms = {
+    parler: ["parle", "parles", "parlons", "parlez", "parlent"],
+    travailler: ["travaille", "travailles", "travaillons", "travaillez", "travaillent"],
+    regarder: ["regarde", "regardes", "regardons", "regardez", "regardent"],
+    "étudier": ["étudie", "étudies", "étudions", "étudiez", "étudient"]
+  }[infinitive] || [];
+  if (secondForms.some((form) => new RegExp(`^${form}(?:\\s|$)`, "u").test(afterAller))) {
+    return futurProcheErrorResult(
+      exercise,
+      userAnswer,
+      normalizedAnswer,
+      ["futur_proche_infinitive_required", "futur_proche_conjugated_second_verb"],
+      `Po aller drugi czasownik pozostaje w bezokoliczniku: ${infinitive}.`
+    );
+  }
+  if (!new RegExp(`^${infinitive}(?:\\s|$)`, "u").test(afterAller)) {
+    return futurProcheErrorResult(
+      exercise,
+      userAnswer,
+      normalizedAnswer,
+      ["futur_proche_missing_infinitive", "futur_proche_infinitive_required"],
+      `Po aller potrzebny jest kontrolowany bezokolicznik: ${infinitive}.`
+    );
+  }
+  return null;
+}
+
+function passeRecentErrorResult(exercise, userAnswer, normalizedAnswer, errorTags, explanationPl) {
+  return result({
+    status: "wrong",
+    finalStatus: "wrong",
+    grammarStatus: "wrong",
+    ...lexicalDecorations(exercise, userAnswer),
+    score: 0,
+    messagePl: explanationPl,
+    explanationPl,
+    correction: exercise.expectedAnswer,
+    errorTags,
+    errorTag: errorTags[0],
+    structuredDiagnosis: buildDiagnosis(exercise, userAnswer, {
+      errorType: errorTags[0],
+      targetGrammar: "passe-recent",
+      wrongFragment: userAnswer,
+      correctFragment: exercise.expectedAnswer,
+      shortRulePl: explanationPl,
+      allowedExplanationPl: explanationPl,
+      examples: [exercise.expectedAnswer]
+    }),
+    debug: {
+      normalizedAnswer,
+      expectedNormalized: normalizeAnswer(exercise.expectedAnswer),
+      matchedRule: "passe-recent-controlled",
+      matchedError: errorTags[0]
+    }
+  });
+}
+
+function diagnosePasseRecent(exercise, userAnswer, normalizedAnswer) {
+  if (!(exercise.targetGrammar || []).includes("passe-recent")) return null;
+  const subject = normalizeAnswer(exercise.recentSubject || "");
+  const infinitive = normalizeAnswer(exercise.recentInfinitive || "");
+  const venirForms = {
+    je: "viens", tu: "viens", il: "vient", elle: "vient", on: "vient",
+    nous: "venons", vous: "venez", ils: "viennent", elles: "viennent"
+  };
+  const correctVenir = venirForms[subject];
+  if (!subject || !infinitive || !correctVenir || !normalizedAnswer.startsWith(`${subject} `)) return null;
+  if (/\b(?:vais|vas|va|allons|allez|vont)\b/u.test(normalizedAnswer)) {
+    return passeRecentErrorResult(
+      exercise,
+      userAnswer,
+      normalizedAnswer,
+      ["passe_recent_confused_with_futur_proche", "passe_recent_wrong_structure"],
+      "Passé récent używa venir + de/d' + bezokolicznik, nie aller + bezokolicznik."
+    );
+  }
+  const knownVenir = [...new Set(Object.values(venirForms)), "vient", "viens", "venons", "venez", "viennent"];
+  const usedVenir = knownVenir.find((form) =>
+    new RegExp(`^${subject}\\s+${form}(?:\\s|$)`, "u").test(normalizedAnswer)
+  );
+  if (!usedVenir) {
+    return passeRecentErrorResult(
+      exercise,
+      userAnswer,
+      normalizedAnswer,
+      ["passe_recent_wrong_structure", "passe_recent_wrong_venir"],
+      "Passé récent wymaga: podmiot + odmienione venir + de/d' + bezokolicznik."
+    );
+  }
+  if (usedVenir !== correctVenir) {
+    return passeRecentErrorResult(
+      exercise,
+      userAnswer,
+      normalizedAnswer,
+      ["passe_recent_wrong_venir", "passe_recent_venir_subject_mismatch"],
+      `Forma venir musi pasować do osoby ${subject}: ${subject} ${correctVenir}.`
+    );
+  }
+  const afterVenir = normalizedAnswer.replace(new RegExp(`^${subject}\\s+${correctVenir}\\s*`, "u"), "").trim();
+  if (!afterVenir) {
+    return passeRecentErrorResult(
+      exercise,
+      userAnswer,
+      normalizedAnswer,
+      ["passe_recent_missing_infinitive", "passe_recent_infinitive_required"],
+      `Po ${correctVenir} potrzebujesz de/d' i bezokolicznika: ${infinitive}.`
+    );
+  }
+  if (infinitive === "étudier" && /^de\s+étudier\b/u.test(afterVenir)) {
+    return passeRecentErrorResult(
+      exercise,
+      userAnswer,
+      normalizedAnswer,
+      ["passe_recent_de_elision_required"],
+      "Przed samogłoską de skraca się do d': vient d'étudier."
+    );
+  }
+  if (infinitive !== "étudier" && new RegExp(`^d'${infinitive}\\b`, "u").test(afterVenir)) {
+    return passeRecentErrorResult(
+      exercise,
+      userAnswer,
+      normalizedAnswer,
+      ["passe_recent_wrong_elision"],
+      `Przed ${infinitive} używamy pełnego de, ponieważ czasownik zaczyna się spółgłoską.`
+    );
+  }
+  if (!/^(?:de\s+|d')/u.test(afterVenir)) {
+    return passeRecentErrorResult(
+      exercise,
+      userAnswer,
+      normalizedAnswer,
+      ["passe_recent_missing_de"],
+      "Po venir potrzebujesz de albo d' przed bezokolicznikiem."
+    );
+  }
+  const requiredPrefix = infinitive === "étudier" ? "d'" : "de ";
+  const secondForms = {
+    parler: ["parle", "parles", "parlons", "parlez", "parlent"],
+    travailler: ["travaille", "travailles", "travaillons", "travaillez", "travaillent"],
+    regarder: ["regarde", "regardes", "regardons", "regardez", "regardent"],
+    "étudier": ["étudie", "étudies", "étudions", "étudiez", "étudient"]
+  }[infinitive] || [];
+  if (secondForms.some((form) => new RegExp(`^${requiredPrefix}${form}(?:\\s|$)`, "u").test(afterVenir))) {
+    return passeRecentErrorResult(
+      exercise,
+      userAnswer,
+      normalizedAnswer,
+      ["passe_recent_infinitive_required", "passe_recent_conjugated_second_verb"],
+      `Po venir de/d' drugi czasownik pozostaje w bezokoliczniku: ${infinitive}.`
+    );
+  }
+  if (!new RegExp(`^${requiredPrefix}${infinitive}(?:\\s|$)`, "u").test(afterVenir)) {
+    return passeRecentErrorResult(
+      exercise,
+      userAnswer,
+      normalizedAnswer,
+      ["passe_recent_missing_infinitive", "passe_recent_infinitive_required"],
+      `Po venir de/d' potrzebny jest kontrolowany bezokolicznik: ${infinitive}.`
+    );
+  }
+  return null;
+}
+
+function imperativeErrorResult(exercise, userAnswer, normalizedAnswer, errorTags, explanationPl) {
+  return result({
+    status: "wrong",
+    finalStatus: "wrong",
+    grammarStatus: "wrong",
+    ...lexicalDecorations(exercise, userAnswer),
+    score: 0,
+    messagePl: explanationPl,
+    explanationPl,
+    correction: exercise.expectedAnswer,
+    errorTags,
+    errorTag: errorTags[0],
+    structuredDiagnosis: buildDiagnosis(exercise, userAnswer, {
+      errorType: errorTags[0],
+      targetGrammar: "imperatif",
+      wrongFragment: userAnswer,
+      correctFragment: exercise.expectedAnswer,
+      shortRulePl: explanationPl,
+      allowedExplanationPl: explanationPl,
+      examples: [exercise.expectedAnswer]
+    }),
+    debug: {
+      normalizedAnswer,
+      expectedNormalized: normalizeAnswer(exercise.expectedAnswer),
+      matchedRule: "imperatif-controlled",
+      matchedError: errorTags[0]
+    }
+  });
+}
+
+function diagnoseImperatif(exercise, userAnswer, normalizedAnswer) {
+  if (!(exercise.targetGrammar || []).includes("imperatif")) return null;
+  const person = normalizeAnswer(exercise.imperativePerson || "");
+  const verb = normalizeAnswer(exercise.imperativeVerb || "");
+  const forms = {
+    parler: { tu: "parle", nous: "parlons", vous: "parlez" },
+    regarder: { tu: "regarde", nous: "regardons", vous: "regardez" },
+    travailler: { tu: "travaille", nous: "travaillons", vous: "travaillez" },
+    "étudier": { tu: "étudie", nous: "étudions", vous: "étudiez" },
+    aller: { tu: "va", nous: "allons", vous: "allez" },
+    faire: { tu: "fais", nous: "faisons", vous: "faites" },
+    "être": { tu: "sois", nous: "soyons", vous: "soyez" },
+    avoir: { tu: "aie", nous: "ayons", vous: "ayez" }
+  };
+  const correctForm = forms[verb]?.[person];
+  if (!person || !verb || !correctForm) return null;
+  if (/^(?:tu|nous|vous)\s+/u.test(normalizedAnswer)) {
+    return imperativeErrorResult(
+      exercise,
+      userAnswer,
+      normalizedAnswer,
+      ["imperative_subject_pronoun_used"],
+      "W trybie rozkazującym nie używamy zaimka osoby przed czasownikiem."
+    );
+  }
+  if (person === "tu" && ["parler", "regarder", "travailler", "étudier"].includes(verb)) {
+    const tuWithS = {
+      parler: "parles",
+      regarder: "regardes",
+      travailler: "travailles",
+      "étudier": "étudies"
+    }[verb];
+    if (new RegExp(`^${tuWithS}(?:\\s|$)`, "u").test(normalizedAnswer)) {
+      return imperativeErrorResult(
+        exercise,
+        userAnswer,
+        normalizedAnswer,
+        ["imperative_er_tu_s_not_dropped", "imperative_wrong_form"],
+        "Dla regularnych czasowników -er forma tu w impératif zwykle traci końcowe -s."
+      );
+    }
+  }
+  if (verb === "aller" && /^vas(?:\s|$)/u.test(normalizedAnswer)) {
+    return imperativeErrorResult(
+      exercise,
+      userAnswer,
+      normalizedAnswer,
+      ["imperative_aller_wrong_form", "imperative_er_tu_s_not_dropped", "imperative_irregular_wrong_form"],
+      "W rozkazie od aller dla tu używamy va, nie vas."
+    );
+  }
+  if (verb === "faire" && /^faisez(?:\s|$)/u.test(normalizedAnswer)) {
+    return imperativeErrorResult(
+      exercise,
+      userAnswer,
+      normalizedAnswer,
+      ["imperative_faire_wrong_form", "imperative_irregular_wrong_form"],
+      "Faire ma nieregularne formy rozkazujące: fais, faisons, faites."
+    );
+  }
+  if (verb === "être" && /^(?:soisons|soyezes)(?:\s|$)/u.test(normalizedAnswer)) {
+    return imperativeErrorResult(
+      exercise,
+      userAnswer,
+      normalizedAnswer,
+      ["imperative_etre_wrong_form", "imperative_irregular_wrong_form"],
+      "Être ma nieregularne formy rozkazujące: sois, soyons, soyez."
+    );
+  }
+  if (verb === "avoir" && /^(?:aies|ayes|avez)(?:\s|$)/u.test(normalizedAnswer)) {
+    return imperativeErrorResult(
+      exercise,
+      userAnswer,
+      normalizedAnswer,
+      ["imperative_avoir_wrong_form", "imperative_irregular_wrong_form"],
+      "Avoir ma nieregularne formy rozkazujące: aie, ayons, ayez."
+    );
+  }
+  if (/^va\s+maison\b/u.test(normalizedAnswer)) {
+    return imperativeErrorResult(
+      exercise,
+      userAnswer,
+      normalizedAnswer,
+      ["imperative_wrong_place_contraction"],
+      "Po va z miejscem potrzebna jest pełna fraza: à la maison."
+    );
+  }
+  if (/^allez\s+(?:à|a)\s+le\s+(?:café|cafe)(?:\s|$)/u.test(normalizedAnswer)) {
+    return imperativeErrorResult(
+      exercise,
+      userAnswer,
+      normalizedAnswer,
+      ["imperative_wrong_place_contraction"],
+      "Przed le café używamy formy ściągniętej au café."
+    );
+  }
+  if (/^fais\s+exercice\b|^faites\s+photo\b/u.test(normalizedAnswer)) {
+    return imperativeErrorResult(
+      exercise,
+      userAnswer,
+      normalizedAnswer,
+      ["imperative_missing_article"],
+      "Przed rzeczownikiem potrzebny jest rodzajnik: un exercice, une photo."
+    );
+  }
+  if (!new RegExp(`^${correctForm}(?:\\s|$)`, "u").test(normalizedAnswer)) {
+    const irregularTag = ["aller", "faire", "être", "avoir"].includes(verb) ? "imperative_irregular_wrong_form" : "imperative_wrong_form";
+    const verbTag = {
+      aller: "imperative_aller_wrong_form",
+      faire: "imperative_faire_wrong_form",
+      "être": "imperative_etre_wrong_form",
+      avoir: "imperative_avoir_wrong_form"
+    }[verb] || "imperative_wrong_form";
+    return imperativeErrorResult(
+      exercise,
+      userAnswer,
+      normalizedAnswer,
+      [verbTag, irregularTag, "imperative_wrong_form"],
+      `Forma rozkazująca musi pasować do osoby ${person}: ${correctForm}.`
+    );
+  }
+  return null;
+}
+
+function passeComposeErrorResult(exercise, userAnswer, normalizedAnswer, errorTags, explanationPl) {
+  return result({
+    status: "wrong",
+    finalStatus: "wrong",
+    grammarStatus: "wrong",
+    ...lexicalDecorations(exercise, userAnswer),
+    score: 0,
+    messagePl: explanationPl,
+    explanationPl,
+    correction: exercise.expectedAnswer,
+    errorTags,
+    errorTag: errorTags[0],
+    structuredDiagnosis: buildDiagnosis(exercise, userAnswer, {
+      errorType: errorTags[0],
+      targetGrammar: "passe-compose",
+      wrongFragment: userAnswer,
+      correctFragment: exercise.expectedAnswer,
+      shortRulePl: explanationPl,
+      allowedExplanationPl: explanationPl,
+      examples: [exercise.expectedAnswer]
+    }),
+    debug: {
+      normalizedAnswer,
+      expectedNormalized: normalizeAnswer(exercise.expectedAnswer),
+      matchedRule: "passe-compose-avoir-controlled",
+      matchedError: errorTags[0]
+    }
+  });
+}
+
+function diagnosePasseCompose(exercise, userAnswer, normalizedAnswer) {
+  if (!(exercise.targetGrammar || []).includes("passe-compose")) return null;
+  const subject = normalizeAnswer(exercise.compoundSubject || "");
+  const verb = normalizeAnswer(exercise.compoundVerb || "");
+  const avoirForms = {
+    je: "ai", tu: "as", il: "a", elle: "a", on: "a",
+    nous: "avons", vous: "avez", ils: "ont", elles: "ont"
+  };
+  const participles = {
+    parler: "parlé",
+    travailler: "travaillé",
+    regarder: "regardé",
+    "étudier": "étudié",
+    aimer: "aimé",
+    habiter: "habité"
+  };
+  const presentForms = {
+    parler: ["parle", "parles", "parlons", "parlez", "parlent"],
+    travailler: ["travaille", "travailles", "travaillons", "travaillez", "travaillent"],
+    regarder: ["regarde", "regardes", "regardons", "regardez", "regardent"],
+    "étudier": ["étudie", "étudies", "étudions", "étudiez", "étudient"],
+    aimer: ["aime", "aimes", "aimons", "aimez", "aiment"],
+    habiter: ["habite", "habites", "habitons", "habitez", "habitent"]
+  };
+  const correctAvoir = avoirForms[subject];
+  const correctParticiple = participles[verb];
+  if (!subject || !verb || !correctAvoir || !correctParticiple) return null;
+
+  if (subject === "je" && /^je\s+ai\b/u.test(normalizedAnswer)) {
+    return passeComposeErrorResult(
+      exercise,
+      userAnswer,
+      normalizedAnswer,
+      ["passe_compose_je_ai_elision", "passe_compose_wrong_structure"],
+      "Przed ai używamy elizji: j’ai, nie je ai."
+    );
+  }
+  if (/^(?:je|j'|tu|il|elle|on|nous|vous|ils|elles)\s+(?:suis|es|est|sommes|êtes|sont)\b/u.test(normalizedAnswer)) {
+    return passeComposeErrorResult(
+      exercise,
+      userAnswer,
+      normalizedAnswer,
+      ["passe_compose_wrong_auxiliary_etre"],
+      "Ten moduł ćwiczy passé composé z avoir, nie z être."
+    );
+  }
+
+  const subjectPrefix = subject === "je" ? "j'" : `${subject} `;
+  const expectedStart = `${subjectPrefix}${correctAvoir}`;
+  const beginsWithSubject = subject === "je"
+    ? /^j'\b|^je\s/u.test(normalizedAnswer)
+    : normalizedAnswer.startsWith(`${subject} `);
+  if (!beginsWithSubject && new RegExp(`^${correctParticiple}(?:\\s|$)`, "u").test(normalizedAnswer)) {
+    return passeComposeErrorResult(
+      exercise,
+      userAnswer,
+      normalizedAnswer,
+      ["passe_compose_missing_auxiliary"],
+      "Passé composé wymaga odmienionego avoir przed participe passé."
+    );
+  }
+
+  const usedAvoirForms = ["ai", "as", "a", "avons", "avez", "ont"];
+  const usedAvoir = usedAvoirForms.find((form) => {
+    if (subject === "je") return new RegExp(`^(?:j'|je\\s+)${form}(?:\\s|$)`, "u").test(normalizedAnswer);
+    return new RegExp(`^${subject}\\s+${form}(?:\\s|$)`, "u").test(normalizedAnswer);
+  });
+  if (!usedAvoir) {
+    return passeComposeErrorResult(
+      exercise,
+      userAnswer,
+      normalizedAnswer,
+      ["passe_compose_missing_auxiliary"],
+      "Passé composé wymaga: podmiot + avoir w présent + participe passé."
+    );
+  }
+  if (usedAvoir !== correctAvoir) {
+    return passeComposeErrorResult(
+      exercise,
+      userAnswer,
+      normalizedAnswer,
+      ["passe_compose_wrong_avoir", "passe_compose_auxiliary_subject_mismatch"],
+      `Forma avoir musi pasować do osoby: ${expectedStart}.`
+    );
+  }
+
+  const afterAvoir = normalizedAnswer.replace(new RegExp(`^${subject === "je" ? "(?:j'|je\\s+)" : `${subject}\\s+`}${correctAvoir}\\s*`, "u"), "").trim();
+  if (!afterAvoir) {
+    return passeComposeErrorResult(
+      exercise,
+      userAnswer,
+      normalizedAnswer,
+      ["passe_compose_participle_required"],
+      `Po avoir potrzebujesz participe passé: ${correctParticiple}.`
+    );
+  }
+  if (new RegExp(`^${verb}(?:\\s|$)`, "u").test(afterAvoir)) {
+    return passeComposeErrorResult(
+      exercise,
+      userAnswer,
+      normalizedAnswer,
+      ["passe_compose_participle_required", "passe_compose_regular_er_participle_error"],
+      `Po avoir nie używamy bezokolicznika ${verb}, tylko participe passé: ${correctParticiple}.`
+    );
+  }
+  if ((presentForms[verb] || []).some((form) => new RegExp(`^${form}(?:\\s|$)`, "u").test(afterAvoir))) {
+    return passeComposeErrorResult(
+      exercise,
+      userAnswer,
+      normalizedAnswer,
+      ["passe_compose_participle_required", "passe_compose_conjugated_second_verb"],
+      `Po avoir drugi czasownik ma formę participe passé: ${correctParticiple}.`
+    );
+  }
+  if (!new RegExp(`^${correctParticiple}(?:\\s|$)`, "u").test(afterAvoir)) {
+    return passeComposeErrorResult(
+      exercise,
+      userAnswer,
+      normalizedAnswer,
+      ["passe_compose_regular_er_participle_error", "passe_compose_participle_required"],
+      `Dla regularnego czasownika -er użyj participe passé z -é: ${correctParticiple}.`
+    );
+  }
+  if (/regardé\s+(?:film|voiture)\b|aimé\s+café\b/u.test(afterAvoir)) {
+    return passeComposeErrorResult(
+      exercise,
+      userAnswer,
+      normalizedAnswer,
+      ["passe_compose_missing_article"],
+      "Po czasowniku zachowaj potrzebny rodzajnik przy rzeczowniku."
+    );
+  }
+  return null;
+}
+
+function imparfaitErrorResult(exercise, userAnswer, normalizedAnswer, errorTags, explanationPl) {
+  return result({
+    status: "wrong",
+    finalStatus: "wrong",
+    grammarStatus: "wrong",
+    ...lexicalDecorations(exercise, userAnswer),
+    score: 0,
+    messagePl: explanationPl,
+    explanationPl,
+    correction: exercise.expectedAnswer,
+    errorTags,
+    errorTag: errorTags[0],
+    structuredDiagnosis: buildDiagnosis(exercise, userAnswer, {
+      errorType: errorTags[0],
+      targetGrammar: "imparfait",
+      wrongFragment: userAnswer,
+      correctFragment: exercise.expectedAnswer,
+      shortRulePl: explanationPl,
+      allowedExplanationPl: explanationPl,
+      examples: [exercise.expectedAnswer]
+    }),
+    debug: {
+      normalizedAnswer,
+      expectedNormalized: normalizeAnswer(exercise.expectedAnswer),
+      matchedRule: "imparfait-controlled",
+      matchedError: errorTags[0]
+    }
+  });
+}
+
+function diagnoseImparfait(exercise, userAnswer, normalizedAnswer) {
+  if (!(exercise.targetGrammar || []).includes("imparfait")) return null;
+  const subject = normalizeAnswer(exercise.imparfaitSubject || "");
+  const verb = normalizeAnswer(exercise.imparfaitVerb || "");
+  const forms = {
+    parler: { je: "parlais", tu: "parlais", il: "parlait", elle: "parlait", on: "parlait", nous: "parlions", vous: "parliez", ils: "parlaient", elles: "parlaient" },
+    travailler: { je: "travaillais", tu: "travaillais", il: "travaillait", elle: "travaillait", on: "travaillait", nous: "travaillions", vous: "travailliez", ils: "travaillaient", elles: "travaillaient" },
+    regarder: { je: "regardais", tu: "regardais", il: "regardait", elle: "regardait", on: "regardait", nous: "regardions", vous: "regardiez", ils: "regardaient", elles: "regardaient" },
+    "étudier": { je: "étudiais", tu: "étudiais", il: "étudiait", elle: "étudiait", on: "étudiait", nous: "étudiions", vous: "étudiiez", ils: "étudiaient", elles: "étudiaient" },
+    avoir: { je: "avais", tu: "avais", il: "avait", elle: "avait", on: "avait", nous: "avions", vous: "aviez", ils: "avaient", elles: "avaient" },
+    faire: { je: "faisais", tu: "faisais", il: "faisait", elle: "faisait", on: "faisait", nous: "faisions", vous: "faisiez", ils: "faisaient", elles: "faisaient" },
+    "être": { je: "étais", tu: "étais", il: "était", elle: "était", on: "était", nous: "étions", vous: "étiez", ils: "étaient", elles: "étaient" }
+  };
+  const presentForms = {
+    parler: { je: "parle", tu: "parles", il: "parle", elle: "parle", on: "parle", nous: "parlons", vous: "parlez", ils: "parlent", elles: "parlent" },
+    travailler: { je: "travaille", tu: "travailles", il: "travaille", elle: "travaille", on: "travaille", nous: "travaillons", vous: "travaillez", ils: "travaillent", elles: "travaillent" },
+    regarder: { je: "regarde", tu: "regardes", il: "regarde", elle: "regarde", on: "regarde", nous: "regardons", vous: "regardez", ils: "regardent", elles: "regardent" },
+    "étudier": { je: "étudie", tu: "étudies", il: "étudie", elle: "étudie", on: "étudie", nous: "étudions", vous: "étudiez", ils: "étudient", elles: "étudient" },
+    avoir: { je: "ai", tu: "as", il: "a", elle: "a", on: "a", nous: "avons", vous: "avez", ils: "ont", elles: "ont" },
+    faire: { je: "fais", tu: "fais", il: "fait", elle: "fait", on: "fait", nous: "faisons", vous: "faites", ils: "font", elles: "font" },
+    "être": { je: "suis", tu: "es", il: "est", elle: "est", on: "est", nous: "sommes", vous: "êtes", ils: "sont", elles: "sont" }
+  };
+  const correctForm = forms[verb]?.[subject];
+  if (!subject || !verb || !correctForm) return null;
+
+  const isCloze = ["cloze", "multiple_choice"].includes(exercise.type) && !normalizeAnswer(exercise.expectedAnswer).includes(" ");
+  const answerForm = isCloze ? normalizedAnswer : normalizedAnswer.replace(new RegExp(`^(?:j'|je\\s+|${subject}\\s+)`, "u"), "").split(/\s+/)[0];
+
+  if (subject === "je" && /^je\s+[ée]t/u.test(normalizedAnswer)) {
+    return imparfaitErrorResult(exercise, userAnswer, normalizedAnswer, ["imparfait_je_elision_error"], "Przed samogłoską je skraca się do j’: j’étais.");
+  }
+  if (subject === "je" && /^je\s+avais\b/u.test(normalizedAnswer)) {
+    return imparfaitErrorResult(exercise, userAnswer, normalizedAnswer, ["imparfait_je_elision_error"], "Przed avais używamy elizji: j’avais, nie je avais.");
+  }
+  if (!isCloze && subject === "je" && !/^j'|^je\s/u.test(normalizedAnswer)) {
+    return null;
+  }
+  if (!isCloze && subject !== "je" && !normalizedAnswer.startsWith(`${subject} `)) return null;
+
+  const present = presentForms[verb]?.[subject];
+  if (answerForm === present) {
+    return imparfaitErrorResult(exercise, userAnswer, normalizedAnswer, ["imparfait_present_used", "imparfait_wrong_tense"], "Tu używasz présent, a ćwiczenie wymaga imparfait.");
+  }
+  if (verb === "être" && /^(?:était|étais|étions|étiez|étaient|etait|etais|etions|etiez|etaient)$/u.test(stripAccents(answerForm))) {
+    if (answerForm !== correctForm) {
+      return imparfaitErrorResult(exercise, userAnswer, normalizedAnswer, ["imparfait_etre_irregular_error", "imparfait_subject_ending_mismatch"], `Forma être musi pasować do osoby: ${correctForm}.`);
+    }
+  }
+  if (verb === "avoir" && /^(?:ai|as|a|avons|avez|ont|avais|avait|avions|aviez|avaient)$/u.test(answerForm) && answerForm !== correctForm) {
+    const tag = Object.values(presentForms.avoir).includes(answerForm) ? "imparfait_present_used" : "imparfait_avoir_error";
+    return imparfaitErrorResult(exercise, userAnswer, normalizedAnswer, [tag, "imparfait_avoir_error"], `Avoir w imparfait musi pasować do osoby: ${correctForm}.`);
+  }
+  if (verb === "faire" && /^(?:fais|fait|faisons|faites|font|faisais|faisait|faisions|faisiez|faisaient)$/u.test(answerForm) && answerForm !== correctForm) {
+    const tag = Object.values(presentForms.faire).includes(answerForm) ? "imparfait_present_used" : "imparfait_faire_error";
+    return imparfaitErrorResult(exercise, userAnswer, normalizedAnswer, [tag, "imparfait_faire_error"], `Faire w imparfait musi pasować do osoby: ${correctForm}.`);
+  }
+  const allImparfaitForms = Object.values(forms[verb] || {});
+  if (allImparfaitForms.includes(answerForm) && answerForm !== correctForm) {
+    return imparfaitErrorResult(exercise, userAnswer, normalizedAnswer, ["imparfait_subject_ending_mismatch", "imparfait_wrong_ending"], `Końcówka imparfait musi pasować do osoby: ${correctForm}.`);
+  }
+  if (answerForm !== correctForm) {
+    const verbTag = verb === "être" ? "imparfait_etre_irregular_error" : verb === "avoir" ? "imparfait_avoir_error" : verb === "faire" ? "imparfait_faire_error" : "imparfait_wrong_ending";
+    return imparfaitErrorResult(exercise, userAnswer, normalizedAnswer, [verbTag, "imparfait_wrong_ending"], `Użyj kontrolowanej formy imparfait: ${correctForm}.`);
+  }
+  if (/regardait\s+film\b|regardiez\s+voiture\b|faisaient\s+exercice\b|avions\s+voiture\b/u.test(normalizedAnswer)) {
+    return imparfaitErrorResult(exercise, userAnswer, normalizedAnswer, ["imparfait_wrong_structure"], "W tym zdaniu zachowaj potrzebny rodzajnik przy rzeczowniku.");
+  }
+  return null;
+}
+
 function diagnoseSimpleSentenceOrder(exercise, userAnswer, normalizedAnswer) {
   if (!(exercise.targetGrammar || []).includes("simple-sentence")) return null;
   if (!["production", "checkpoint"].includes(exercise.phase) || !normalizedAnswer.includes(" ")) return null;
@@ -1714,6 +3473,12 @@ export function validateFrenchResponse(exercise, userAnswer, grammarDatabase, pr
   const fillBlankScopeResult = validateFillBlankScope(exercise, userAnswer, normalizedAnswer);
   if (fillBlankScopeResult) return fillBlankScopeResult;
 
+  const earlyPasseComposeResult = diagnosePasseCompose(exercise, userAnswer, normalizedAnswer);
+  if (earlyPasseComposeResult) return earlyPasseComposeResult;
+
+  const earlyImparfaitResult = diagnoseImparfait(exercise, userAnswer, normalizedAnswer);
+  if (earlyImparfaitResult) return earlyImparfaitResult;
+
   if (accentOnlyMatch(exercise, normalizedAnswer)) {
     return result({
       status: "almost",
@@ -1736,6 +3501,57 @@ export function validateFrenchResponse(exercise, userAnswer, grammarDatabase, pr
 
   const simpleQuestionsResult = diagnoseSimpleQuestions(exercise, userAnswer, normalizedAnswer);
   if (simpleQuestionsResult) return simpleQuestionsResult;
+
+  const nounPluralResult = diagnoseNounPlurals(exercise, userAnswer, normalizedAnswer);
+  if (nounPluralResult) return nounPluralResult;
+
+  const feminineAdjectiveResult = diagnoseFeminineAdjectives(exercise, userAnswer, normalizedAnswer);
+  if (feminineAdjectiveResult) return feminineAdjectiveResult;
+
+  const adjectivePositionResult = diagnoseAdjectivePosition(exercise, userAnswer, normalizedAnswer);
+  if (adjectivePositionResult) return adjectivePositionResult;
+
+  const possessiveResult = diagnosePossessives(exercise, userAnswer, normalizedAnswer);
+  if (possessiveResult) return possessiveResult;
+
+  const demonstrativeResult = diagnoseDemonstratives(exercise, userAnswer, normalizedAnswer);
+  if (demonstrativeResult) return demonstrativeResult;
+
+  const placePrepositionResult = diagnosePlacePrepositions(exercise, userAnswer, normalizedAnswer);
+  if (placePrepositionResult) return placePrepositionResult;
+
+  const countriesCitiesPrepositionResult = diagnoseCountriesCitiesPrepositions(exercise, userAnswer, normalizedAnswer);
+  if (countriesCitiesPrepositionResult) return countriesCitiesPrepositionResult;
+
+  const allerResult = diagnoseAller(exercise, userAnswer, normalizedAnswer);
+  if (allerResult) return allerResult;
+
+  const faireResult = diagnoseFaire(exercise, userAnswer, normalizedAnswer);
+  if (faireResult) return faireResult;
+
+  const modalVerbsResult = diagnoseModalVerbs(exercise, userAnswer, normalizedAnswer);
+  if (modalVerbsResult) return modalVerbsResult;
+
+  const reflexiveVerbsResult = diagnoseReflexiveVerbs(exercise, userAnswer, normalizedAnswer);
+  if (reflexiveVerbsResult) return reflexiveVerbsResult;
+
+  const presentProgressiveResult = diagnosePresentProgressive(exercise, userAnswer, normalizedAnswer);
+  if (presentProgressiveResult) return presentProgressiveResult;
+
+  const futurProcheResult = diagnoseFuturProche(exercise, userAnswer, normalizedAnswer);
+  if (futurProcheResult) return futurProcheResult;
+
+  const passeRecentResult = diagnosePasseRecent(exercise, userAnswer, normalizedAnswer);
+  if (passeRecentResult) return passeRecentResult;
+
+  const imperatifResult = diagnoseImperatif(exercise, userAnswer, normalizedAnswer);
+  if (imperatifResult) return imperatifResult;
+
+  const passeComposeResult = diagnosePasseCompose(exercise, userAnswer, normalizedAnswer);
+  if (passeComposeResult) return passeComposeResult;
+
+  const imparfaitResult = diagnoseImparfait(exercise, userAnswer, normalizedAnswer);
+  if (imparfaitResult) return imparfaitResult;
 
   const indefiniteArticleResult = diagnoseIndefiniteArticles(exercise, userAnswer, normalizedAnswer);
   if (indefiniteArticleResult) return indefiniteArticleResult;

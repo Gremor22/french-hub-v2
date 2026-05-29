@@ -1,55 +1,57 @@
 {
   "id": "place-prepositions",
   "level": "A1",
-  "order": 110,
-  "status": "planned",
-  "prerequisites": ["subject-pronouns", "etre", "avoir"],
+  "order": 17,
+  "status": "active",
+  "prerequisites": ["subject-pronouns", "etre", "avoir", "simple-sentence", "er-verbs-present", "negation-ne-pas", "simple-questions", "indefinite-articles", "definite-articles", "partitive-articles", "contracted-forms", "noun-plurals", "feminine-adjectives", "adjective-position", "possessives", "demonstratives"],
   "titlePl": "Przyimki miejsca",
   "titleFr": "Les prépositions de lieu",
-  "shortDescription": "Stosowanie sur, sous, dans itp.",
-  "descriptionPl": "Przyimki miejsca służą do opisywania położenia przedmiotów lub osób względem siebie.",
+  "shortDescription": "Opisywanie prostego położenia: na, pod, przed, za, obok i blisko.",
+  "descriptionPl": "Uczysz się opisywać, gdzie znajduje się osoba lub rzecz, używając prostych wyrażeń miejsca z czasownikiem être.",
   "learningGoals": [
-    "Znam i rozumiem znaczenie podstawowych przyimków miejsca (sur, sous, dans, devant, derrière).",
-    "Potrafię określić położenie obiektów w przestrzeni.",
-    "Prawidłowo buduję zdania opisujące lokalizację."
+    "Rozróżniam sur, sous, devant, derrière i dans.",
+    "Używam wyrażeń à côté de, près de oraz loin de.",
+    "Buduję kontrolowane zdania o miejscu z être."
   ],
   "lessonSteps": ["lesson"],
   "exerciseFlow": ["lesson", "recognition", "guided", "production", "checkpoint", "summary"],
   "masteryCriteria": {
-    "requiredCorrectRate": 0.85,
-    "priorityWeakTagThreshold": 3
+    "requiredCorrectRate": 0.8,
+    "priorityWeakTagThreshold": 3,
+    "maxSeriousErrors": {
+      "place_preposition_wrong_choice": 2,
+      "place_expression_missing_de": 2,
+      "place_sentence_missing_etre": 2
+    }
   },
   "lesson": {
     "sections": [
       {
-        "titlePl": "Podstawowe przyimki miejsca",
-        "contentPl": "W języku francuskim najpopularniejsze przyimki miejsca to:\n- sur = na (np. sur la table - na stole)\n- sous = pod (np. sous la table - pod stołem)\n- dans = w, wewnątrz (np. dans le sac - w torbie)\n- devant = przed (np. devant la maison - przed domem)\n- derrière = za (np. derrière la maison - za domem)"
+        "titlePl": "Gdzie coś się znajduje?",
+        "contentPl": "Przyimki miejsca odpowiadają na pytanie, gdzie znajduje się osoba lub rzecz. W prostym zdaniu używamy układu: podmiot + être + wyrażenie miejsca. Na przykład: Le livre est sur la table. La voiture est devant la maison."
+      },
+      {
+        "titlePl": "Formy podstawowe i wyrażenia z de",
+        "contentPl": "Sur znaczy „na”, sous „pod”, dans „w środku”, devant „przed”, a derrière „za”. Wyrażenia à côté de, près de i loin de wymagają de. Przed l’école zapisujemy na przykład à côté de l’école."
+      },
+      {
+        "titlePl": "Kontrolowany zakres",
+        "contentPl": "Ćwiczymy statyczne położenie i krótkie zwroty chez moi oraz à la maison. Nie uczymy tutaj przyimków przy nazwach krajów i miast, zaimka y ani pełnego systemu ruchu."
       }
     ],
     "examples": [
-      { "fr": "Le livre est sur la table.", "pl": "Książka jest na stole.", "notePl": "sur = na." },
-      { "fr": "Le chat est sous la chaise.", "pl": "Kot jest pod krzesłem.", "notePl": "sous = pod." },
-      { "fr": "Le stylo est dans le sac.", "pl": "Długopis jest w plecaku.", "notePl": "dans = w." },
-      { "fr": "Le chien est devant la maison.", "pl": "Pies jest przed domem.", "notePl": "devant = przed." },
-      { "fr": "Elle est derrière la porte.", "pl": "Ona jest za drzwiami.", "notePl": "derrière = za." }
+      { "fr": "Le livre est sur la table.", "pl": "Książka jest na stole.", "notePl": "Sur opisuje położenie na powierzchni." },
+      { "fr": "La voiture est devant la maison.", "pl": "Samochód jest przed domem.", "notePl": "Devant i derrière tworzą przeciwieństwo." },
+      { "fr": "Le café est à côté de l’école.", "pl": "Kawiarnia jest obok szkoły.", "notePl": "À côté de wymaga de." },
+      { "fr": "Je suis chez moi.", "pl": "Jestem u siebie.", "notePl": "Kontrolowany zwrot miejsca." }
     ],
     "warnings": [
-      {
-        "id": "prepositions-place-warn",
-        "textPl": "Nie myl devant (przed - przestrzennie) z avant (przed - czasowo)."
-      }
+      { "id": "place-controlled-scope", "textPl": "Pamiętaj: à côté de, près de i loin de zawierają de; samego de nie pomijamy." }
     ]
   },
   "rules": [
-    {
-      "id": "preposition-place-meaning",
-      "titlePl": "Znaczenie przyimków",
-      "explanationPl": "sur (na), sous (pod), dans (w), devant (przed), derrière (za)."
-    }
+    { "id": "place-basic", "titlePl": "Podstawowe położenie", "explanationPl": "Sur = na, sous = pod, devant = przed, derrière = za, dans = wewnątrz." },
+    { "id": "place-with-de", "titlePl": "Wyrażenia z de", "explanationPl": "À côté de, près de oraz loin de wymagają członu de." }
   ],
-  "mastery": {
-    "requiredCorrectRate": 0.85,
-    "requiredCheckpointRate": 0.8,
-    "requiredDifferentDays": 2
-  }
+  "mastery": { "requiredCorrectRate": 0.8, "requiredCheckpointRate": 0.8, "requiredDifferentDays": 1 }
 }

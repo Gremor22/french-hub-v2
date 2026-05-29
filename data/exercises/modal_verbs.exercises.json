@@ -1,203 +1,145 @@
 [
   {
-    "id": "modal-rec-001",
-    "moduleId": "modal-verbs",
-    "phase": "recognition",
-    "type": "multiple_choice",
-    "difficulty": 1,
-    "promptPl": "Co znaczy „Je veux voyager”?",
-    "instructionPl": "Wybierz poprawne tłumaczenie.",
-    "miniRulePl": "Je veux = Chcę.",
-    "targetGrammar": ["modal-conjugation"],
-    "requires": [],
-    "options": ["Chcę podróżować", "Mogę podróżować", "Muszę podróżować", "Umiem podróżować"],
-    "expectedAnswer": "Chcę podróżować",
-    "acceptedAnswers": ["Chcę podróżować"],
-    "feedbackCorrectPl": "Świetnie! Je veux voyager = Chcę podróżować.",
-    "feedbackWrongPl": "Nie. Je veux voyager = Chcę podróżować.",
-    "errorTags": ["modal-meaning"],
-    "correctAnswer": "Chcę podróżować",
-    "preAttemptHintPl": "Czasownik vouloir oznacza chcieć.",
-    "postAttemptExplanationPl": "Je veux = ja chcę; voyager = podróżować.",
-    "teachingNotePl": "Je veux voyager.",
-    "errorFocus": ["modal-meaning"]
+    "id": "modal-rec-001", "moduleId": "modal-verbs", "phase": "recognition", "type": "multiple_choice", "difficulty": 1,
+    "promptPl": "Wybierz formę: Je ___ parler. (pouvoir)", "options": ["peux", "peut", "pouvons", "peuvent"],
+    "expectedAnswer": "peux", "correctAnswer": "peux", "acceptedAnswers": ["peux"], "targetGrammar": ["modal-verbs"], "grammarTargets": ["pouvoir_present_je_peux"], "modalLemma": "pouvoir", "modalSubject": "je",
+    "preAttemptHintPl": "Dobierz formę czasownika modalnego do osoby.", "postAttemptExplanationPl": "Dla je używamy peux: Je peux parler.", "errorFocus": ["pouvoir_wrong_form"], "errorTags": ["modal_wrong_form", "pouvoir_wrong_form"], "generated": false
   },
   {
-    "id": "modal-rec-002",
-    "moduleId": "modal-verbs",
-    "phase": "recognition",
-    "type": "multiple_choice",
-    "difficulty": 1,
-    "promptPl": "Co znaczy „Tu dois étudier”?",
-    "instructionPl": "Wybierz poprawne tłumaczenie.",
-    "miniRulePl": "Tu dois = Musisz.",
-    "targetGrammar": ["modal-conjugation"],
-    "requires": [],
-    "options": ["Musisz się uczyć", "Chcesz się uczyć", "Możesz się uczyć", "Umiesz się uczyć"],
-    "expectedAnswer": "Musisz się uczyć",
-    "acceptedAnswers": ["Musisz się uczyć"],
-    "feedbackCorrectPl": "Brawo! Tu dois étudier = Musisz się uczyć.",
-    "feedbackWrongPl": "Nie. Tu dois étudier = Musisz się uczyć.",
-    "errorTags": ["modal-meaning"],
-    "correctAnswer": "Musisz się uczyć",
-    "preAttemptHintPl": "Czasownik devoir oznacza musieć.",
-    "postAttemptExplanationPl": "Tu dois = ty musisz; étudier = uczyć się.",
-    "teachingNotePl": "Tu dois étudier.",
-    "errorFocus": ["modal-meaning"]
+    "id": "modal-rec-002", "moduleId": "modal-verbs", "phase": "recognition", "type": "multiple_choice", "difficulty": 1,
+    "promptPl": "Wybierz formę: Nous ___ étudier. (pouvoir)", "options": ["peut", "pouvez", "pouvons", "peuvent"],
+    "expectedAnswer": "pouvons", "correctAnswer": "pouvons", "acceptedAnswers": ["pouvons"], "targetGrammar": ["modal-verbs"], "grammarTargets": ["pouvoir_present_nous_pouvons"], "modalLemma": "pouvoir", "modalSubject": "nous",
+    "preAttemptHintPl": "Pouvoir jest nieregularny; sprawdź osobę.", "postAttemptExplanationPl": "Nous łączy się z pouvons: Nous pouvons étudier.", "errorFocus": ["pouvoir_wrong_form"], "errorTags": ["modal_wrong_form", "pouvoir_wrong_form"], "generated": false
   },
   {
-    "id": "modal-rec-003",
-    "moduleId": "modal-verbs",
-    "phase": "recognition",
-    "type": "multiple_choice",
-    "difficulty": 2,
-    "promptPl": "Co znaczy „Je connais Paris”?",
-    "instructionPl": "Wybierz poprawne tłumaczenie.",
-    "miniRulePl": "connaître = znać (miejsce, osobę).",
-    "targetGrammar": ["savoir-vs-connaitre"],
-    "requires": [],
-    "options": ["Znam Paryż", "Wiem gdzie jest Paryż", "Mieszkam w Paryżu", "Jadę do Paryża"],
-    "expectedAnswer": "Znam Paryż",
-    "acceptedAnswers": ["Znam Paryż"],
-    "feedbackCorrectPl": "Doskonale! Je connais Paris = Znam Paryż.",
-    "feedbackWrongPl": "Nie. Je connais Paris = Znam Paryż.",
-    "errorTags": ["savoir-vs-connaitre"],
-    "correctAnswer": "Znam Paryż",
-    "preAttemptHintPl": "connaître oznacza być zaznajomionym z czymś/kimś.",
-    "postAttemptExplanationPl": "Je connais Paris = Znam Paryż (bo Paris to rzeczownik/miejsce).",
-    "teachingNotePl": "Je connais Paris.",
-    "errorFocus": ["savoir-vs-connaitre"]
+    "id": "modal-rec-003", "moduleId": "modal-verbs", "phase": "recognition", "type": "multiple_choice", "difficulty": 1,
+    "promptPl": "Wybierz formę: Tu ___ travailler. (vouloir)", "options": ["veux", "veut", "voulons", "veulent"],
+    "expectedAnswer": "veux", "correctAnswer": "veux", "acceptedAnswers": ["veux"], "targetGrammar": ["modal-verbs"], "grammarTargets": ["vouloir_present_tu_veux"], "modalLemma": "vouloir", "modalSubject": "tu",
+    "preAttemptHintPl": "Dobierz formę czasownika modalnego do osoby.", "postAttemptExplanationPl": "Dla tu używamy veux: Tu veux travailler.", "errorFocus": ["vouloir_wrong_form"], "errorTags": ["modal_wrong_form", "vouloir_wrong_form"], "generated": false
   },
   {
-    "id": "modal-gui-004",
-    "moduleId": "modal-verbs",
-    "phase": "guided",
-    "type": "cloze",
-    "difficulty": 1,
-    "promptPl": "Uzupełnij zdanie: „Mogę pracować.” -> „Je ___ travailler.”",
-    "instructionPl": "Wpisz odpowiednią formę czasownika pouvoir.",
-    "miniRulePl": "Je peux = Mogę.",
-    "targetGrammar": ["modal-conjugation"],
-    "requires": [],
-    "expectedAnswer": "peux",
-    "acceptedAnswers": ["peux"],
-    "feedbackCorrectPl": "Wspaniale! Je peux travailler.",
-    "feedbackWrongPl": "Nie. Odmiana dla je to: peux.",
-    "errorTags": ["modal-conjugation"],
-    "correctAnswer": "peux",
-    "preAttemptHintPl": "Odmiana pouvoir dla 'je' kończy się na -x.",
-    "postAttemptExplanationPl": "Je peux travailler.",
-    "teachingNotePl": "Je peux.",
-    "errorFocus": ["modal-conjugation"]
+    "id": "modal-rec-004", "moduleId": "modal-verbs", "phase": "recognition", "type": "multiple_choice", "difficulty": 1,
+    "promptPl": "Wybierz formę: Elles ___ regarder la voiture. (vouloir)", "options": ["veut", "voulez", "voulons", "veulent"],
+    "expectedAnswer": "veulent", "correctAnswer": "veulent", "acceptedAnswers": ["veulent"], "targetGrammar": ["modal-verbs"], "grammarTargets": ["vouloir_present_elles_veulent"], "modalLemma": "vouloir", "modalSubject": "elles",
+    "preAttemptHintPl": "Zwróć uwagę na osobę w liczbie mnogiej.", "postAttemptExplanationPl": "Elles łączy się z veulent.", "errorFocus": ["vouloir_wrong_form"], "errorTags": ["modal_wrong_form", "vouloir_wrong_form"], "generated": false
   },
   {
-    "id": "modal-gui-005",
-    "moduleId": "modal-verbs",
-    "phase": "guided",
-    "type": "cloze",
-    "difficulty": 2,
-    "promptPl": "Uzupełnij zdanie (wybierz między sais a connais): „Znam mojego przyjaciela.” -> „Je ___ mon ami.”",
-    "instructionPl": "Wpisz odpowiedni czasownik w 1. osobie.",
-    "miniRulePl": "connaître + rzeczownik.",
-    "targetGrammar": ["savoir-vs-connaitre"],
-    "requires": [],
-    "expectedAnswer": "connais",
-    "acceptedAnswers": ["connais"],
-    "feedbackCorrectPl": "Świetnie! Je connais mon ami.",
-    "feedbackWrongPl": "Nie. 'Mon ami' to rzeczownik, więc poprawny czasownik to connais.",
-    "errorTags": ["savoir-vs-connaitre"],
-    "correctAnswer": "connais",
-    "preAttemptHintPl": "Czy po luce stoi rzeczownik czy bezokolicznik?",
-    "postAttemptExplanationPl": "Je connais mon ami.",
-    "teachingNotePl": "Je connais + noun.",
-    "errorFocus": ["savoir-vs-connaitre"]
+    "id": "modal-rec-005", "moduleId": "modal-verbs", "phase": "recognition", "type": "multiple_choice", "difficulty": 1,
+    "promptPl": "Wybierz formę: Il ___ parler français. (devoir)", "options": ["dois", "doit", "devons", "doivent"],
+    "expectedAnswer": "doit", "correctAnswer": "doit", "acceptedAnswers": ["doit"], "targetGrammar": ["modal-verbs"], "grammarTargets": ["devoir_present_il_doit"], "modalLemma": "devoir", "modalSubject": "il",
+    "preAttemptHintPl": "Dobierz nieregularną formę do podmiotu.", "postAttemptExplanationPl": "Dla il używamy doit: Il doit parler français.", "errorFocus": ["devoir_wrong_form"], "errorTags": ["modal_wrong_form", "devoir_wrong_form"], "generated": false
   },
   {
-    "id": "modal-gui-006",
-    "moduleId": "modal-verbs",
-    "phase": "guided",
-    "type": "cloze",
-    "difficulty": 2,
-    "promptPl": "Uzupełnij zdanie (wybierz między sais a connais): „Umiem mówić po francusku.” -> „Je ___ parler français.”",
-    "instructionPl": "Wpisz odpowiedni czasownik w 1. osobie.",
-    "miniRulePl": "savoir + bezokolicznik.",
-    "targetGrammar": ["savoir-vs-connaitre"],
-    "requires": [],
-    "expectedAnswer": "sais",
-    "acceptedAnswers": ["sais"],
-    "feedbackCorrectPl": "Brawo! Je sais parler français.",
-    "feedbackWrongPl": "Nie. 'Parler' to bezokolicznik, więc wyrażamy umiejętność przy użyciu sais.",
-    "errorTags": ["savoir-vs-connaitre"],
-    "correctAnswer": "sais",
-    "preAttemptHintPl": "Używamy savoir przed bezokolicznikami.",
-    "postAttemptExplanationPl": "Je sais parler français.",
-    "teachingNotePl": "Je sais + infinitive.",
-    "errorFocus": ["savoir-vs-connaitre"]
+    "id": "modal-rec-006", "moduleId": "modal-verbs", "phase": "recognition", "type": "multiple_choice", "difficulty": 1,
+    "promptPl": "Wybierz formę: Ils ___ étudier. (devoir)", "options": ["doit", "devez", "devons", "doivent"],
+    "expectedAnswer": "doivent", "correctAnswer": "doivent", "acceptedAnswers": ["doivent"], "targetGrammar": ["modal-verbs"], "grammarTargets": ["devoir_present_ils_doivent"], "modalLemma": "devoir", "modalSubject": "ils",
+    "preAttemptHintPl": "Sprawdź, czy podmiot jest pojedynczy, czy mnogi.", "postAttemptExplanationPl": "Ils łączy się z doivent.", "errorFocus": ["devoir_wrong_form"], "errorTags": ["modal_wrong_form", "devoir_wrong_form"], "generated": false
   },
   {
-    "id": "modal-prod-007",
-    "moduleId": "modal-verbs",
-    "phase": "production",
-    "type": "short_answer",
-    "difficulty": 2,
-    "promptPl": "Przetłumacz na francuski: „Chcę podróżować.”",
-    "instructionPl": "Napisz całe zdanie po francusku.",
-    "miniRulePl": "Je veux voyager.",
-    "targetGrammar": ["modal-conjugation"],
-    "requires": [],
-    "expectedAnswer": "Je veux voyager",
-    "acceptedAnswers": ["Je veux voyager", "je veux voyager", "Je veux voyager."],
-    "feedbackCorrectPl": "Wspaniale! Je veux voyager.",
-    "feedbackWrongPl": "Nie. Poprawne tłumaczenie: Je veux voyager.",
-    "errorTags": ["modal-conjugation"],
-    "correctAnswer": "Je veux voyager",
-    "preAttemptHintPl": "Ja chcę = Je veux; podróżować = voyager.",
-    "postAttemptExplanationPl": "Je veux voyager.",
-    "teachingNotePl": "Je veux voyager.",
-    "errorFocus": ["modal-conjugation"]
+    "id": "modal-gui-001", "moduleId": "modal-verbs", "phase": "guided", "type": "cloze", "difficulty": 1,
+    "promptPl": "Uzupełnij: Je ___ parler français. (pouvoir)", "expectedAnswer": "peux", "correctAnswer": "peux", "acceptedAnswers": ["peux"], "targetGrammar": ["modal-verbs"], "grammarTargets": ["pouvoir_present_je_peux"], "modalLemma": "pouvoir", "modalSubject": "je", "modalInfinitive": "parler",
+    "preAttemptHintPl": "Pierwszy czasownik pasuje do osoby; drugi pozostaje w bezokoliczniku.", "postAttemptExplanationPl": "Je peux parler français.", "errorFocus": ["pouvoir_wrong_form"], "errorTags": ["modal_wrong_form", "pouvoir_wrong_form"], "generated": false
   },
   {
-    "id": "modal-prod-008",
-    "moduleId": "modal-verbs",
-    "phase": "production",
-    "type": "short_answer",
-    "difficulty": 2,
-    "promptPl": "Przetłumacz na francuski: „Muszę pracować.”",
-    "instructionPl": "Napisz całe zdanie po francusku.",
-    "miniRulePl": "Je dois travailler.",
-    "targetGrammar": ["modal-conjugation"],
-    "requires": [],
-    "expectedAnswer": "Je dois travailler",
-    "acceptedAnswers": ["Je dois travailler", "je dois travailler", "Je dois travailler."],
-    "feedbackCorrectPl": "Doskonale! Je dois travailler.",
-    "feedbackWrongPl": "Nie. Poprawne tłumaczenie: Je dois travailler.",
-    "errorTags": ["modal-conjugation"],
-    "correctAnswer": "Je dois travailler",
-    "preAttemptHintPl": "Ja muszę = Je dois; pracować = travailler.",
-    "postAttemptExplanationPl": "Je dois travailler.",
-    "teachingNotePl": "Je dois travailler.",
-    "errorFocus": ["modal-conjugation"]
+    "id": "modal-gui-002", "moduleId": "modal-verbs", "phase": "guided", "type": "cloze", "difficulty": 1,
+    "promptPl": "Uzupełnij: Tu ___ travailler. (pouvoir)", "expectedAnswer": "peux", "correctAnswer": "peux", "acceptedAnswers": ["peux"], "targetGrammar": ["modal-verbs"], "grammarTargets": ["pouvoir_present_tu_peux"], "modalLemma": "pouvoir", "modalSubject": "tu", "modalInfinitive": "travailler",
+    "preAttemptHintPl": "Dobierz formę pouvoir do osoby.", "postAttemptExplanationPl": "Tu peux travailler.", "errorFocus": ["pouvoir_wrong_form"], "errorTags": ["modal_wrong_form", "pouvoir_wrong_form"], "generated": false
   },
   {
-    "id": "modal-prod-009",
-    "moduleId": "modal-verbs",
-    "phase": "production",
-    "type": "short_answer",
-    "difficulty": 2,
-    "promptPl": "Przetłumacz na francuski: „Umiem mówić po francusku.”",
-    "instructionPl": "Napisz całe zdanie po francusku.",
-    "miniRulePl": "Je sais parler français.",
-    "targetGrammar": ["savoir-vs-connaitre"],
-    "requires": [],
-    "expectedAnswer": "Je sais parler français",
-    "acceptedAnswers": ["Je sais parler français", "je sais parler français", "Je sais parler français."],
-    "feedbackCorrectPl": "Brawo! Je sais parler français.",
-    "feedbackWrongPl": "Nie. Poprawne tłumaczenie: Je sais parler français.",
-    "errorTags": ["savoir-vs-connaitre"],
-    "correctAnswer": "Je sais parler français",
-    "preAttemptHintPl": "Umiem = Je sais; mówić po francusku = parler français.",
-    "postAttemptExplanationPl": "Je sais parler français.",
-    "teachingNotePl": "Je sais parler français.",
-    "errorFocus": ["savoir-vs-connaitre"]
+    "id": "modal-gui-003", "moduleId": "modal-verbs", "phase": "guided", "type": "cloze", "difficulty": 2,
+    "promptPl": "Uzupełnij: Vous ___ parler français. (pouvoir)", "expectedAnswer": "pouvez", "correctAnswer": "pouvez", "acceptedAnswers": ["pouvez"], "targetGrammar": ["modal-verbs"], "grammarTargets": ["pouvoir_present_vous_pouvez"], "modalLemma": "pouvoir", "modalSubject": "vous", "modalInfinitive": "parler",
+    "preAttemptHintPl": "Pouvoir ma osobne formy liczby mnogiej.", "postAttemptExplanationPl": "Vous pouvez parler français.", "errorFocus": ["pouvoir_wrong_form"], "errorTags": ["modal_wrong_form", "pouvoir_wrong_form"], "generated": false
+  },
+  {
+    "id": "modal-gui-004", "moduleId": "modal-verbs", "phase": "guided", "type": "cloze", "difficulty": 1,
+    "promptPl": "Uzupełnij: Je ___ parler. (vouloir)", "expectedAnswer": "veux", "correctAnswer": "veux", "acceptedAnswers": ["veux"], "targetGrammar": ["modal-verbs"], "grammarTargets": ["vouloir_present_je_veux"], "modalLemma": "vouloir", "modalSubject": "je", "modalInfinitive": "parler",
+    "preAttemptHintPl": "Vouloir jest nieregularny; dobierz formę do je.", "postAttemptExplanationPl": "Je veux parler.", "errorFocus": ["vouloir_wrong_form"], "errorTags": ["modal_wrong_form", "vouloir_wrong_form"], "generated": false
+  },
+  {
+    "id": "modal-gui-005", "moduleId": "modal-verbs", "phase": "guided", "type": "cloze", "difficulty": 2,
+    "promptPl": "Uzupełnij: Nous ___ étudier. (vouloir)", "expectedAnswer": "voulons", "correctAnswer": "voulons", "acceptedAnswers": ["voulons"], "targetGrammar": ["modal-verbs"], "grammarTargets": ["vouloir_present_nous_voulons"], "modalLemma": "vouloir", "modalSubject": "nous", "modalInfinitive": "étudier",
+    "preAttemptHintPl": "Najpierw odczytaj osobę zdania.", "postAttemptExplanationPl": "Nous voulons étudier.", "errorFocus": ["vouloir_wrong_form"], "errorTags": ["modal_wrong_form", "vouloir_wrong_form"], "generated": false
+  },
+  {
+    "id": "modal-gui-006", "moduleId": "modal-verbs", "phase": "guided", "type": "cloze", "difficulty": 2,
+    "promptPl": "Uzupełnij: Vous ___ travailler. (vouloir)", "expectedAnswer": "voulez", "correctAnswer": "voulez", "acceptedAnswers": ["voulez"], "targetGrammar": ["modal-verbs"], "grammarTargets": ["vouloir_present_vous_voulez"], "modalLemma": "vouloir", "modalSubject": "vous", "modalInfinitive": "travailler",
+    "preAttemptHintPl": "Dobierz formę czasownika modalnego do osoby.", "postAttemptExplanationPl": "Vous voulez travailler.", "errorFocus": ["vouloir_wrong_form"], "errorTags": ["modal_wrong_form", "vouloir_wrong_form"], "generated": false
+  },
+  {
+    "id": "modal-gui-007", "moduleId": "modal-verbs", "phase": "guided", "type": "cloze", "difficulty": 1,
+    "promptPl": "Uzupełnij: Tu ___ étudier. (devoir)", "expectedAnswer": "dois", "correctAnswer": "dois", "acceptedAnswers": ["dois"], "targetGrammar": ["modal-verbs"], "grammarTargets": ["devoir_present_tu_dois"], "modalLemma": "devoir", "modalSubject": "tu", "modalInfinitive": "étudier",
+    "preAttemptHintPl": "Dobierz formę devoir do osoby.", "postAttemptExplanationPl": "Tu dois étudier.", "errorFocus": ["devoir_wrong_form"], "errorTags": ["modal_wrong_form", "devoir_wrong_form"], "generated": false
+  },
+  {
+    "id": "modal-gui-008", "moduleId": "modal-verbs", "phase": "guided", "type": "cloze", "difficulty": 2,
+    "promptPl": "Uzupełnij: Nous ___ regarder le film. (devoir)", "expectedAnswer": "devons", "correctAnswer": "devons", "acceptedAnswers": ["devons"], "targetGrammar": ["modal-verbs"], "grammarTargets": ["devoir_present_nous_devons"], "modalLemma": "devoir", "modalSubject": "nous", "modalInfinitive": "regarder",
+    "preAttemptHintPl": "Devoir zmienia formę wraz z podmiotem.", "postAttemptExplanationPl": "Nous devons regarder le film.", "errorFocus": ["devoir_wrong_form"], "errorTags": ["modal_wrong_form", "devoir_wrong_form"], "generated": false
+  },
+  {
+    "id": "modal-gui-009", "moduleId": "modal-verbs", "phase": "guided", "type": "short_answer", "kind": "error_correction", "difficulty": 2,
+    "promptPl": "Popraw zdanie: Ils doit étudier.", "expectedAnswer": "Ils doivent étudier.", "correctAnswer": "Ils doivent étudier.", "acceptedAnswers": ["Ils doivent étudier.", "Ils doivent étudier"], "targetGrammar": ["modal-verbs"], "grammarTargets": ["devoir_present_ils_doivent", "modal_subject_agreement"], "modalLemma": "devoir", "modalSubject": "ils", "modalInfinitive": "étudier",
+    "preAttemptHintPl": "Zmień tylko to, co nie pasuje do podmiotu lub reguły modalnej.", "postAttemptExplanationPl": "Dla ils forma devoir to doivent: Ils doivent étudier.", "errorFocus": ["modal_subject_form_mismatch"], "errorTags": ["modal_wrong_form", "modal_subject_form_mismatch", "devoir_wrong_form"], "generated": false
+  },
+  {
+    "id": "modal-prod-001", "moduleId": "modal-verbs", "phase": "production", "type": "short_answer", "difficulty": 2,
+    "promptPl": "Napisz po francusku: Mogę mówić po francusku.", "expectedAnswer": "Je peux parler français.", "correctAnswer": "Je peux parler français.", "acceptedAnswers": ["Je peux parler français.", "Je peux parler français"], "targetGrammar": ["modal-verbs"], "grammarTargets": ["pouvoir_present_je_peux", "modal_plus_infinitive"], "modalLemma": "pouvoir", "modalSubject": "je", "modalInfinitive": "parler",
+    "preAttemptHintPl": "Odmień modalny do osoby, a drugi czasownik zostaw w bezokoliczniku.", "postAttemptExplanationPl": "Poprawnie: Je peux parler français.", "errorFocus": ["modal_infinitive_required"], "errorTags": ["modal_wrong_form", "modal_infinitive_required"], "generated": false
+  },
+  {
+    "id": "modal-prod-002", "moduleId": "modal-verbs", "phase": "production", "type": "short_answer", "difficulty": 2,
+    "promptPl": "Napisz po francusku: Chcesz pracować.", "expectedAnswer": "Tu veux travailler.", "correctAnswer": "Tu veux travailler.", "acceptedAnswers": ["Tu veux travailler.", "Tu veux travailler"], "targetGrammar": ["modal-verbs"], "grammarTargets": ["vouloir_present_tu_veux", "modal_plus_infinitive"], "modalLemma": "vouloir", "modalSubject": "tu", "modalInfinitive": "travailler",
+    "preAttemptHintPl": "W zdaniu modalnym tylko pierwszy czasownik jest odmieniony.", "postAttemptExplanationPl": "Poprawnie: Tu veux travailler.", "errorFocus": ["modal_infinitive_required"], "errorTags": ["modal_wrong_form", "modal_infinitive_required"], "generated": false
+  },
+  {
+    "id": "modal-prod-003", "moduleId": "modal-verbs", "phase": "production", "type": "short_answer", "difficulty": 2,
+    "promptPl": "Napisz po francusku: On musi studiować.", "expectedAnswer": "Il doit étudier.", "correctAnswer": "Il doit étudier.", "acceptedAnswers": ["Il doit étudier.", "Il doit étudier"], "targetGrammar": ["modal-verbs"], "grammarTargets": ["devoir_present_il_doit", "modal_plus_infinitive"], "modalLemma": "devoir", "modalSubject": "il", "modalInfinitive": "étudier",
+    "lexicalItems": [{"plText": "On", "lexiconId": "pronoun-il", "translationFr": "il", "requiredForm": "Il"}],
+    "preAttemptHintPl": "Dobierz formę modalną do osoby; drugi czasownik pozostaje bezokolicznikiem.", "postAttemptExplanationPl": "Poprawnie: Il doit étudier.", "errorFocus": ["modal_infinitive_required"], "errorTags": ["modal_wrong_form", "modal_infinitive_required"], "generated": false
+  },
+  {
+    "id": "modal-prod-004", "moduleId": "modal-verbs", "phase": "production", "type": "short_answer", "difficulty": 2,
+    "promptPl": "Napisz po francusku: Możemy oglądać film.", "expectedAnswer": "Nous pouvons regarder le film.", "correctAnswer": "Nous pouvons regarder le film.", "acceptedAnswers": ["Nous pouvons regarder le film.", "Nous pouvons regarder le film"], "targetGrammar": ["modal-verbs"], "grammarTargets": ["pouvoir_present_nous_pouvons", "modal_plus_infinitive"], "modalLemma": "pouvoir", "modalSubject": "nous", "modalInfinitive": "regarder",
+    "preAttemptHintPl": "Pierwszy czasownik zgadza się z osobą, a kolejny zachowuje bezokolicznik.", "postAttemptExplanationPl": "Poprawnie: Nous pouvons regarder le film.", "errorFocus": ["modal_infinitive_required"], "errorTags": ["modal_wrong_form", "modal_infinitive_required"], "generated": false
+  },
+  {
+    "id": "modal-prod-005", "moduleId": "modal-verbs", "phase": "production", "type": "short_answer", "difficulty": 2,
+    "promptPl": "Napisz po francusku: Chcecie mówić po francusku.", "expectedAnswer": "Vous voulez parler français.", "correctAnswer": "Vous voulez parler français.", "acceptedAnswers": ["Vous voulez parler français.", "Vous voulez parler français"], "targetGrammar": ["modal-verbs"], "grammarTargets": ["vouloir_present_vous_voulez", "modal_plus_infinitive"], "modalLemma": "vouloir", "modalSubject": "vous", "modalInfinitive": "parler",
+    "preAttemptHintPl": "Pouvoir, vouloir i devoir są nieregularne.", "postAttemptExplanationPl": "Poprawnie: Vous voulez parler français.", "errorFocus": ["modal_infinitive_required"], "errorTags": ["modal_wrong_form", "modal_infinitive_required"], "generated": false
+  },
+  {
+    "id": "modal-prod-006", "moduleId": "modal-verbs", "phase": "production", "type": "short_answer", "difficulty": 2,
+    "promptPl": "Napisz po francusku: One muszą studiować.", "expectedAnswer": "Elles doivent étudier.", "correctAnswer": "Elles doivent étudier.", "acceptedAnswers": ["Elles doivent étudier.", "Elles doivent étudier"], "targetGrammar": ["modal-verbs"], "grammarTargets": ["devoir_present_elles_doivent", "modal_plus_infinitive"], "modalLemma": "devoir", "modalSubject": "elles", "modalInfinitive": "étudier",
+    "lexicalItems": [{"plText": "One", "lexiconId": "pronoun-elles", "translationFr": "elles", "requiredForm": "Elles"}],
+    "preAttemptHintPl": "Sprawdź liczbę podmiotu i zachowaj bezokolicznik drugiego czasownika.", "postAttemptExplanationPl": "Poprawnie: Elles doivent étudier.", "errorFocus": ["modal_infinitive_required"], "errorTags": ["modal_wrong_form", "modal_infinitive_required"], "generated": false
+  },
+  {
+    "id": "modal-check-001", "moduleId": "modal-verbs", "phase": "checkpoint", "type": "cloze", "difficulty": 2,
+    "promptPl": "Uzupełnij: Ils ___ regarder la voiture. (pouvoir)", "expectedAnswer": "peuvent", "correctAnswer": "peuvent", "acceptedAnswers": ["peuvent"], "targetGrammar": ["modal-verbs"], "grammarTargets": ["pouvoir_present_ils_peuvent"], "modalLemma": "pouvoir", "modalSubject": "ils", "modalInfinitive": "regarder",
+    "preAttemptHintPl": "Dobierz formę modalną do podmiotu.", "postAttemptExplanationPl": "Ils peuvent regarder la voiture.", "errorFocus": ["pouvoir_wrong_form"], "errorTags": ["modal_wrong_form", "pouvoir_wrong_form"], "generated": false
+  },
+  {
+    "id": "modal-check-002", "moduleId": "modal-verbs", "phase": "checkpoint", "type": "cloze", "difficulty": 2,
+    "promptPl": "Uzupełnij: Nous ___ étudier. (vouloir)", "expectedAnswer": "voulons", "correctAnswer": "voulons", "acceptedAnswers": ["voulons"], "targetGrammar": ["modal-verbs"], "grammarTargets": ["vouloir_present_nous_voulons"], "modalLemma": "vouloir", "modalSubject": "nous", "modalInfinitive": "étudier",
+    "preAttemptHintPl": "Zacznij od osoby w zdaniu.", "postAttemptExplanationPl": "Nous voulons étudier.", "errorFocus": ["vouloir_wrong_form"], "errorTags": ["modal_wrong_form", "vouloir_wrong_form"], "generated": false
+  },
+  {
+    "id": "modal-check-003", "moduleId": "modal-verbs", "phase": "checkpoint", "type": "cloze", "difficulty": 2,
+    "promptPl": "Uzupełnij: Vous ___ travailler. (devoir)", "expectedAnswer": "devez", "correctAnswer": "devez", "acceptedAnswers": ["devez"], "targetGrammar": ["modal-verbs"], "grammarTargets": ["devoir_present_vous_devez"], "modalLemma": "devoir", "modalSubject": "vous", "modalInfinitive": "travailler",
+    "preAttemptHintPl": "Dobierz formę devoir do podmiotu.", "postAttemptExplanationPl": "Vous devez travailler.", "errorFocus": ["devoir_wrong_form"], "errorTags": ["modal_wrong_form", "devoir_wrong_form"], "generated": false
+  },
+  {
+    "id": "modal-check-004", "moduleId": "modal-verbs", "phase": "checkpoint", "type": "short_answer", "kind": "error_correction", "difficulty": 3,
+    "promptPl": "Popraw zdanie: Je peux parle.", "expectedAnswer": "Je peux parler.", "correctAnswer": "Je peux parler.", "acceptedAnswers": ["Je peux parler.", "Je peux parler"], "targetGrammar": ["modal-verbs"], "grammarTargets": ["modal_infinitive_after_modal"], "modalLemma": "pouvoir", "modalSubject": "je", "modalInfinitive": "parler",
+    "preAttemptHintPl": "Po modalnym sprawdź formę drugiego czasownika.", "postAttemptExplanationPl": "Po peux używamy bezokolicznika parler.", "errorFocus": ["modal_infinitive_required"], "errorTags": ["modal_infinitive_required", "modal_conjugated_second_verb"], "generated": false
+  },
+  {
+    "id": "modal-check-005", "moduleId": "modal-verbs", "phase": "checkpoint", "type": "short_answer", "kind": "error_correction", "difficulty": 3,
+    "promptPl": "Popraw zdanie: Vous voulez parlez français.", "expectedAnswer": "Vous voulez parler français.", "correctAnswer": "Vous voulez parler français.", "acceptedAnswers": ["Vous voulez parler français.", "Vous voulez parler français"], "targetGrammar": ["modal-verbs"], "grammarTargets": ["modal_infinitive_after_modal"], "modalLemma": "vouloir", "modalSubject": "vous", "modalInfinitive": "parler",
+    "preAttemptHintPl": "Tylko czasownik modalny przyjmuje formę osobową.", "postAttemptExplanationPl": "Po voulez zostaje bezokolicznik parler.", "errorFocus": ["modal_infinitive_required"], "errorTags": ["modal_infinitive_required", "modal_conjugated_second_verb"], "generated": false
+  },
+  {
+    "id": "modal-check-006", "moduleId": "modal-verbs", "phase": "checkpoint", "type": "short_answer", "difficulty": 3,
+    "promptPl": "Napisz po francusku: Musimy oglądać film.", "expectedAnswer": "Nous devons regarder le film.", "correctAnswer": "Nous devons regarder le film.", "acceptedAnswers": ["Nous devons regarder le film.", "Nous devons regarder le film"], "targetGrammar": ["modal-verbs"], "grammarTargets": ["devoir_present_nous_devons", "modal_plus_infinitive"], "modalLemma": "devoir", "modalSubject": "nous", "modalInfinitive": "regarder",
+    "preAttemptHintPl": "Odmień modalny do osoby i zachowaj bezokolicznik kolejnego czasownika.", "postAttemptExplanationPl": "Poprawnie: Nous devons regarder le film.", "errorFocus": ["modal_infinitive_required"], "errorTags": ["modal_wrong_form", "modal_infinitive_required"], "generated": false
   }
 ]
