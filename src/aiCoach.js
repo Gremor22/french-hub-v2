@@ -351,7 +351,7 @@ function buildMessages(payload) {
         "Każdy reasonPl: maksymalnie 100 znaków.",
         "Nie powtarzaj fr ani pl — id wystarczy do dopasowania.",
         "Schema:",
-        "{\"items\":[{\"id\":\"\",\"type\":\"unknown|noun|verb|adjective|adverb|preposition|conjunction|expression\",\"verbGroup\":null|\"er\"|\"irregular-or-unknown\",\"gender\":null|\"m\"|\"f\",\"plural\":null,\"lemma\":\"\",\"confidence\":0.0,\"reasonPl\":\"\"}]}",
+        "{\"items\":[{\"id\":\"\",\"type\":\"unknown|noun|verb|adjective|adverb|preposition|conjunction|expression|pronoun|numeral|determiner|interjection\",\"verbGroup\":null|\"er\"|\"irregular-or-unknown\",\"gender\":null|\"m\"|\"f\",\"plural\":null,\"lemma\":\"\",\"confidence\":0.0,\"reasonPl\":\"\"}]}",
         "Dla nieregularnych czasowników używaj verbGroup: irregular-or-unknown.",
         "Nie wymyślaj id spoza listy items w danych użytkownika."
       ].join("\n"),

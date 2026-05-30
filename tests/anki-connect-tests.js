@@ -24,11 +24,19 @@ import { getSafeAiSettingsForLog, callAiCoach, clearAiCoachCache, detectAiRespon
 import {
   ANKI_METADATA_DEFAULT_BATCH_SIZE,
   ANKI_METADATA_MAX_BATCH_SIZE,
+  ANKI_METADATA_TYPES,
+  ANKI_RECOGNITION_ONLY_TYPES,
   buildAnkiMetadataClassificationPayload,
   classifyAnkiMetadataSequential,
   confirmedMetadataFromSuggestion,
+  formatAnkiClassifierSummaryMessage,
+  formatAnkiClassifierUserMessage,
   getAmbiguousAnkiWords,
+  isAnkiClassifierInfrastructureError,
   isSafeAiMetadataSuggestion,
+  logAnkiClassifierBatchResult,
+  logAnkiClassifierStopped,
+  logAnkiClassifierValidationFailed,
   splitAnkiMetadataBatches,
   validateAnkiMetadataClassificationResponse
 } from "../src/ankiMetadataClassifier.js";
@@ -468,15 +476,84 @@ export async function runAnkiConnectTests() {
   ));
   tests.push(assert(
     "invalid AI JSON is rejected safely",
-    validateAnkiMetadataClassificationResponse({ parsedJson: { items: "bad" } }, ["w1"]).ok === false
+    validateAnkiMetadataClassificationResponse({ parsedJson: { items: "bad" } }, ["w1"]).ok === false &&
+      validateAnkiMetadataClassificationResponse({ parsedJson: { items: "bad" } }, ["w1"]).error === "missing_items_array"
+  ));
+  const acceptType = (fr, pl, id, type) => {
+    const validated = validateAnkiMetadataClassificationResponse({
+      parsedJson: { items: [{ id, type, verbGroup: null, gender: null, confidence: 0.9, reasonPl: "ok" }] }
+    }, [id], new Map([[id, { id, fr, pl }]]));
+    const confirmed = confirmedMetadataFromSuggestion(validated.items[0], { id, fr, pl });
+    return { validated, confirmed };
+  };
+  const jeResult = acceptType("je", "ja", "w-je", "pronoun");
+  const dixResult = acceptType("dix", "dziesięć", "w-dix", "numeral");
+  const monResult = acceptType("mon", "mój", "w-mon", "determiner");
+  const bonjourResult = acceptType("bonjour", "dzień dobry", "w-bonjour", "interjection");
+  tests.push(assert("je → pronoun is accepted", jeResult.validated.ok && jeResult.validated.items[0].type === "pronoun"));
+  tests.push(assert("dix → numeral is accepted", dixResult.validated.ok && dixResult.validated.items[0].type === "numeral"));
+  tests.push(assert("mon → determiner is accepted", monResult.validated.ok && monResult.validated.items[0].type === "determiner"));
+  tests.push(assert("bonjour → interjection is accepted", bonjourResult.validated.ok && bonjourResult.validated.items[0].type === "interjection"));
+  tests.push(assert(
+    "new metadata types stay recognition-only",
+    [jeResult, dixResult, monResult, bonjourResult].every((entry) =>
+      entry.confirmed.practiceStatus === "recognition-only" && entry.confirmed.usableForSentences === false
+    )
   ));
   tests.push(assert(
-    "unknown enum values are rejected safely",
-    validateAnkiMetadataClassificationResponse({
-      parsedJson: {
-        items: [{ id: "w1", type: "superverb", verbGroup: null, gender: null, confidence: 0.9, reasonPl: "x" }]
-      }
-    }, ["w1"], new Map([["w1", { id: "w1", fr: "prendre", pl: "brać" }]])).ok === false
+    "new types never generate sentence exercises",
+    [jeResult, dixResult, monResult, bonjourResult].every((entry) => {
+      const word = enrichAnkiWordMetadata({
+        ...entry.confirmed,
+        metadataSource: "manual",
+        metadataEdited: true
+      });
+      const practice = generateAnkiPracticeSet({
+        words: [word],
+        count: 6,
+        mode: "mixed_review",
+        certifiedGrammar: certified
+      });
+      return practice.length > 0 && !practice.some((exercise) => exercise.kind === "sentence");
+    })
+  ));
+  tests.push(assert(
+    "unsupported enum values are rejected per item without failing the batch",
+    (() => {
+      const validated = validateAnkiMetadataClassificationResponse({
+        parsedJson: {
+          items: [{ id: "w1", type: "superverb", verbGroup: null, gender: null, confidence: 0.9, reasonPl: "x" }]
+        }
+      }, ["w1"], new Map([["w1", { id: "w1", fr: "prendre", pl: "brać" }]]));
+      return validated.ok === true &&
+        validated.items.length === 0 &&
+        validated.rejectedSuggestions.length === 1 &&
+        validated.rejectedSuggestions[0].errorCode === "unsupported_type";
+    })()
+  ));
+  const partialBatchWords = Array.from({ length: 8 }, (_, index) => ({
+    id: `partial-${index}`,
+    fr: `mot${index}`,
+    pl: `slowo${index}`,
+    type: "unknown"
+  }));
+  const partialValidated = validateAnkiMetadataClassificationResponse({
+    parsedJson: {
+      items: partialBatchWords.map((word, index) => ({
+        id: word.id,
+        type: index === 0 ? "superverb" : "noun",
+        gender: index === 0 ? null : "m",
+        verbGroup: null,
+        confidence: 0.8,
+        reasonPl: "ok"
+      }))
+    }
+  }, partialBatchWords.map((word) => word.id), new Map(partialBatchWords.map((word) => [word.id, word])));
+  tests.push(assert(
+    "one invalid item does not discard seven valid items in the same batch",
+    partialValidated.ok === true &&
+      partialValidated.items.length === 7 &&
+      partialValidated.rejectedSuggestions.length === 1
   ));
   const riskySuggestion = {
     id: "w1",
@@ -646,6 +723,75 @@ export async function runAnkiConnectTests() {
     withRetry.length > intensiveSet.length &&
       withRetry.some((exercise, index) => index > 4 && exercise.sourceWordIds?.[0] === "leech-1")
   ));
+  let partialSequentialBatches = 0;
+  const partialSequentialWords = [
+    ...Array.from({ length: 8 }, (_, index) => ({ id: `seq-partial-${index}`, fr: `a${index}`, pl: `b${index}`, type: "unknown" })),
+    ...Array.from({ length: 3 }, (_, index) => ({ id: `seq-later-${index}`, fr: `c${index}`, pl: `d${index}`, type: "unknown" }))
+  ];
+  const partialSequential = await classifyAnkiMetadataSequential(
+    partialSequentialWords,
+    async (payload) => {
+      partialSequentialBatches += 1;
+      return {
+        ok: true,
+        parsedJson: {
+          items: payload.items.map((item, index) => ({
+            id: item.id,
+            type: partialSequentialBatches === 1 && index === 0 ? "superverb" : "pronoun",
+            confidence: 0.8,
+            reasonPl: "ok"
+          }))
+        },
+        rawText: "{}"
+      };
+    },
+    { aiCoachEnabled: true, aiProvider: "groq", aiApiKey: "k", aiModel: "m" },
+    { batchSize: 8 }
+  );
+  tests.push(assert(
+    "one invalid item does not stop later batches",
+    partialSequential.ok === true &&
+      partialSequential.items.length === 10 &&
+      partialSequential.rejectedSuggestions.length === 1 &&
+      partialSequentialBatches === 2
+  ));
+  tests.push(assert(
+    "rejected item diagnostics are preserved",
+    partialSequential.rejectedSuggestions[0]?.id === "seq-partial-0" &&
+      partialSequential.rejectedSuggestions[0]?.errorCode === "unsupported_type" &&
+      partialSequential.rejectedSuggestions[0]?.firstInvalidField === "type"
+  ));
+  tests.push(assert(
+    "classifier summary message uses accepted and rejected counts",
+    formatAnkiClassifierSummaryMessage(3, 2) === "Zebrano 3 poprawnych sugestii. Pominięto 2 problematycznych propozycji."
+  ));
+  tests.push(assert(
+    "supported metadata type enum includes expanded types",
+    ["pronoun", "numeral", "determiner", "interjection"].every((type) => ANKI_METADATA_TYPES.has(type)) &&
+      ANKI_RECOGNITION_ONLY_TYPES.has("pronoun")
+  ));
+  tests.push(assert(
+    "infrastructure error still stops classification safely",
+    isAnkiClassifierInfrastructureError("ai_invalid_json") &&
+      isAnkiClassifierInfrastructureError("ai_rate_limit") &&
+      !isAnkiClassifierInfrastructureError("unsupported_type")
+  ));
+  tests.push(assert(
+    "local practice continues after partial item rejection",
+    generateAnkiPracticeSet({ words: partialSequentialWords, count: 2, mode: "mixed_review" }).length > 0
+  ));
+  tests.push(assert(
+    "sentence-generation gate is not weakened for risky AI verbs",
+    !isSafeAiMetadataSuggestion(riskySuggestion, localWord)
+  ));
+  const aiCoachSource = await import("node:fs").then((fs) =>
+    fs.readFileSync(new URL("../src/aiCoach.js", import.meta.url), "utf8")
+  );
+  tests.push(assert(
+    "AI enum prompt contains all supported types",
+    [...ANKI_METADATA_TYPES].every((type) => aiCoachSource.includes(type))
+  ));
+
   tests.push(assert(
     "praktyka nie mutuje mastery gramatyki",
     JSON.stringify(progressStore.getState()) === beforeProgress
@@ -661,6 +807,75 @@ export async function runAnkiConnectTests() {
   tests.push(assert(
     "nie wprowadzono ścieżki walidacji AI",
     typeof validateFrenchResponse === "function" && !validateFrenchResponse.toString().includes("callAiCoach")
+  ));
+
+  const debugLogs = [];
+  const debugWarns = [];
+  const originalDebug = console.debug;
+  const originalWarn = console.warn;
+  console.debug = (...args) => {
+    if (args[0] === "[Anki AI batch result]") debugLogs.push(args[1]);
+    originalDebug(...args);
+  };
+  console.warn = (...args) => {
+    if (args[0] === "[Anki AI classifier validation failed]") debugWarns.push(args[1]);
+    if (args[0] === "[Anki AI classifier item rejected]") debugWarns.push(args[1]);
+    if (args[0] === "[Anki AI classifier stopped]") debugWarns.push(args[1]);
+    originalWarn(...args);
+  };
+  logAnkiClassifierBatchResult({
+    batchIndex: 1,
+    totalBatches: 2,
+    itemCount: 3,
+    aiCoachOk: true,
+    parsedItemsCount: 3,
+    acceptedSuggestionsCount: 3,
+    rejectedSuggestionsCount: 0,
+    errorCode: null,
+    validationIssueSummary: null
+  });
+  logAnkiClassifierValidationFailed({
+    errorCode: "unsupported_type",
+    batchIndex: 2,
+    totalBatches: 2,
+    itemCount: 3,
+    validationIssueSummary: "Nieobsługiwany type: foo",
+    firstInvalidItemId: "w1",
+    firstInvalidField: "type",
+    receivedValue: "foo",
+    allowedValues: "noun|verb"
+  });
+  logAnkiClassifierStopped({
+    errorCode: "ai_invalid_json",
+    completedBatches: 1,
+    totalBatches: 3,
+    collectedSuggestionsCount: 5
+  });
+  console.debug = originalDebug;
+  console.warn = originalWarn;
+  tests.push(assert(
+    "classifier logs one success batch result",
+    debugLogs.length === 1 && debugLogs[0].acceptedSuggestionsCount === 3
+  ));
+  tests.push(assert(
+    "classifier logs item-level validation failures",
+    debugWarns.some((entry) => entry.errorCode === "unsupported_type" && entry.firstInvalidField === "type")
+  ));
+  tests.push(assert(
+    "classifier logs one stopped classification",
+    debugWarns.some((entry) => entry.errorCode === "ai_invalid_json" && entry.collectedSuggestionsCount === 5)
+  ));
+  tests.push(assert(
+    "debug UI suffix shows error code",
+    formatAnkiClassifierUserMessage("AI zwróciło nieobsługiwany format danych.", "unsupported_type", true) ===
+      "AI zwróciło nieobsługiwany format danych. [unsupported_type]" &&
+      formatAnkiClassifierUserMessage("AI zwróciło nieobsługiwany format danych.", "unsupported_type", false) ===
+      "AI zwróciło nieobsługiwany format danych."
+  ));
+  const classifierLogText = JSON.stringify(debugLogs) + JSON.stringify(debugWarns);
+  tests.push(assert(
+    "classifier diagnostics do not log API key",
+    !classifierLogText.includes("secret-key") && !classifierLogText.includes("apiKey")
   ));
 
   console.table(tests);

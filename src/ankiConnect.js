@@ -129,9 +129,15 @@ function lookupKnownGender(value, lexicon = []) {
   return entry?.gender || null;
 }
 
+const RECOGNITION_ONLY_WORD_TYPES = new Set([
+  "unknown", "adverb", "preposition", "conjunction", "expression",
+  "pronoun", "numeral", "determiner", "interjection"
+]);
+
 export function isMetadataSufficientForSafeSentences(word) {
   const fr = normalizeAnswer(word?.fr || "");
   if (!fr || !cleanAnkiField(word?.pl)) return false;
+  if (RECOGNITION_ONLY_WORD_TYPES.has(word.type)) return false;
   if (word.type === "noun" && word.gender && CONTROLLED_NOUNS.has(fr)) return true;
   if (word.type === "verb" && word.verbGroup === "er" && CONTROLLED_ER_VERBS.has(fr)) return true;
   return false;
@@ -195,6 +201,10 @@ export function getAnkiWordPracticeStatus(word) {
       usableForSentences: false,
       practiceable: false
     };
+  }
+
+  if (RECOGNITION_ONLY_WORD_TYPES.has(word.type)) {
+    practiceStatus = "recognition-only";
   }
 
   if (practiceStatus === "sentence-ready" && !isMetadataSufficientForSafeSentences(word)) {

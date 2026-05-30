@@ -11,9 +11,13 @@ import {
   normalizeAiResponse
 } from "./aiCoach.js";
 import {
+  ANKI_METADATA_TYPE_OPTIONS,
   classifyAnkiMetadataSequential,
   confirmedMetadataFromSuggestion,
+  formatAnkiClassifierSummaryMessage,
+  formatAnkiClassifierUserMessage,
   getAmbiguousAnkiWords,
+  isAnkiClassifierInfrastructureError,
   isSafeAiMetadataSuggestion
 } from "./ankiMetadataClassifier.js";
 import {
@@ -385,7 +389,9 @@ export class UI {
       practiceMessage: "",
       practiceMode: "mixed_review",
       aiSuggestions: [],
-      aiClassificationMessage: ""
+      aiClassificationMessage: "",
+      aiRejectedSuggestions: [],
+      aiClassificationDiagnosticsOpen: false
     };
     this.appState = {
       currentView: "module",
@@ -1538,7 +1544,7 @@ export class UI {
         <td>${escapeHtml(word.pl)}</td>
         <td>
           <select data-anki-edit="type">
-            ${["unknown", "noun", "verb", "adjective", "expression"].map((type) => `<option value="${type}" ${word.type === type ? "selected" : ""}>${type}</option>`).join("")}
+            ${ANKI_METADATA_TYPE_OPTIONS.map(([value, label]) => `<option value="${value}" ${word.type === value ? "selected" : ""}>${label}</option>`).join("")}
           </select>
         </td>
         <td>
@@ -1647,6 +1653,22 @@ export class UI {
             ${this.ankiState.aiSuggestions.length ? `<button class="secondary-action" data-ai-suggestion-action="approve-safe">Zatwierdź bezpieczne propozycje zbiorczo</button>` : ""}
           </div>
           ${this.ankiState.aiClassificationMessage ? `<p class="feedback neutral">${escapeHtml(this.ankiState.aiClassificationMessage)}</p>` : ""}
+          ${this.shouldShowDebug() && this.ankiState.aiRejectedSuggestions?.length ? `
+            <details ${this.ankiState.aiClassificationDiagnosticsOpen ? "open" : ""} data-anki-classifier-diagnostics>
+              <summary>Pominięte propozycje AI (${this.ankiState.aiRejectedSuggestions.length})</summary>
+              <ul class="muted">
+                ${this.ankiState.aiRejectedSuggestions.map((entry) => `
+                  <li>
+                    <strong>${escapeHtml(entry.id || "—")}</strong>
+                    — ${escapeHtml(entry.errorCode || "unknown")}
+                    ${entry.firstInvalidField ? ` · pole: ${escapeHtml(entry.firstInvalidField)}` : ""}
+                    ${entry.receivedValue != null ? ` · wartość: ${escapeHtml(String(entry.receivedValue))}` : ""}
+                    ${entry.validationIssueSummary ? ` · ${escapeHtml(entry.validationIssueSummary)}` : ""}
+                  </li>
+                `).join("")}
+              </ul>
+            </details>
+          ` : ""}
           ${this.ankiState.aiSuggestions.length ? `
             <h3>Sugestie AI do sprawdzenia</h3>
             <p class="field-hint">Sugestie AI nie włączają automatycznie ćwiczeń zdaniowych. Lokalne reguły bezpieczeństwa mają pierwszeństwo.</p>
@@ -1766,38 +1788,63 @@ export class UI {
               return;
             }
             this.ankiState.aiClassificationMessage = "Klasyfikowanie: paczka 0 z ?";
+            this.ankiState.aiRejectedSuggestions = [];
             this.renderAnki();
             const existingSuggestions = [...(this.ankiState.aiSuggestions || [])];
+            const showClassifierDebug = this.shouldShowDebug();
             const result = await classifyAnkiMetadataSequential(words, callAiCoach, this.settings, {
               onProgress: ({ batchIndex, totalBatches }) => {
                 this.ankiState.aiClassificationMessage = `Klasyfikowanie: paczka ${batchIndex} z ${totalBatches}`;
                 this.renderAnki();
               }
             });
-            if (result.error === "ai_truncated_response") {
-              this.ankiState.aiSuggestions = [...existingSuggestions, ...result.items];
-              this.ankiState.aiClassificationMessage = result.items.length
-                ? `Odpowiedź AI została ucięta w paczce ${result.stoppedAtBatch}/${result.totalBatches}. Zachowano ${result.items.length} wcześniejszych sugestii. Spróbuj ponownie; aplikacja zmniejszy paczkę słów.`
-                : "Odpowiedź AI została ucięta. Spróbuj ponownie; aplikacja zmniejszy paczkę słów.";
+            const mergedAccepted = [...existingSuggestions, ...(result.items || [])];
+            const mergedRejected = [
+              ...(this.ankiState.aiRejectedSuggestions || []),
+              ...(result.rejectedSuggestions || [])
+            ];
+            this.ankiState.aiSuggestions = mergedAccepted;
+            this.ankiState.aiRejectedSuggestions = mergedRejected;
+            const acceptedCount = mergedAccepted.length;
+            const rejectedCount = mergedRejected.length;
+            if (!result.ok && isAnkiClassifierInfrastructureError(result.error)) {
+              const summary = acceptedCount || rejectedCount
+                ? formatAnkiClassifierSummaryMessage(acceptedCount, rejectedCount)
+                : null;
+              if (result.error === "ai_truncated_response") {
+                this.ankiState.aiClassificationMessage = formatAnkiClassifierUserMessage(
+                  summary
+                    ? `${summary} Odpowiedź AI została ucięta w paczce ${result.stoppedAtBatch}/${result.totalBatches}. Spróbuj ponownie; aplikacja zmniejszy paczkę słów.`
+                    : "Odpowiedź AI została ucięta. Spróbuj ponownie; aplikacja zmniejszy paczkę słów.",
+                  result.error,
+                  showClassifierDebug
+                );
+              } else {
+                this.ankiState.aiClassificationMessage = formatAnkiClassifierUserMessage(
+                  summary
+                    ? `${summary} Nie udało się dokończyć klasyfikacji (paczka ${result.stoppedAtBatch}/${result.totalBatches}). Lokalna praktyka słownictwa nadal działa.`
+                    : "Nie udało się odczytać odpowiedzi AI. Lokalna praktyka słownictwa nadal działa.",
+                  result.error,
+                  showClassifierDebug
+                );
+              }
               this.renderAnki();
               return;
             }
-            if (!result.ok || !result.items.length) {
-              this.ankiState.aiSuggestions = [...existingSuggestions, ...(result.items || [])];
-              this.ankiState.aiClassificationMessage = result.items?.length
-                ? `Częściowy wynik: ${result.items.length} sugestii. Nie udało się odczytać odpowiedzi AI dla późniejszej paczki. Lokalna praktyka słownictwa nadal działa.`
-                : "Nie udało się odczytać odpowiedzi AI. Lokalna praktyka słownictwa nadal działa.";
-              this.renderAnki();
-              return;
+            this.ankiState.aiClassificationMessage = formatAnkiClassifierSummaryMessage(acceptedCount, rejectedCount);
+            if (acceptedCount) {
+              this.ankiState.aiClassificationMessage += ` (${result.totalBatches} paczek).`;
             }
-            this.ankiState.aiSuggestions = [...existingSuggestions, ...result.items];
-            this.ankiState.aiClassificationMessage = `Otrzymano ${result.items.length} sugestii do sprawdzenia (${result.totalBatches} paczek).`;
             this.renderAnki();
           }
         } catch (error) {
           console.warn("[AnkiConnect UI] action failed", { action, code: error.code || "anki_unavailable" });
           if (action === "classify-ai") {
-            this.ankiState.aiClassificationMessage = "Klasyfikacja AI jest chwilowo niedostępna. Lokalna praktyka słownictwa nadal działa.";
+            this.ankiState.aiClassificationMessage = formatAnkiClassifierUserMessage(
+              "Klasyfikacja AI jest chwilowo niedostępna. Lokalna praktyka słownictwa nadal działa.",
+              "ai_connection_failed",
+              this.shouldShowDebug()
+            );
             this.renderAnki();
           } else {
             this.showAnkiMessage("Nie udało się połączyć z Anki. Upewnij się, że Anki jest otwarte i AnkiConnect działa.", false);
