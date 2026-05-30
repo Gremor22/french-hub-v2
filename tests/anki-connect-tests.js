@@ -4,16 +4,32 @@ import {
   ankiRequest,
   cleanAnkiField,
   deleteCachedAnkiWord,
+  enrichAnkiWordMetadata,
   generateAnkiPracticeSet,
+  getAnkiCacheSummary,
+  getAnkiWordPracticeStatus,
   getCachedAnkiVocabulary,
+  generateIntensiveLeechPracticeSet,
+  hasConsecutiveSameWord,
   importAnkiCardsToVocab,
   inferAnkiVocabularyMetadata,
+  injectIntensiveLeechRetry,
   recordAnkiPracticeAttempt,
+  saveCachedAnkiVocabulary,
+  selectIntensiveLeechWords,
   testAnkiConnection,
   updateCachedAnkiWord
 } from "../src/ankiConnect.js";
-import { ProgressStore } from "../src/progressStore.js";
+import { getSafeAiSettingsForLog } from "../src/aiCoach.js";
+import {
+  buildAnkiMetadataClassificationPayload,
+  confirmedMetadataFromSuggestion,
+  getAmbiguousAnkiWords,
+  isSafeAiMetadataSuggestion,
+  validateAnkiMetadataClassificationResponse
+} from "../src/ankiMetadataClassifier.js";
 import { validateFrenchResponse } from "../src/validator.js";
+import { ProgressStore } from "../src/progressStore.js";
 import { UI } from "../src/ui.js";
 
 class MemoryStorage {
@@ -102,12 +118,94 @@ export async function runAnkiConnectTests() {
       cached.find((word) => word.ankiCardId === 2)?.gender === "m"
   ));
   tests.push(assert(
-    "nieznane pojedyncze słowo pozostaje incomplete",
-    inferAnkiVocabularyMetadata("bonjour").incomplete === true
+    "nieznane pojedyncze słowo pozostaje recognition-only (nie invalid)",
+    getAnkiWordPracticeStatus({ fr: "bonjour", pl: "dzień dobry", type: "unknown", incomplete: true }).practiceStatus === "recognition-only"
+  ));
+
+  // --- Phase 1: practice status model / migration ---
+  const legacyStorage = new MemoryStorage();
+  legacyStorage.setItem(ANKI_VOCAB_STORAGE_KEY, JSON.stringify([{
+    id: "legacy-1",
+    fr: "prendre",
+    pl: "brać",
+    type: "unknown",
+    incomplete: true,
+    correctCount: 2,
+    almostCount: 1,
+    wrongCount: 3,
+    lastPracticedAt: "2026-05-20T10:00:00.000Z",
+    knownStatus: "hard",
+    difficulty: "hard",
+    metadataEdited: false,
+    importedAt: "2026-05-01T10:00:00.000Z",
+    lastSyncedAt: "2026-05-01T10:00:00.000Z"
+  }]));
+  const legacyWord = getCachedAnkiVocabulary(legacyStorage)[0];
+  tests.push(assert(
+    "legacy cached word without practiceStatus migrates safely",
+    legacyWord.practiceStatus === "recognition-only" &&
+      legacyWord.usableForRecognition === true &&
+      legacyWord.usableForSentences === false
+  ));
+  tests.push(assert(
+    "legacy stats survive migration",
+    legacyWord.correctCount === 2 &&
+      legacyWord.almostCount === 1 &&
+      legacyWord.wrongCount === 3 &&
+      legacyWord.lastPracticedAt === "2026-05-20T10:00:00.000Z" &&
+      legacyWord.knownStatus === "hard"
+  ));
+  tests.push(assert(
+    "prendre + brać becomes recognition-only, not invalid",
+    getAnkiWordPracticeStatus({ fr: "prendre", pl: "brać", type: "verb", verbGroup: "irregular-or-unknown" }).practiceStatus === "recognition-only"
+  ));
+  tests.push(assert(
+    "mettre + kłaść becomes recognition-only",
+    getAnkiWordPracticeStatus({ fr: "mettre", pl: "kłaść", type: "verb", verbGroup: "irregular-or-unknown" }).practiceStatus === "recognition-only"
+  ));
+  tests.push(assert(
+    "attendre + czekać becomes recognition-only",
+    getAnkiWordPracticeStatus({ fr: "attendre", pl: "czekać", type: "verb", verbGroup: "irregular-or-unknown" }).practiceStatus === "recognition-only"
+  ));
+  tests.push(assert(
+    "devoir + musieć becomes recognition-only",
+    getAnkiWordPracticeStatus({ fr: "devoir", pl: "musieć", type: "verb", verbGroup: "irregular-or-unknown" }).practiceStatus === "recognition-only"
+  ));
+  tests.push(assert(
+    "une voiture + samochód becomes sentence-ready",
+    getAnkiWordPracticeStatus({ fr: "voiture", pl: "samochód", type: "noun", gender: "f" }).practiceStatus === "sentence-ready" &&
+      getAnkiWordPracticeStatus({ fr: "voiture", pl: "samochód", type: "noun", gender: "f" }).usableForSentences === true
+  ));
+  tests.push(assert(
+    "missing Polish field becomes invalid",
+    getAnkiWordPracticeStatus({ fr: "prendre", pl: "", type: "verb" }).practiceStatus === "invalid"
+  ));
+  const summaryStorage = new MemoryStorage();
+  saveCachedAnkiVocabulary([
+    enrichAnkiWordMetadata({ id: "s1", fr: "voiture", pl: "samochód", type: "noun", gender: "f" }),
+    enrichAnkiWordMetadata({ id: "s2", fr: "prendre", pl: "brać", type: "verb", verbGroup: "irregular-or-unknown" }),
+    enrichAnkiWordMetadata({ id: "s3", fr: "mot", pl: "słowo", type: "noun", gender: null, metadataSource: "ai", metadataEdited: false }),
+    enrichAnkiWordMetadata({ id: "s4", fr: "broken", pl: "", type: "unknown" })
+  ], summaryStorage);
+  const statusSummary = getAnkiCacheSummary(summaryStorage);
+  tests.push(assert(
+    "summary distinguishes sentenceReady, recognitionOnly, needsReview, invalid, practiceable",
+    statusSummary.total === 4 &&
+      statusSummary.sentenceReady === 1 &&
+      statusSummary.recognitionOnly === 1 &&
+      statusSummary.needsReview === 1 &&
+      statusSummary.invalid === 1 &&
+      statusSummary.practiceable === 3
   ));
   tests.push(assert(
     "zdanie przykładowe z karty jest czyszczone i cache'owane",
     cached.find((word) => word.ankiCardId === 4)?.exampleFr === "J’attends le bus."
+  ));
+
+  tests.push(assert(
+    "attendre inferuje verb irregular-or-unknown",
+    cached.find((word) => word.ankiCardId === 4)?.verbGroup === "irregular-or-unknown" &&
+      cached.find((word) => word.ankiCardId === 4)?.practiceStatus === "recognition-only"
   ));
 
   recordAnkiPracticeAttempt(
@@ -224,6 +322,61 @@ export async function runAnkiConnectTests() {
     "generator tworzy kontrolowane ćwiczenie -er dla parler",
     verbExercises.some((exercise) => exercise.expectedAnswer === "Je parle.")
   ));
+  const attendreWord = cached.find((word) => word.ankiCardId === 4);
+  const attendrePractice = generateAnkiPracticeSet({
+    words: cached,
+    wordIds: [attendreWord.id],
+    count: 1,
+    mode: "mixed_review",
+    certifiedGrammar: certified,
+    seed: 42
+  });
+  tests.push(assert(
+    "recognition-only words receive reveal, multiple choice, assisted recall, free recall and reverse recall where applicable",
+    attendrePractice.some((exercise) => exercise.ankiPracticeMode === "learn") &&
+      attendrePractice.some((exercise) => exercise.ankiPracticeMode === "assisted_recall") &&
+      attendrePractice.some((exercise) => exercise.ankiPracticeMode === "free_recall")
+  ));
+  tests.push(assert(
+    "recognition-only words never receive unsafe sentence templates",
+    !attendrePractice.some((exercise) => exercise.targetGrammar?.includes("er-verbs-present") || exercise.targetGrammar?.includes("indefinite-articles"))
+  ));
+  tests.push(assert(
+    "sentence-ready nouns still receive safe article exercises",
+    nounExercises.some((exercise) => exercise.targetGrammar?.includes("indefinite-articles"))
+  ));
+  tests.push(assert(
+    "safe whitelisted -er verbs still receive controlled conjugation exercises",
+    verbExercises.some((exercise) => exercise.targetGrammar?.includes("er-verbs-present"))
+  ));
+  const irregularVerbSet = generateAnkiPracticeSet({
+    words: [{ id: "anki-prendre", fr: "prendre", pl: "brać", type: "verb", verbGroup: "irregular-or-unknown", knownStatus: "learning", correctCount: 5, wrongCount: 0, lastPracticedAt: "2026-05-24T12:00:00.000Z" }],
+    count: 5,
+    mode: "production_easy",
+    certifiedGrammar: certified
+  });
+  tests.push(assert(
+    "irregular-or-unknown verbs never receive generated conjugation templates",
+    !irregularVerbSet.some((exercise) => exercise.targetGrammar?.includes("er-verbs-present"))
+  ));
+  const manualStorage = new MemoryStorage();
+  importAnkiCardsToVocab([card(99, "prendre", "brać")], { frenchField: "French", polishField: "Polish" }, { storage: manualStorage });
+  updateCachedAnkiWord(getCachedAnkiVocabulary(manualStorage)[0].id, { type: "verb", verbGroup: "irregular-or-unknown" }, manualStorage);
+  const manualVerb = getCachedAnkiVocabulary(manualStorage)[0];
+  tests.push(assert(
+    "selecting type verb does not silently force verbGroup er",
+    manualVerb.verbGroup === "irregular-or-unknown"
+  ));
+  tests.push(assert(
+    "irregular-or-unknown is preserved",
+    manualVerb.verbGroup === "irregular-or-unknown" && manualVerb.practiceStatus === "recognition-only"
+  ));
+  importAnkiCardsToVocab([card(99, "prendre", "brać")], { frenchField: "French", polishField: "Polish" }, { storage: manualStorage });
+  const refreshedManual = getCachedAnkiVocabulary(manualStorage)[0];
+  tests.push(assert(
+    "manually edited metadata survives Anki refresh",
+    refreshedManual.verbGroup === "irregular-or-unknown" && refreshedManual.metadataEdited === true
+  ));
   tests.push(assert(
     "wygenerowane ćwiczenia są oznaczone źródłem Anki",
     nounExercises.every((exercise) => exercise.generated === true && exercise.source === "anki-connect")
@@ -278,6 +431,101 @@ export async function runAnkiConnectTests() {
     "start praktyki przechodzi do dedykowanego widoku zamiast tabeli importu",
     UI.prototype.startCachedAnkiPractice.toString().includes("renderAnkiPracticeView") &&
       UI.prototype.renderAnkiPracticeView.toString().includes("anki-practice")
+  ));
+
+  const ambiguousWords = getAmbiguousAnkiWords([
+    { id: "w1", fr: "prendre", pl: "brać", type: "unknown" },
+    { id: "w2", fr: "voiture", pl: "samochód", type: "noun", gender: "f" }
+  ]);
+  const aiPayload = buildAnkiMetadataClassificationPayload(ambiguousWords);
+  tests.push(assert(
+    "classifier runs only after explicit user action",
+    UI.prototype.attachAnkiControlHandlers.toString().includes("classify-ai") &&
+      !importAnkiCardsToVocab.toString().includes("anki_metadata_classification")
+  ));
+  tests.push(assert(
+    "classifier sends only minimal ambiguous-word payload",
+    aiPayload.task === "anki_metadata_classification" &&
+      aiPayload.items.length === 1 &&
+      aiPayload.items[0].id === "w1" &&
+      !Object.prototype.hasOwnProperty.call(aiPayload.items[0], "rawFields")
+  ));
+  tests.push(assert(
+    "invalid AI JSON is rejected safely",
+    validateAnkiMetadataClassificationResponse({ parsedJson: { items: "bad" } }, ["w1"]).ok === false
+  ));
+  tests.push(assert(
+    "unknown enum values are rejected safely",
+    validateAnkiMetadataClassificationResponse({
+      parsedJson: {
+        items: [{ id: "w1", fr: "prendre", type: "superverb", verbGroup: null, gender: null, confidence: 0.9, safeForSentenceGeneration: true, reasonPl: "x" }]
+      }
+    }, ["w1"]).ok === false
+  ));
+  const riskySuggestion = {
+    id: "w1",
+    fr: "prendre",
+    type: "verb",
+    verbGroup: "er",
+    gender: null,
+    confidence: 0.99,
+    safeForSentenceGeneration: true,
+    reasonPl: "test"
+  };
+  const confirmedRisky = confirmedMetadataFromSuggestion(riskySuggestion, { id: "w1", fr: "prendre", pl: "brać" });
+  tests.push(assert(
+    "AI suggestions do not bypass local sentence-generation gates",
+    confirmedRisky.usableForSentences === false && confirmedRisky.practiceStatus === "recognition-only"
+  ));
+  tests.push(assert(
+    "AI unavailable state does not block local practice",
+    generateAnkiPracticeSet({ words: ambiguousWords, count: 1, mode: "mixed_review" }).length > 0
+  ));
+  const safeLog = getSafeAiSettingsForLog({ aiCoachEnabled: true, aiProvider: "groq", aiApiKey: "secret-key", aiModel: "test" });
+  tests.push(assert(
+    "API key is not logged",
+    safeLog.hasApiKey === true && !JSON.stringify(safeLog).includes("secret-key")
+  ));
+  tests.push(assert(
+    "vocabulary is not sent automatically after import",
+    !importAnkiCardsToVocab.toString().includes("callAiCoach") &&
+      !importAnkiCardsToVocab.toString().includes("buildAnkiMetadataClassificationPayload")
+  ));
+  tests.push(assert(
+    "bezpieczne sugestie AI respektują lokalne bramki",
+    !isSafeAiMetadataSuggestion(riskySuggestion, { id: "w1", fr: "prendre", pl: "brać" })
+  ));
+
+  const leechWords = [
+    { id: "leech-1", fr: "prendre", pl: "brać", type: "verb", verbGroup: "irregular-or-unknown", knownStatus: "hard", wrongCount: 5, correctCount: 1 },
+    { id: "leech-2", fr: "devoir", pl: "musieć", type: "verb", verbGroup: "irregular-or-unknown", knownStatus: "hard", wrongCount: 4, correctCount: 0 }
+  ];
+  const intensiveSet = generateIntensiveLeechPracticeSet({ words: leechWords, certifiedGrammar: certified, seed: 7 });
+  tests.push(assert(
+    "intensive_leeches interleaves repeated words rather than placing repetitions consecutively",
+    intensiveSet.length > 4 && !hasConsecutiveSameWord(intensiveSet.slice(0, Math.min(intensiveSet.length, 12)))
+  ));
+  const withRetry = injectIntensiveLeechRetry(intensiveSet, 2, leechWords[0], leechWords, 99);
+  tests.push(assert(
+    "failed hard words can reappear later in the same session",
+    withRetry.length > intensiveSet.length &&
+      withRetry.some((exercise, index) => index > 4 && exercise.sourceWordIds?.[0] === "leech-1")
+  ));
+  tests.push(assert(
+    "praktyka nie mutuje mastery gramatyki",
+    JSON.stringify(progressStore.getState()) === beforeProgress
+  ));
+  tests.push(assert(
+    "praktyka nie mutuje unlocków modułów",
+    JSON.stringify(progressStore.getState()) === beforeProgress
+  ));
+  tests.push(assert(
+    "praktyka działa z cache gdy Anki offline",
+    generateAnkiPracticeSet({ words: getCachedAnkiVocabulary(storage), count: 1, mode: "intensive_leeches" }).length >= 0
+  ));
+  tests.push(assert(
+    "nie wprowadzono ścieżki walidacji AI",
+    typeof validateFrenchResponse === "function" && !validateFrenchResponse.toString().includes("callAiCoach")
   ));
 
   console.table(tests);

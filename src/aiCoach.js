@@ -235,6 +235,7 @@ export function normalizeAiResponse(raw, task) {
 
 function maxTokensForTask(task) {
   if (task === "test_connection") return 40;
+  if (task === "anki_metadata_classification") return 1200;
   if (task === "session_recommendation" || task === "practice_recommendation") return 220;
   return 180;
 }
@@ -255,6 +256,20 @@ function buildMessages(payload) {
         "Zwróć najlepiej JSON bez markdown:",
         "{\"focusErrorTags\":[],\"recommendedDifficulty\":1,\"recommendedExerciseTypes\":[],\"reasonPl\":\"\"}",
         "Jeśli nie możesz, odpowiedz krótkim tekstem po polsku."
+      ].join("\n"),
+      user: JSON.stringify(payload, null, 2)
+    };
+  }
+  if (payload.task === "anki_metadata_classification") {
+    return {
+      system: [
+        "Klasyfikujesz metadane słówek francusko-polskich dla lokalnej aplikacji nauki.",
+        "Lokalny walidator jest jedynym źródłem prawdy — Twoja odpowiedź jest tylko sugestią.",
+        "Zwróć WYŁĄCZNIE poprawny JSON bez markdown:",
+        "{\"items\":[{\"id\":\"\",\"fr\":\"\",\"type\":\"unknown|noun|verb|adjective|adverb|preposition|conjunction|expression\",\"verbGroup\":null|\"er\"|\"irregular-or-unknown\",\"gender\":null|\"m\"|\"f\",\"plural\":null,\"adjectiveForms\":null,\"lemma\":\"\",\"suggestedTags\":[],\"confidence\":0.0,\"safeForSentenceGeneration\":false,\"reasonPl\":\"\"}]}",
+        "Dla nieregularnych czasowników używaj verbGroup: irregular-or-unknown.",
+        "safeForSentenceGeneration=true tylko dla regularnych -er lub rzeczowników z jednoznacznym rodzajnikiem.",
+        "Nie wymyślaj id spoza listy items w danych użytkownika."
       ].join("\n"),
       user: JSON.stringify(payload, null, 2)
     };

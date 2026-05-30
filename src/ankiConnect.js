@@ -14,6 +14,11 @@ const ER_ENDINGS = {
   nous: "ons"
 };
 
+/** @typedef {"sentence-ready"|"recognition-only"|"needs-review"|"invalid"} AnkiPracticeStatus */
+/** @typedef {"heuristic"|"lexicon"|"manual"|"ai"|"legacy"} AnkiMetadataSource */
+
+const VALID_PRACTICE_STATUSES = new Set(["sentence-ready", "recognition-only", "needs-review", "invalid"]);
+
 function storageOrDefault(storage) {
   return storage || window.localStorage;
 }
@@ -124,6 +129,103 @@ function lookupKnownGender(value, lexicon = []) {
   return entry?.gender || null;
 }
 
+export function isMetadataSufficientForSafeSentences(word) {
+  const fr = normalizeAnswer(word?.fr || "");
+  if (!fr || !cleanAnkiField(word?.pl)) return false;
+  if (word.type === "noun" && word.gender && CONTROLLED_NOUNS.has(fr)) return true;
+  if (word.type === "verb" && word.verbGroup === "er" && CONTROLLED_ER_VERBS.has(fr)) return true;
+  return false;
+}
+
+export function getAnkiWordPracticeStatus(word) {
+  const fr = cleanAnkiField(word?.fr);
+  const pl = cleanAnkiField(word?.pl);
+
+  if (!fr || !pl) {
+    return {
+      practiceStatus: "invalid",
+      usableForRecognition: false,
+      usableForReverseRecall: false,
+      usableForSentences: false,
+      practiceable: false
+    };
+  }
+
+  const metadataSource = word.metadataSource || (word.metadataEdited ? "manual" : "legacy");
+
+  if (metadataSource === "ai" && !word.metadataEdited) {
+    return {
+      practiceStatus: "needs-review",
+      usableForRecognition: true,
+      usableForReverseRecall: true,
+      usableForSentences: false,
+      practiceable: true
+    };
+  }
+
+  let practiceStatus = word.practiceStatus && VALID_PRACTICE_STATUSES.has(word.practiceStatus)
+    ? word.practiceStatus
+    : null;
+
+  if (!practiceStatus) {
+    if (metadataSource === "ai") {
+      practiceStatus = "needs-review";
+    } else if (isMetadataSufficientForSafeSentences(word)) {
+      practiceStatus = "sentence-ready";
+    } else {
+      practiceStatus = "recognition-only";
+    }
+  }
+
+  if (practiceStatus === "needs-review") {
+    return {
+      practiceStatus: "needs-review",
+      usableForRecognition: true,
+      usableForReverseRecall: true,
+      usableForSentences: false,
+      practiceable: true
+    };
+  }
+
+  if (practiceStatus === "invalid") {
+    return {
+      practiceStatus: "invalid",
+      usableForRecognition: false,
+      usableForReverseRecall: false,
+      usableForSentences: false,
+      practiceable: false
+    };
+  }
+
+  if (practiceStatus === "sentence-ready" && !isMetadataSufficientForSafeSentences(word)) {
+    practiceStatus = "recognition-only";
+  }
+
+  const usableForSentences = practiceStatus === "sentence-ready" && isMetadataSufficientForSafeSentences(word);
+  return {
+    practiceStatus,
+    usableForRecognition: true,
+    usableForReverseRecall: true,
+    usableForSentences,
+    practiceable: true
+  };
+}
+
+export function enrichAnkiWordMetadata(word) {
+  const status = getAnkiWordPracticeStatus(word);
+  return {
+    ...word,
+    practiceStatus: status.practiceStatus,
+    usableForRecognition: status.usableForRecognition,
+    usableForReverseRecall: status.usableForReverseRecall,
+    usableForSentences: status.usableForSentences,
+    practiceable: status.practiceable,
+    incomplete: status.practiceStatus === "invalid" || !status.usableForSentences,
+    metadataSource: word.metadataSource || (word.metadataEdited ? "manual" : "legacy"),
+    metadataConfidence: word.metadataConfidence ?? null
+  };
+}
+
 export function inferAnkiVocabularyMetadata(frenchText, lexicon = []) {
   const original = cleanAnkiField(frenchText);
   const normalized = normalizeAnswer(original);
@@ -135,7 +237,9 @@ export function inferAnkiVocabularyMetadata(frenchText, lexicon = []) {
     plural: null,
     verbGroup: null,
     adjectiveForms: null,
-    incomplete: true
+    incomplete: true,
+    metadataSource: "heuristic",
+    metadataConfidence: null
   };
   const singularMatch = apostropheNormalized.match(/^(un|une|le|la)\s+(.+)$/i);
   if (singularMatch) {
@@ -143,6 +247,7 @@ export function inferAnkiVocabularyMetadata(frenchText, lexicon = []) {
     result.type = "noun";
     result.gender = /^(un|le)$/i.test(singularMatch[1]) ? "m" : "f";
     result.incomplete = false;
+    result.metadataConfidence = 0.9;
     return result;
   }
   const elidedMatch = apostropheNormalized.match(/^l'(.+)$/i);
@@ -151,6 +256,8 @@ export function inferAnkiVocabularyMetadata(frenchText, lexicon = []) {
     result.type = "noun";
     result.gender = lookupKnownGender(result.fr, lexicon);
     result.incomplete = !result.gender;
+    result.metadataSource = result.gender ? "lexicon" : "heuristic";
+    result.metadataConfidence = result.gender ? 0.85 : null;
     return result;
   }
   const pluralMatch = apostropheNormalized.match(/^(des|les)\s+(.+)$/i);
@@ -159,33 +266,61 @@ export function inferAnkiVocabularyMetadata(frenchText, lexicon = []) {
     result.type = "noun";
     result.plural = result.fr;
     result.incomplete = true;
+    result.metadataConfidence = 0.6;
     return result;
   }
-  if (normalized.endsWith("er") && !normalized.includes(" ")) {
-    result.type = "verb";
-    result.verbGroup = "er";
-    result.incomplete = false;
-    return result;
+  if (!normalized.includes(" ")) {
+    if (normalized.endsWith("er")) {
+      result.type = "verb";
+      result.verbGroup = "er";
+      result.incomplete = false;
+      result.metadataConfidence = 0.85;
+      return result;
+    }
+    if (normalized.endsWith("ir") || normalized.endsWith("re") || normalized.endsWith("oir")) {
+      result.type = "verb";
+      result.verbGroup = "irregular-or-unknown";
+      result.incomplete = true;
+      result.metadataConfidence = 0.7;
+      return result;
+    }
   }
   if (original.includes(" ")) {
     result.type = "expression";
-    result.incomplete = false;
+    result.incomplete = true;
+    result.metadataConfidence = 0.5;
+    return result;
   }
+  result.incomplete = true;
+  result.metadataConfidence = null;
   return result;
 }
 
 export function getCachedAnkiVocabulary(storage) {
   try {
     const parsed = JSON.parse(storageOrDefault(storage).getItem(ANKI_VOCAB_STORAGE_KEY) || "[]");
-    return Array.isArray(parsed) ? parsed : [];
+    return Array.isArray(parsed) ? parsed.map(enrichAnkiWordMetadata) : [];
   } catch {
     return [];
   }
 }
 
+export function stripDerivedAnkiFields(word) {
+  const {
+    practiceStatus,
+    usableForRecognition,
+    usableForReverseRecall,
+    usableForSentences,
+    practiceable,
+    ...stored
+  } = word;
+  return stored;
+}
+
 export function saveCachedAnkiVocabulary(items, storage) {
-  storageOrDefault(storage).setItem(ANKI_VOCAB_STORAGE_KEY, JSON.stringify(items || []));
-  return items || [];
+  const stripped = (items || []).map(stripDerivedAnkiFields);
+  storageOrDefault(storage).setItem(ANKI_VOCAB_STORAGE_KEY, JSON.stringify(stripped));
+  return stripped.map(enrichAnkiWordMetadata);
 }
 
 function convertCardToVocabulary(card, mapping, options = {}) {
@@ -206,7 +341,8 @@ function convertCardToVocabulary(card, mapping, options = {}) {
   };
   const exampleFr = firstMappedField(["French Sentence", "Example", "Sentence", "Phrase"]);
   const examplePl = firstMappedField(["Polish Sentence", "Example Polish", "Translation", "Tłumaczenie"]);
-  return {
+  const metadataSource = inferred.metadataSource || "heuristic";
+  const baseWord = {
     id: cardId != null ? `anki-card-${cardId}` : stableFallbackId(deckName, inferred.fr, rawPolish),
     source: "anki-connect",
     ankiCardId: cardId,
@@ -227,6 +363,8 @@ function convertCardToVocabulary(card, mapping, options = {}) {
     tags: Array.from(new Set([...(Array.isArray(card.tags) ? card.tags : []), ...fieldTags])),
     difficulty: "hard",
     incomplete: inferred.incomplete,
+    metadataSource,
+    metadataConfidence: inferred.metadataConfidence ?? null,
     importedAt: now,
     lastSyncedAt: now,
     lastPracticedAt: null,
@@ -236,6 +374,7 @@ function convertCardToVocabulary(card, mapping, options = {}) {
     knownStatus: "hard",
     metadataEdited: false
   };
+  return enrichAnkiWordMetadata(baseWord);
 }
 
 export function importAnkiCardsToVocab(cardsInfo, mapping, options = {}) {
@@ -262,6 +401,9 @@ export function importAnkiCardsToVocab(cardsInfo, mapping, options = {}) {
         verbGroup: previous.verbGroup,
         adjectiveForms: previous.adjectiveForms,
         incomplete: previous.incomplete,
+        practiceStatus: previous.practiceStatus,
+        metadataSource: previous.metadataSource,
+        metadataConfidence: previous.metadataConfidence,
         metadataEdited: true
       } : {}),
       id: previous.id,
@@ -277,9 +419,23 @@ export function importAnkiCardsToVocab(cardsInfo, mapping, options = {}) {
   return saveCachedAnkiVocabulary(Array.from(byKey.values()), storage);
 }
 
+export function getAnkiPracticeStatusLabelPl(word) {
+  const status = word.practiceStatus || getAnkiWordPracticeStatus(word).practiceStatus;
+  if (status === "sentence-ready") return "Zdania + słownictwo";
+  if (status === "recognition-only") return "Tylko słownictwo";
+  if (status === "needs-review") return "Do sprawdzenia";
+  if (status === "invalid") return "Nieprawidłowe dane";
+  return "Tylko słownictwo";
+}
+
 export function updateCachedAnkiWord(wordId, updates, storage) {
   const items = getCachedAnkiVocabulary(storage).map((item) => item.id === wordId
-    ? { ...item, ...updates, metadataEdited: true }
+    ? enrichAnkiWordMetadata({
+      ...item,
+      ...updates,
+      metadataEdited: true,
+      metadataSource: updates.metadataSource || "manual"
+    })
     : item);
   saveCachedAnkiVocabulary(items, storage);
   return items.find((item) => item.id === wordId) || null;
@@ -378,7 +534,8 @@ function nounExercises(word, certified) {
 
 function verbExercises(word, certified) {
   const infinitive = normalizeAnswer(word.fr);
-  if (word.verbGroup !== "er" || !CONTROLLED_ER_VERBS.has(infinitive) || !certified.has("er-verbs-present")) return [];
+  if (word.verbGroup !== "er") return [];
+  if (!CONTROLLED_ER_VERBS.has(infinitive) || !certified.has("er-verbs-present")) return [];
   const stem = word.fr.slice(0, -2);
   return Object.entries(ER_ENDINGS).map(([pronoun, ending]) => {
     const displayPronoun = pronoun.charAt(0).toUpperCase() + pronoun.slice(1);
@@ -482,25 +639,132 @@ function scaffoldedWordExercises(word, allWords, seed) {
   return steps;
 }
 
+function interleaveExerciseQueues(queues) {
+  const copies = queues.map((queue) => [...queue]);
+  const output = [];
+  let added = true;
+  while (added) {
+    added = false;
+    for (const queue of copies) {
+      if (queue.length) {
+        output.push(queue.shift());
+        added = true;
+      }
+    }
+  }
+  return output;
+}
+
+export function hasConsecutiveSameWord(exercises) {
+  for (let index = 1; index < exercises.length; index += 1) {
+    const previousId = exercises[index - 1]?.sourceWordIds?.[0];
+    const currentId = exercises[index]?.sourceWordIds?.[0];
+    if (previousId && currentId && previousId === currentId) return true;
+  }
+  return false;
+}
+
+export function selectIntensiveLeechWords(words = []) {
+  const enriched = (words || []).map(enrichAnkiWordMetadata).filter((word) => word.practiceable);
+  return enriched.filter((word) => {
+    if (word.knownStatus === "hard" || word.difficulty === "hard") return true;
+    if ((word.wrongCount || 0) > (word.correctCount || 0)) return true;
+    if ((word.tags || []).some((tag) => /leech|trudne/i.test(String(tag)))) return true;
+    return false;
+  }).sort((left, right) => (right.wrongCount || 0) - (left.wrongCount || 0));
+}
+
+function buildIntensiveLeechSequence(word, allWords, seed, certified) {
+  const steps = [revealCardExercise(word)];
+  const choice = multipleChoiceExercise(word, allWords, seed);
+  if (choice) steps.push(choice);
+  steps.push(
+    assistedRecallExercise(word),
+    freeRecallExercise(word),
+    freeRecallExercise(word, "pl-fr")
+  );
+  if (word.usableForSentences) {
+    const nounTemplates = nounExercises(word, certified);
+    const verbTemplates = verbExercises(word, certified);
+    if (nounTemplates.length) steps.push(nounTemplates[0]);
+    else if (verbTemplates.length) steps.push(verbTemplates[0]);
+  }
+  return steps.map((exercise) => ({
+    ...exercise,
+    ankiIntensiveLeech: true,
+    id: exercise.id.replace(/^anki-/, "anki-leech-")
+  }));
+}
+
+function scheduleIntensiveRepeats(exercises, repeatSteps, seed, minGap = 3) {
+  const output = [...exercises];
+  let anchor = Math.max(0, output.length - 1);
+  repeatSteps.forEach((repeat, index) => {
+    const gap = minGap + ((seed + index) % 3);
+    const insertAt = Math.min(output.length, anchor + gap);
+    output.splice(insertAt, 0, repeat);
+    anchor = insertAt;
+  });
+  return output;
+}
+
+export function generateIntensiveLeechPracticeSet({ words, certifiedGrammar = [], seed = 1 }) {
+  const leechWords = selectIntensiveLeechWords(words);
+  if (!leechWords.length) return [];
+  const certified = new Set(certifiedGrammar);
+  const sequences = leechWords.map((word, index) =>
+    buildIntensiveLeechSequence(word, leechWords, seed + index, certified)
+  );
+  const interleaved = interleaveExerciseQueues(sequences);
+  const repeatQueues = leechWords.map((word, index) => [
+    assistedRecallExercise(word),
+    freeRecallExercise(word, "pl-fr")
+  ].map((exercise) => ({
+    ...exercise,
+    ankiIntensiveLeech: true,
+    id: `anki-leech-repeat-${word.id}-${index}-${exercise.ankiPracticeMode}`
+  })));
+  const repeatSteps = interleaveExerciseQueues(repeatQueues);
+  return scheduleIntensiveRepeats(interleaved, repeatSteps, seed);
+}
+
+export function injectIntensiveLeechRetry(exercises, currentIndex, word, allWords, seed = 1) {
+  const retryExercise = {
+    ...assistedRecallExercise(word),
+    ankiIntensiveLeech: true,
+    id: `anki-leech-retry-${word.id}-${seed}-${currentIndex}`
+  };
+  const gap = 3 + (seed % 3);
+  const insertAt = Math.min(exercises.length, currentIndex + 1 + gap);
+  const next = [...exercises];
+  next.splice(insertAt, 0, retryExercise);
+  return next;
+}
+
 export function generateAnkiPracticeSet({ words, wordIds, count = 5, mode = "mixed_review", certifiedGrammar = [], seed = 1 }) {
+  if (mode === "intensive_leeches") {
+    const filtered = (words || []).filter((word) => !wordIds?.length || wordIds.includes(word.id));
+    return generateIntensiveLeechPracticeSet({ words: filtered, certifiedGrammar, seed });
+  }
+  const enrichedWords = (words || []).map(enrichAnkiWordMetadata).filter((word) => word.practiceable);
   const selected = seededShuffle(
-    (words || []).filter((word) => !wordIds?.length || wordIds.includes(word.id)),
+    enrichedWords.filter((word) => !wordIds?.length || wordIds.includes(word.id)),
     seed
   ).slice(0, Math.max(0, count));
   const certified = new Set(certifiedGrammar);
   const candidates = [];
   selected.forEach((word, index) => {
     if (mode === "recognition") {
-      const choice = multipleChoiceExercise(word, words || [], seed + index);
+      const choice = multipleChoiceExercise(word, enrichedWords, seed + index);
       candidates.push(choice || revealCardExercise(word));
       return;
     }
     if (wordNeedsScaffold(word)) {
-      candidates.push(...scaffoldedWordExercises(word, words || [], seed + index));
+      candidates.push(...scaffoldedWordExercises(word, enrichedWords, seed + index));
       return;
     }
     candidates.push(freeRecallExercise(word), freeRecallExercise(word, "pl-fr"));
-    if (!word.incomplete && (word.correctCount || 0) >= 2) {
+    if (word.usableForSentences && (word.correctCount || 0) >= 2) {
       if (word.type === "noun") candidates.push(...nounExercises(word, certified));
       if (word.type === "verb") candidates.push(...verbExercises(word, certified));
     }
@@ -547,14 +811,25 @@ export function recordAnkiPracticeAttempt(exercise, validation, userAnswer, opti
 
 export function getAnkiCacheSummary(storage) {
   const words = getCachedAnkiVocabulary(storage);
-  const incomplete = words.filter((word) => word.incomplete).length;
+  const sentenceReady = words.filter((word) => word.practiceStatus === "sentence-ready").length;
+  const recognitionOnly = words.filter((word) => word.practiceStatus === "recognition-only").length;
+  const needsReview = words.filter((word) => word.practiceStatus === "needs-review").length;
+  const invalid = words.filter((word) => word.practiceStatus === "invalid").length;
+  const practiceable = words.filter((word) => word.practiceable).length;
   const hard = words.filter((word) => word.knownStatus === "hard" || word.difficulty === "hard").length;
   const lastSyncedAt = words.map((word) => word.lastSyncedAt).filter(Boolean).sort().at(-1) || null;
   return {
     total: words.length,
-    usable: words.length - incomplete,
-    incomplete,
+    practiceable,
+    sentenceReady,
+    recognitionOnly,
+    needsReview,
+    invalid,
     hard,
-    lastSyncedAt
+    lastSyncedAt,
+    /** @deprecated use practiceable — words eligible for vocabulary practice (not invalid) */
+    usable: practiceable,
+    /** @deprecated count of words not ready for safe sentence generation */
+    incomplete: recognitionOnly + needsReview + invalid
   };
 }

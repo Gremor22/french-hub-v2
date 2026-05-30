@@ -9,7 +9,13 @@ import {
   testAiCoachConnection,
   normalizeAiResponse
 } from "./aiCoach.js";
-import { validateFrenchResponse } from "./validator.js";
+import {
+  buildAnkiMetadataClassificationPayload,
+  confirmedMetadataFromSuggestion,
+  getAmbiguousAnkiWords,
+  isSafeAiMetadataSuggestion,
+  validateAnkiMetadataClassificationResponse
+} from "./ankiMetadataClassifier.js";
 import {
   getPostAttemptExplanation,
   getSafePreAttemptHint,
@@ -32,12 +38,15 @@ import {
   findAnkiCards,
   generateAnkiPracticeSet,
   getAnkiCacheSummary,
+  getAnkiPracticeStatusLabelPl,
   getAnkiCardsInfo,
   getAnkiDeckNames,
   getCachedAnkiVocabulary,
   importAnkiCardsToVocab,
+  injectIntensiveLeechRetry,
   recordAnkiPracticeAttempt,
   refreshCachedAnkiVocabulary,
+  selectIntensiveLeechWords,
   testAnkiConnection,
   updateCachedAnkiWord
 } from "./ankiConnect.js";
@@ -373,7 +382,10 @@ export class UI {
       practiceValidation: null,
       practiceHintShown: false,
       practiceRevealShown: false,
-      practiceMessage: ""
+      practiceMessage: "",
+      practiceMode: "mixed_review",
+      aiSuggestions: [],
+      aiClassificationMessage: ""
     };
     this.appState = {
       currentView: "module",
@@ -603,12 +615,13 @@ export class UI {
         <article class="panel anki-summary-panel">
           <p class="eyebrow">Słownictwo</p>
           <h3>Trudne słówka z Anki</h3>
-          <p>Zaimportowane: <strong>${ankiSummary.total}</strong> • trudne: <strong>${ankiSummary.hard}</strong> • wymagają danych: <strong>${ankiSummary.incomplete}</strong></p>
+          <p>Zaimportowane: <strong>${ankiSummary.total}</strong> • możliwe do ćwiczenia: <strong>${ankiSummary.practiceable}</strong> • gotowe do zdań: <strong>${ankiSummary.sentenceReady}</strong> • trudne: <strong>${ankiSummary.hard}</strong></p>
           ${ankiSummary.total ? `<p class="muted">Ćwiczenia działają z lokalnej pamięci, także gdy Anki jest zamknięte.</p>` : `<p class="muted">Pobierz karty przez AnkiConnect, aby utworzyć lokalny zestaw słówek.</p>`}
           <div class="button-row">
             <button class="secondary-action" id="openAnkiImportBtn">Pobierz z Anki</button>
             <button class="secondary-action" id="practiceFiveAnkiBtn" ${ankiSummary.total ? "" : "disabled"}>Ćwicz 5 trudnych słówek</button>
             <button class="secondary-action" id="practiceTenAnkiBtn" ${ankiSummary.total ? "" : "disabled"}>Ćwicz 10 mieszanych zdań</button>
+            <button class="secondary-action" id="practiceIntensiveLeechBtn" ${ankiSummary.hard ? "" : "disabled"}>Intensywna powtórka trudnych słów</button>
           </div>
         </article>
       </section>
@@ -636,6 +649,9 @@ export class UI {
     });
     this.view.querySelector("#practiceTenAnkiBtn")?.addEventListener("click", () => {
       this.startCachedAnkiPractice(10, "mixed_review");
+    });
+    this.view.querySelector("#practiceIntensiveLeechBtn")?.addEventListener("click", () => {
+      this.startCachedAnkiPractice(0, "intensive_leeches");
     });
     this.scrollToViewStart();
   }
@@ -1497,9 +1513,15 @@ export class UI {
       <li><strong>${escapeHtml(String(card.deckName || ""))}</strong> — ${escapeHtml(Object.values(card.fields || {}).map((item) => item?.value || "").join(" | ").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim())}</li>
     `).join("");
     const allWords = getCachedAnkiVocabulary();
+    const ambiguousCount = getAmbiguousAnkiWords(allWords).length;
+    const aiReady = isAiCoachEnabled(this.settings);
     const filteredWords = allWords.filter((word) => {
       if (this.ankiState.filter === "hard") return word.knownStatus === "hard" || word.difficulty === "hard";
-      if (this.ankiState.filter === "incomplete") return word.incomplete;
+      if (this.ankiState.filter === "sentence-ready") return word.practiceStatus === "sentence-ready";
+      if (this.ankiState.filter === "recognition-only") return word.practiceStatus === "recognition-only";
+      if (this.ankiState.filter === "needs-review") return word.practiceStatus === "needs-review";
+      if (this.ankiState.filter === "invalid") return word.practiceStatus === "invalid";
+      if (this.ankiState.filter === "incomplete") return word.practiceStatus === "recognition-only" || word.practiceStatus === "needs-review";
       if (this.ankiState.filter === "known") return word.knownStatus === "known";
       if (this.ankiState.filter === "recently-wrong") return (word.wrongCount || 0) > 0;
       return true;
@@ -1520,13 +1542,32 @@ export class UI {
             <option value="f" ${word.gender === "f" ? "selected" : ""}>f</option>
           </select>
         </td>
+        <td>
+          <select data-anki-edit="verbGroup" ${word.type === "verb" ? "" : "disabled"} aria-label="Grupa czasownika ${escapeHtml(word.fr)}">
+            <option value="" ${!word.verbGroup ? "selected" : ""}>-</option>
+            <option value="er" ${word.verbGroup === "er" ? "selected" : ""}>regularny -er</option>
+            <option value="irregular-or-unknown" ${word.verbGroup === "irregular-or-unknown" ? "selected" : ""}>nieregularny / nieznana grupa</option>
+          </select>
+        </td>
         <td><input data-anki-edit="plural" value="${escapeHtml(word.plural || "")}" aria-label="Liczba mnoga ${escapeHtml(word.fr)}"></td>
-        <td>${word.incomplete ? "tylko słownictwo" : "zdania + słownictwo"}</td>
+        <td>${escapeHtml(getAnkiPracticeStatusLabelPl(word))}</td>
         <td class="anki-actions">
           <button class="icon-action" data-anki-action="save-word" title="Zapisz metadane">Zapisz</button>
           <button class="icon-action" data-anki-action="mark-hard" title="Oznacz jako trudne">Trudne</button>
           <button class="icon-action" data-anki-action="mark-known" title="Oznacz jako znane">Znane</button>
           <button class="icon-action danger-action" data-anki-action="delete-word" title="Usuń wyłącznie z French Hub">Usuń</button>
+        </td>
+      </tr>
+    `).join("");
+    const aiSuggestionRows = (this.ankiState.aiSuggestions || []).map((entry) => `
+      <tr data-ai-suggestion-id="${escapeHtml(entry.suggestion.id)}">
+        <td>${escapeHtml(entry.suggestion.fr)}</td>
+        <td>${escapeHtml(entry.suggestion.type)}${entry.suggestion.verbGroup ? ` / ${escapeHtml(entry.suggestion.verbGroup)}` : ""}${entry.suggestion.gender ? ` / ${escapeHtml(entry.suggestion.gender)}` : ""}</td>
+        <td>${entry.suggestion.confidence != null ? `${Math.round(entry.suggestion.confidence * 100)}%` : "—"}</td>
+        <td>${escapeHtml(entry.suggestion.reasonPl || "")}</td>
+        <td class="anki-actions">
+          <button class="icon-action" data-ai-suggestion-action="approve">Zatwierdź</button>
+          <button class="icon-action" data-ai-suggestion-action="reject">Odrzuć</button>
         </td>
       </tr>
     `).join("");
@@ -1538,8 +1579,11 @@ export class UI {
         <p class="muted">${escapeHtml(statusText)}</p>
         <div class="anki-metrics">
           <span>Zaimportowane: <strong>${summary.total}</strong></span>
-          <span>Gotowe do zdań: <strong>${summary.usable}</strong></span>
-          <span>Niekompletne: <strong>${summary.incomplete}</strong></span>
+          <span>Możliwe do ćwiczenia: <strong>${summary.practiceable}</strong></span>
+          <span>Gotowe do zdań: <strong>${summary.sentenceReady}</strong></span>
+          <span>Tylko słownictwo: <strong>${summary.recognitionOnly}</strong></span>
+          <span>Do sprawdzenia: <strong>${summary.needsReview}</strong></span>
+          <span>Nieprawidłowe: <strong>${summary.invalid}</strong></span>
           <span>Trudne: <strong>${summary.hard}</strong></span>
         </div>
         ${summary.lastSyncedAt ? `<p class="field-hint">Ostatnia synchronizacja: ${escapeHtml(new Date(summary.lastSyncedAt).toLocaleString("pl-PL"))}</p>` : ""}
@@ -1584,13 +1628,24 @@ export class UI {
           <h3>Zapisane słówka</h3>
           <label class="field-label">Filtr
             <select id="ankiFilter">
-              ${[["all", "wszystkie"], ["hard", "trudne"], ["incomplete", "niekompletne"], ["known", "znane"], ["recently-wrong", "ostatnio błędne"]].map(([value, label]) => `<option value="${value}" ${this.ankiState.filter === value ? "selected" : ""}>${label}</option>`).join("")}
+              ${[["all", "wszystkie"], ["hard", "trudne"], ["sentence-ready", "zdania + słownictwo"], ["recognition-only", "tylko słownictwo"], ["needs-review", "do sprawdzenia"], ["invalid", "nieprawidłowe"], ["known", "znane"], ["recently-wrong", "ostatnio błędne"]].map(([value, label]) => `<option value="${value}" ${this.ankiState.filter === value ? "selected" : ""}>${label}</option>`).join("")}
             </select>
           </label>
-          ${wordRows ? `<div class="table-scroll"><table class="anki-table"><thead><tr><th>Francuski</th><th>Polski</th><th>Typ</th><th>Rodzaj</th><th>L.mn.</th><th>Status</th><th>Akcje</th></tr></thead><tbody>${wordRows}</tbody></table></div>` : `<p class="muted">Brak lokalnie zapisanych słówek.</p>`}
+          <p class="field-hint">Grupa czasownika: „regularny -er” może kwalifikować do bezpiecznych szablonów tylko przy certyfikowanych modułach; „nieregularny / nieznana grupa” pozostaje wyłącznie w słownictwie.</p>
+          ${wordRows ? `<div class="table-scroll"><table class="anki-table"><thead><tr><th>Francuski</th><th>Polski</th><th>Typ</th><th>Rodzaj</th><th>Grupa czas.</th><th>L.mn.</th><th>Status</th><th>Akcje</th></tr></thead><tbody>${wordRows}</tbody></table></div>` : `<p class="muted">Brak lokalnie zapisanych słówek.</p>`}
           <div class="button-row">
             <button class="secondary-action" data-anki-action="practice-cache" ${summary.total ? "" : "disabled"}>Ćwicz zapisane słówka</button>
+            <button class="secondary-action" data-anki-action="practice-intensive" ${selectIntensiveLeechWords(allWords).length ? "" : "disabled"}>Intensywna powtórka trudnych słów</button>
+            <button class="secondary-action" data-anki-action="classify-ai" ${ambiguousCount && aiReady ? "" : "disabled"} title="${aiReady ? "" : "Włącz AI Coach w ustawieniach"}">Klasyfikuj niejasne słowa przez AI (${ambiguousCount})</button>
+            ${ambiguousCount && !aiReady ? `<span class="muted">AI niedostępne — lokalna praktyka słownictwa nadal działa.</span>` : ""}
+            ${this.ankiState.aiSuggestions.length ? `<button class="secondary-action" data-ai-suggestion-action="approve-safe">Zatwierdź bezpieczne propozycje zbiorczo</button>` : ""}
           </div>
+          ${this.ankiState.aiClassificationMessage ? `<p class="feedback neutral">${escapeHtml(this.ankiState.aiClassificationMessage)}</p>` : ""}
+          ${this.ankiState.aiSuggestions.length ? `
+            <h3>Sugestie AI do sprawdzenia</h3>
+            <p class="field-hint">Sugestie AI nie włączają automatycznie ćwiczeń zdaniowych. Lokalne reguły bezpieczeństwa mają pierwszeństwo.</p>
+            <div class="table-scroll"><table class="anki-table"><thead><tr><th>Słowo</th><th>Propozycja</th><th>Pewność</th><th>Wyjaśnienie</th><th>Akcje</th></tr></thead><tbody>${aiSuggestionRows}</tbody></table></div>
+          ` : ""}
         ` : ""}
       </article>
     `;
@@ -1627,6 +1682,10 @@ export class UI {
           this.startCachedAnkiPractice(5, "mixed_review");
           return;
         }
+        if (action === "practice-intensive") {
+          this.startCachedAnkiPractice(0, "intensive_leeches");
+          return;
+        }
         const row = event.currentTarget.closest("[data-anki-word-id]");
         if (row) {
           const id = row.dataset.ankiWordId;
@@ -1637,12 +1696,14 @@ export class UI {
             const type = row.querySelector("[data-anki-edit='type']").value;
             const gender = row.querySelector("[data-anki-edit='gender']").value || null;
             const plural = row.querySelector("[data-anki-edit='plural']").value.trim() || null;
+            const verbGroupRaw = row.querySelector("[data-anki-edit='verbGroup']")?.value || "";
+            const verbGroup = type === "verb" ? (verbGroupRaw || null) : null;
             updateCachedAnkiWord(id, {
               type,
               gender,
               plural,
-              verbGroup: type === "verb" ? "er" : null,
-              incomplete: type === "noun" ? !gender : type === "unknown"
+              verbGroup,
+              metadataSource: "manual"
             });
           }
           this.showAnkiMessage(action === "delete-word" ? "Usunięto słówko wyłącznie z pamięci French Hub." : "Zapisano status słówka.");
@@ -1686,12 +1747,97 @@ export class UI {
             const items = await refreshCachedAnkiVocabulary({ lexicon: this.database.lexicon || [] });
             this.showAnkiMessage(`Odświeżono lokalne słówka: ${items.length}.`, true);
           }
+          if (action === "classify-ai") {
+            if (!isAiCoachEnabled(this.settings)) {
+              this.ankiState.aiClassificationMessage = "AI Coach jest wyłączony. Lokalna praktyka słownictwa nadal działa.";
+              this.renderAnki();
+              return;
+            }
+            const words = getCachedAnkiVocabulary();
+            const payload = buildAnkiMetadataClassificationPayload(words);
+            if (!payload.items.length) {
+              this.ankiState.aiClassificationMessage = "Brak niejasnych słów do klasyfikacji.";
+              this.renderAnki();
+              return;
+            }
+            const response = await callAiCoach(payload, this.settings);
+            const validated = validateAnkiMetadataClassificationResponse(
+              response,
+              payload.items.map((item) => item.id)
+            );
+            if (!validated.ok || !validated.items.length) {
+              this.ankiState.aiClassificationMessage = "Nie udało się odczytać odpowiedzi AI. Lokalna praktyka słownictwa nadal działa.";
+              this.renderAnki();
+              return;
+            }
+            const byId = new Map(words.map((word) => [word.id, word]));
+            this.ankiState.aiSuggestions = validated.items
+              .map((suggestion) => ({ suggestion, word: byId.get(suggestion.id) }))
+              .filter((entry) => entry.word);
+            this.ankiState.aiClassificationMessage = `Otrzymano ${this.ankiState.aiSuggestions.length} sugestii do sprawdzenia.`;
+            this.renderAnki();
+          }
         } catch (error) {
           console.warn("[AnkiConnect UI] action failed", { action, code: error.code || "anki_unavailable" });
-          this.showAnkiMessage("Nie udało się połączyć z Anki. Upewnij się, że Anki jest otwarte i AnkiConnect działa.", false);
+          if (action === "classify-ai") {
+            this.ankiState.aiClassificationMessage = "Klasyfikacja AI jest chwilowo niedostępna. Lokalna praktyka słownictwa nadal działa.";
+            this.renderAnki();
+          } else {
+            this.showAnkiMessage("Nie udało się połączyć z Anki. Upewnij się, że Anki jest otwarte i AnkiConnect działa.", false);
+          }
         } finally {
           if (button.isConnected) button.disabled = false;
         }
+      });
+    });
+    this.view.querySelectorAll("[data-ai-suggestion-action]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const action = button.dataset.aiSuggestionAction;
+        if (action === "approve-safe") {
+          const remaining = [];
+          for (const entry of this.ankiState.aiSuggestions || []) {
+            if (isSafeAiMetadataSuggestion(entry.suggestion, entry.word)) {
+              const confirmed = confirmedMetadataFromSuggestion(entry.suggestion, entry.word);
+              updateCachedAnkiWord(entry.suggestion.id, {
+                type: confirmed.type,
+                gender: confirmed.gender,
+                plural: confirmed.plural,
+                verbGroup: confirmed.verbGroup,
+                metadataSource: "manual",
+                metadataConfidence: confirmed.metadataConfidence
+              });
+            } else {
+              remaining.push(entry);
+            }
+          }
+          this.ankiState.aiSuggestions = remaining;
+          this.ankiState.aiClassificationMessage = "Zatwierdzono bezpieczne propozycje AI.";
+          this.renderAnki();
+          return;
+        }
+        const row = button.closest("[data-ai-suggestion-id]");
+        if (!row) return;
+        const suggestionId = row.dataset.aiSuggestionId;
+        const entry = (this.ankiState.aiSuggestions || []).find((item) => item.suggestion.id === suggestionId);
+        if (!entry) return;
+        if (action === "approve") {
+          const confirmed = confirmedMetadataFromSuggestion(entry.suggestion, entry.word);
+          updateCachedAnkiWord(entry.suggestion.id, {
+            type: confirmed.type,
+            gender: confirmed.gender,
+            plural: confirmed.plural,
+            verbGroup: confirmed.verbGroup,
+            metadataSource: "manual",
+            metadataConfidence: confirmed.metadataConfidence
+          });
+          this.ankiState.aiSuggestions = this.ankiState.aiSuggestions.filter((item) => item.suggestion.id !== suggestionId);
+          this.ankiState.aiClassificationMessage = "Zatwierdzono sugestię AI.";
+        }
+        if (action === "reject") {
+          this.ankiState.aiSuggestions = this.ankiState.aiSuggestions.filter((item) => item.suggestion.id !== suggestionId);
+          this.ankiState.aiClassificationMessage = "Odrzucono sugestię AI.";
+        }
+        this.renderAnki();
       });
     });
   }
@@ -1714,9 +1860,15 @@ export class UI {
     this.ankiState.practiceHintShown = false;
     this.ankiState.practiceRevealShown = false;
     this.ankiState.practiceMessage = "";
+    this.ankiState.practiceMode = mode;
+    const leechCount = mode === "intensive_leeches" ? selectIntensiveLeechWords(words).length : 0;
     this.ankiState.message = exercises.length
-      ? "Ćwiczenia korzystają z lokalnie zapisanych słówek."
-      : "Generator nie znalazł bezpiecznych ćwiczeń dla tych słówek. Uzupełnij metadane albo wybierz prostszy tryb.";
+      ? mode === "intensive_leeches"
+        ? `Tryb intensywny: ${leechCount} trudnych słów, ${exercises.length} ćwiczeń (z lokalnej pamięci).`
+        : "Ćwiczenia korzystają z lokalnie zapisanych słówek."
+      : mode === "intensive_leeches"
+        ? "Brak trudnych słów kwalifikujących się do intensywnej powtórki."
+        : "Generator nie znalazł bezpiecznych ćwiczeń dla tych słówek. Uzupełnij metadane albo wybierz prostszy tryb.";
     if (exercises.length) {
       this.renderAnkiPracticeView();
     } else {
@@ -1729,6 +1881,9 @@ export class UI {
     if (!exercise) return "";
     const feedback = this.ankiState.practiceValidation;
     const mode = exercise.ankiPracticeMode || "free_recall";
+    const intensiveMeta = this.ankiState.practiceMode === "intensive_leeches"
+      ? `<span>Pozostało trudnych słów: ${selectIntensiveLeechWords(getCachedAnkiVocabulary()).length}</span>`
+      : "";
     const status = exercise.sourceWord?.knownStatus === "hard"
       ? "trudne"
       : exercise.sourceWord?.knownStatus === "known"
@@ -1753,6 +1908,7 @@ export class UI {
         <p class="eyebrow">Ćwiczenie słówek z Anki</p>
         <div class="anki-practice-meta">
           <span>Karta ${this.ankiState.practiceIndex + 1} / ${this.ankiState.practiceExercises.length}</span>
+          ${intensiveMeta}
           <span class="phase-pill">${escapeHtml(status)}</span>
         </div>
         <h2>${escapeHtml(exercise.promptPl)}</h2>
@@ -1837,6 +1993,19 @@ export class UI {
           recordAnkiPracticeAttempt(exercise, validation, remembered ? "Pamiętam" : "Nie pamiętam", {
             profileId: this.progressStore.getActiveProfileId()
           });
+          if (this.ankiState.practiceMode === "intensive_leeches" && !remembered) {
+            const wordId = exercise.sourceWordIds?.[0];
+            const word = getCachedAnkiVocabulary().find((item) => item.id === wordId);
+            if (word) {
+              this.ankiState.practiceExercises = injectIntensiveLeechRetry(
+                this.ankiState.practiceExercises,
+                this.ankiState.practiceIndex,
+                word,
+                getCachedAnkiVocabulary(),
+                Date.now()
+              );
+            }
+          }
           this.ankiState.practiceValidation = validation;
           this.ankiState.practiceRevealShown = true;
           preserveAndRender();
@@ -1861,6 +2030,19 @@ export class UI {
       }
       const validation = validateFrenchResponse(exercise, answer, this.database, this.progressStore);
       recordAnkiPracticeAttempt(exercise, validation, answer, { profileId: this.progressStore.getActiveProfileId() });
+      if (this.ankiState.practiceMode === "intensive_leeches" && validation.status === "wrong") {
+        const wordId = exercise.sourceWordIds?.[0];
+        const word = getCachedAnkiVocabulary().find((item) => item.id === wordId);
+        if (word) {
+          this.ankiState.practiceExercises = injectIntensiveLeechRetry(
+            this.ankiState.practiceExercises,
+            this.ankiState.practiceIndex,
+            word,
+            getCachedAnkiVocabulary(),
+            Date.now()
+          );
+        }
+      }
       this.ankiState.practiceValidation = validation;
       this.ankiState.practiceMessage = "";
       preserveAndRender();
