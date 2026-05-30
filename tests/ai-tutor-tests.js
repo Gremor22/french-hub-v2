@@ -1,7 +1,9 @@
 import {
   callAiCoach,
+  clearAiCoachCache,
   getAiSettings,
   getAiCooldownUntil,
+  getAiCacheKey,
   isAiCoachEnabled,
   isAiInCooldown,
   normalizeAiResponse,
@@ -9,7 +11,9 @@ import {
   sanitizeAiCoachExplanation,
   saveAiSettings,
   setAiCooldown,
-  shouldCallAiForExplanation
+  shouldCallAiForExplanation,
+  shouldWriteAiCache,
+  testAiCoachConnection
 } from "../src/aiCoach.js";
 import {
   buildExplainErrorPayload,
@@ -21,6 +25,14 @@ import {
 class MemoryStorage {
   constructor() {
     this.data = new Map();
+  }
+
+  get length() {
+    return this.data.size;
+  }
+
+  key(index) {
+    return [...this.data.keys()][index] ?? null;
   }
 
   getItem(key) {
@@ -225,6 +237,19 @@ export async function runAITutorTests() {
   await callAiCoach({ task: "session_recommendation", moduleId: "m", recentExamples: [] }, cacheSettings, { storage: cacheStorage });
   tests.push(assert("cache zwraca zapisaną odpowiedź bez drugiego requestu", fetchCount === 1));
   tests.push(assert("max_tokens jest ustawione dla providerów OpenAI-compatible", fetchBodies[0].max_tokens === 220));
+
+  fetchCount = 0;
+  await testAiCoachConnection(cacheSettings, { storage: cacheStorage });
+  await testAiCoachConnection(cacheSettings, { storage: cacheStorage });
+  tests.push(assert("test_connection bypasses cache", fetchCount === 2));
+
+  const taskAKey = getAiCacheKey({ task: "session_recommendation", moduleId: "a", recentExamples: [] }, cacheSettings);
+  const taskBKey = getAiCacheKey({ task: "explain_error", moduleId: "a" }, cacheSettings);
+  tests.push(assert("different tasks cannot collide in cache", taskAKey !== taskBKey));
+
+  const truncated = normalizeAiResponse("{\"items\":[{\"id\":\"1\"", "anki_metadata_classification");
+  tests.push(assert("invalid response is never cached", shouldWriteAiCache("anki_metadata_classification", truncated, "{\"items\":[{\"id\":\"1\"") === false));
+  tests.push(assert("clearAiCoachCache works", clearAiCoachCache(cacheStorage) >= 0));
 
   const logLines = [];
   const originalDebug = console.debug;

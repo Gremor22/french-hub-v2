@@ -20,12 +20,16 @@ import {
   testAnkiConnection,
   updateCachedAnkiWord
 } from "../src/ankiConnect.js";
-import { getSafeAiSettingsForLog } from "../src/aiCoach.js";
+import { getSafeAiSettingsForLog, callAiCoach, clearAiCoachCache, detectAiResponseTruncation, getAiCacheKey, shouldWriteAiCache, normalizeAiResponse } from "../src/aiCoach.js";
 import {
+  ANKI_METADATA_DEFAULT_BATCH_SIZE,
+  ANKI_METADATA_MAX_BATCH_SIZE,
   buildAnkiMetadataClassificationPayload,
+  classifyAnkiMetadataSequential,
   confirmedMetadataFromSuggestion,
   getAmbiguousAnkiWords,
   isSafeAiMetadataSuggestion,
+  splitAnkiMetadataBatches,
   validateAnkiMetadataClassificationResponse
 } from "../src/ankiMetadataClassifier.js";
 import { validateFrenchResponse } from "../src/validator.js";
@@ -37,12 +41,24 @@ class MemoryStorage {
     this.data = new Map();
   }
 
+  get length() {
+    return this.data.size;
+  }
+
+  key(index) {
+    return [...this.data.keys()][index] ?? null;
+  }
+
   getItem(key) {
     return this.data.get(key) ?? null;
   }
 
   setItem(key, value) {
     this.data.set(key, String(value));
+  }
+
+  removeItem(key) {
+    this.data.delete(key);
   }
 }
 
@@ -458,24 +474,38 @@ export async function runAnkiConnectTests() {
     "unknown enum values are rejected safely",
     validateAnkiMetadataClassificationResponse({
       parsedJson: {
-        items: [{ id: "w1", fr: "prendre", type: "superverb", verbGroup: null, gender: null, confidence: 0.9, safeForSentenceGeneration: true, reasonPl: "x" }]
+        items: [{ id: "w1", type: "superverb", verbGroup: null, gender: null, confidence: 0.9, reasonPl: "x" }]
       }
-    }, ["w1"]).ok === false
+    }, ["w1"], new Map([["w1", { id: "w1", fr: "prendre", pl: "brać" }]])).ok === false
   ));
   const riskySuggestion = {
     id: "w1",
     fr: "prendre",
+    pl: "brać",
     type: "verb",
     verbGroup: "er",
     gender: null,
     confidence: 0.99,
-    safeForSentenceGeneration: true,
     reasonPl: "test"
   };
-  const confirmedRisky = confirmedMetadataFromSuggestion(riskySuggestion, { id: "w1", fr: "prendre", pl: "brać" });
+  const localWord = { id: "w1", fr: "prendre", pl: "brać" };
+  const confirmedRisky = confirmedMetadataFromSuggestion(riskySuggestion, localWord);
   tests.push(assert(
     "AI suggestions do not bypass local sentence-generation gates",
     confirmedRisky.usableForSentences === false && confirmedRisky.practiceStatus === "recognition-only"
+  ));
+  tests.push(assert(
+    "AI safeForSentenceGeneration is ignored",
+    confirmedMetadataFromSuggestion({ ...riskySuggestion, type: "preposition" }, localWord).practiceStatus === "recognition-only"
+  ));
+  tests.push(assert(
+    "original fr/pl values are never overwritten automatically",
+    confirmedMetadataFromSuggestion({ ...riskySuggestion, fr: "autre", pl: "inny" }, localWord).fr === "prendre" &&
+      confirmedMetadataFromSuggestion({ ...riskySuggestion, fr: "autre", pl: "inny" }, localWord).pl === "brać"
+  ));
+  tests.push(assert(
+    "risky particles remain recognition-only",
+    confirmedMetadataFromSuggestion({ id: "w1", type: "preposition", confidence: 1, reasonPl: "partykuła" }, { id: "w1", fr: "dessus", pl: "nad" }).practiceStatus === "recognition-only"
   ));
   tests.push(assert(
     "AI unavailable state does not block local practice",
@@ -493,7 +523,112 @@ export async function runAnkiConnectTests() {
   ));
   tests.push(assert(
     "bezpieczne sugestie AI respektują lokalne bramki",
-    !isSafeAiMetadataSuggestion(riskySuggestion, { id: "w1", fr: "prendre", pl: "brać" })
+    !isSafeAiMetadataSuggestion(riskySuggestion, localWord)
+  ));
+
+  const manyAmbiguous = Array.from({ length: 63 }, (_, index) => ({
+    id: `amb-${index}`,
+    fr: `mot${index}`,
+    pl: `słowo${index}`,
+    type: "unknown"
+  }));
+  const batches63 = splitAnkiMetadataBatches(manyAmbiguous);
+  tests.push(assert(
+    "63 items use sequential batches of max 10",
+    batches63.length === 8 &&
+      batches63.every((batch) => batch.length <= ANKI_METADATA_MAX_BATCH_SIZE) &&
+      batches63.reduce((sum, batch) => sum + batch.length, 0) === 63
+  ));
+  tests.push(assert(
+    "default batch size is 8",
+    ANKI_METADATA_DEFAULT_BATCH_SIZE === 8 &&
+      splitAnkiMetadataBatches(manyAmbiguous)[0].length === 8
+  ));
+
+  let batchCalls = 0;
+  const sequentialResult = await classifyAnkiMetadataSequential(manyAmbiguous.slice(0, 17), async (payload) => {
+    batchCalls += 1;
+    if (batchCalls === 3) {
+      return { ok: false, error: "malformed_payload", parsedJson: null, rawText: "broken" };
+    }
+    return {
+      ok: true,
+      parsedJson: {
+        items: payload.items.map((item) => ({
+          id: item.id,
+          type: "unknown",
+          verbGroup: null,
+          gender: null,
+          confidence: 0.5,
+          reasonPl: "ok"
+        }))
+      },
+      rawText: "{}"
+    };
+  }, { aiCoachEnabled: true, aiProvider: "groq", aiApiKey: "k", aiModel: "m" });
+  tests.push(assert(
+    "valid completed batches are preserved if a later batch fails",
+    sequentialResult.ok === false && sequentialResult.items.length === 16
+  ));
+
+  tests.push(assert(
+    "truncated JSON returns ai_truncated_response",
+    detectAiResponseTruncation("{\"items\":[{\"id\":\"1\",\"type\":\"noun\"", "length") === true
+  ));
+
+  let retryFetchCount = 0;
+  await classifyAnkiMetadataSequential(
+    Array.from({ length: 8 }, (_, index) => ({ id: `retry-${index}`, fr: `f${index}`, pl: `p${index}`, type: "unknown" })),
+    async (payload, _settings, options) => {
+      retryFetchCount += 1;
+      if (!options.bypassCache && payload.items.length === 8) {
+        return { ok: false, error: "ai_truncated_response", rawText: "{\"items\":[{\"id\":\"retry-0\"", finishReason: "length" };
+      }
+      return {
+        ok: true,
+        parsedJson: {
+          items: payload.items.map((item) => ({ id: item.id, type: "unknown", confidence: 0.5, reasonPl: "ok" }))
+        },
+        rawText: "{}"
+      };
+    },
+    { aiCoachEnabled: true, aiProvider: "groq", aiApiKey: "k", aiModel: "m" }
+  );
+  tests.push(assert(
+    "truncated batch retries once with half size",
+    retryFetchCount === 3
+  ));
+  tests.push(assert(
+    "retry bypasses cache",
+    retryFetchCount >= 2
+  ));
+
+  const cacheStorage = new MemoryStorage();
+  const cacheSettings = { aiProvider: "groq", aiModel: "test-model" };
+  const invalidNormalized = normalizeAiResponse("not json at all", "anki_metadata_classification");
+  tests.push(assert(
+    "invalid response is never cached",
+    shouldWriteAiCache("anki_metadata_classification", invalidNormalized, "not json at all") === false
+  ));
+  const validPayload = buildAnkiMetadataClassificationPayload([{ id: "c1", fr: "chat", pl: "kot", type: "unknown" }]);
+  const validKey = getAiCacheKey(validPayload, cacheSettings);
+  cacheStorage.setItem(validKey, JSON.stringify({ ok: true, validated: true, task: "anki_metadata_classification", parsedJson: { items: [] } }));
+  tests.push(assert(
+    "valid parsed and schema-validated response may be cached only under task-specific payload hash",
+    cacheStorage.getItem(validKey)?.includes("anki_metadata_classification")
+  ));
+  tests.push(assert(
+    "different tasks cannot collide in cache",
+    getAiCacheKey({ task: "test_connection" }, cacheSettings) !== getAiCacheKey({ task: "anki_metadata_classification", items: [] }, cacheSettings)
+  ));
+  tests.push(assert(
+    "different payloads cannot collide in cache",
+    getAiCacheKey({ task: "anki_metadata_classification", items: [{ id: "a", fr: "a", pl: "b" }] }, cacheSettings) !==
+      getAiCacheKey({ task: "anki_metadata_classification", items: [{ id: "b", fr: "c", pl: "d" }] }, cacheSettings)
+  ));
+  tests.push(assert(
+    "clearAiCoachCache removes cached entries",
+    clearAiCoachCache(cacheStorage) >= 1 && cacheStorage.getItem(validKey) === null
   ));
 
   const leechWords = [

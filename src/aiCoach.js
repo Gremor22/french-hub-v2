@@ -235,9 +235,91 @@ export function normalizeAiResponse(raw, task) {
 
 function maxTokensForTask(task) {
   if (task === "test_connection") return 40;
-  if (task === "anki_metadata_classification") return 1200;
+  if (task === "anki_metadata_classification") return 600;
   if (task === "session_recommendation" || task === "practice_recommendation") return 220;
   return 180;
+}
+
+const TASKS_BYPASS_CACHE_READ = new Set(["test_connection"]);
+const TASKS_BYPASS_CACHE_WRITE = new Set(["test_connection", "anki_metadata_classification"]);
+const JSON_REQUIRED_TASKS = new Set(["anki_metadata_classification"]);
+
+export function isBalancedJsonStructure(text) {
+  const source = String(text || "");
+  let depth = 0;
+  let inString = false;
+  let escape = false;
+  for (const char of source) {
+    if (escape) {
+      escape = false;
+      continue;
+    }
+    if (char === "\\" && inString) {
+      escape = true;
+      continue;
+    }
+    if (char === "\"") {
+      inString = !inString;
+      continue;
+    }
+    if (inString) continue;
+    if (char === "{" || char === "[") depth += 1;
+    if (char === "}" || char === "]") depth -= 1;
+    if (depth < 0) return false;
+  }
+  return depth === 0 && !inString;
+}
+
+export function detectAiResponseTruncation(rawText, finishReason = null) {
+  const text = String(rawText || "").trim();
+  if (!text) return false;
+  if (finishReason === "length" || finishReason === "max_tokens") return true;
+  if (!text.includes("{")) return false;
+  if (parseJsonOrNull(text)) return false;
+  if (extractJsonFromText(text)) return false;
+  return !isBalancedJsonStructure(text);
+}
+
+function shouldReadAiCache(task, options = {}) {
+  if (options.bypassCache) return false;
+  if (TASKS_BYPASS_CACHE_READ.has(task)) return false;
+  return true;
+}
+
+export function shouldWriteAiCache(task, normalized, rawText, options = {}) {
+  if (options.bypassCache) return false;
+  if (TASKS_BYPASS_CACHE_WRITE.has(task)) return false;
+  if (!normalized?.ok) return false;
+  if (normalized.error) return false;
+  if (detectAiResponseTruncation(rawText, normalized.finishReason)) return false;
+  if (JSON_REQUIRED_TASKS.has(task) && (!normalized.parsedJson || normalized.rawTextOnly)) return false;
+  return true;
+}
+
+function isValidCachedEntry(cached, task) {
+  if (!cached || cached.ok === false || cached.error) return false;
+  if (task === "anki_metadata_classification" && !cached.validated) return false;
+  return true;
+}
+
+export function clearAiCoachCache(storage = window.localStorage) {
+  const keys = [];
+  for (let index = 0; index < storage.length; index += 1) {
+    const key = storage.key(index);
+    if (key?.startsWith(`${CACHE_PREFIX}:`)) keys.push(key);
+  }
+  keys.forEach((key) => storage.removeItem(key));
+  return keys.length;
+}
+
+export function cacheValidatedAiResponse(payload, normalized, settings = getAiSettings(), storage = window.localStorage) {
+  if (!shouldWriteAiCache(payload.task, normalized, normalized.rawText, { bypassCache: false })) return false;
+  if (payload.task === "anki_metadata_classification") {
+    const cacheKey = getAiCacheKey(payload, settings);
+    writeCachedResponse(cacheKey, { ...normalized, ok: true, validated: true, cached: false }, storage);
+    return true;
+  }
+  return false;
 }
 
 function buildMessages(payload) {
@@ -265,10 +347,12 @@ function buildMessages(payload) {
       system: [
         "Klasyfikujesz metadane słówek francusko-polskich dla lokalnej aplikacji nauki.",
         "Lokalny walidator jest jedynym źródłem prawdy — Twoja odpowiedź jest tylko sugestią.",
-        "Zwróć WYŁĄCZNIE poprawny JSON bez markdown:",
-        "{\"items\":[{\"id\":\"\",\"fr\":\"\",\"type\":\"unknown|noun|verb|adjective|adverb|preposition|conjunction|expression\",\"verbGroup\":null|\"er\"|\"irregular-or-unknown\",\"gender\":null|\"m\"|\"f\",\"plural\":null,\"adjectiveForms\":null,\"lemma\":\"\",\"suggestedTags\":[],\"confidence\":0.0,\"safeForSentenceGeneration\":false,\"reasonPl\":\"\"}]}",
+        "Zwróć WYŁĄCZNIE poprawny JSON bez markdown i bez tekstu poza JSON.",
+        "Każdy reasonPl: maksymalnie 100 znaków.",
+        "Nie powtarzaj fr ani pl — id wystarczy do dopasowania.",
+        "Schema:",
+        "{\"items\":[{\"id\":\"\",\"type\":\"unknown|noun|verb|adjective|adverb|preposition|conjunction|expression\",\"verbGroup\":null|\"er\"|\"irregular-or-unknown\",\"gender\":null|\"m\"|\"f\",\"plural\":null,\"lemma\":\"\",\"confidence\":0.0,\"reasonPl\":\"\"}]}",
         "Dla nieregularnych czasowników używaj verbGroup: irregular-or-unknown.",
-        "safeForSentenceGeneration=true tylko dla regularnych -er lub rzeczowników z jednoznacznym rodzajnikiem.",
         "Nie wymyślaj id spoza listy items w danych użytkownika."
       ].join("\n"),
       user: JSON.stringify(payload, null, 2)
@@ -332,11 +416,20 @@ function writeCachedResponse(cacheKey, normalized, storage) {
 function extractRawContent(providerPayload) {
   if (typeof providerPayload === "string") return providerPayload;
   if (!providerPayload) return "";
+  if (typeof providerPayload.content === "string") return providerPayload.content;
   return providerPayload.choices?.[0]?.message?.content?.trim() ||
     providerPayload.candidates?.[0]?.content?.parts?.map((part) => part.text).join("").trim() ||
     providerPayload.text ||
     providerPayload.response ||
     "";
+}
+
+function extractFinishReason(providerPayload) {
+  if (!providerPayload || typeof providerPayload === "string") return null;
+  return providerPayload.finishReason ||
+    providerPayload.choices?.[0]?.finish_reason ||
+    providerPayload.candidates?.[0]?.finishReason ||
+    null;
 }
 
 async function parseProviderResponse(response) {
@@ -365,7 +458,11 @@ async function callOpenAiCompatible(url, payload, settings) {
       ]
     })
   });
-  return extractRawContent(await parseProviderResponse(response));
+  const json = await parseProviderResponse(response);
+  return {
+    content: extractRawContent(json),
+    finishReason: extractFinishReason(json)
+  };
 }
 
 export async function callOpenRouter(payload, settings) {
@@ -397,7 +494,11 @@ export async function callGemini(payload, settings) {
       }
     })
   });
-  return extractRawContent(await parseProviderResponse(response));
+  const json = await parseProviderResponse(response);
+  return {
+    content: extractRawContent(json),
+    finishReason: extractFinishReason(json)
+  };
 }
 
 async function providerRequest(payload, settings) {
@@ -416,7 +517,8 @@ export async function callAiCoach(payload, settings = getAiSettings(), options =
     task: payload.task,
     approxChars: JSON.stringify(payload).length,
     provider: providerSettings.aiProvider,
-    model: providerSettings.aiModel
+    model: providerSettings.aiModel,
+    bypassCache: Boolean(options.bypassCache)
   });
 
   if (!isAiCoachEnabled(providerSettings)) {
@@ -431,28 +533,73 @@ export async function callAiCoach(payload, settings = getAiSettings(), options =
   }
 
   const cacheKey = getAiCacheKey(payload, providerSettings);
-  const cached = readCachedResponse(cacheKey, storage);
-  if (cached) {
-    console.debug("[AI Coach] using cached response");
-    return { ...cached, cached: true };
+  if (shouldReadAiCache(payload.task, options)) {
+    const cached = readCachedResponse(cacheKey, storage);
+    if (isValidCachedEntry(cached, payload.task)) {
+      console.debug("[AI Coach] using cached response", { task: payload.task });
+      return { ...cached, cached: true };
+    }
   }
 
   try {
-    const raw = await providerRequest(payload, providerSettings);
-    console.debug("[AI Coach raw response]", raw);
+    const providerResult = await providerRequest(payload, providerSettings);
+    const raw = providerResult?.content ?? "";
+    const finishReason = providerResult?.finishReason ?? null;
+    console.debug("[AI Coach raw response]", {
+      task: payload.task,
+      responseChars: raw.length,
+      finishReason: finishReason || "unknown"
+    });
+    if (detectAiResponseTruncation(raw, finishReason)) {
+      return {
+        ok: false,
+        task: payload.task,
+        error: "ai_truncated_response",
+        rawText: raw,
+        parsedJson: null,
+        textPl: "",
+        explanation: null,
+        recommendation: null,
+        rawTextOnly: false,
+        finishReason,
+        cached: false
+      };
+    }
     const normalized = normalizeAiResponse(raw, payload.task);
-    console.debug("[AI Coach normalized response]", normalized);
-    if (!normalized.ok) return normalized;
-    writeCachedResponse(cacheKey, normalized, storage);
-    return normalized;
+    if (JSON_REQUIRED_TASKS.has(payload.task) && !normalized.parsedJson) {
+      return {
+        ok: false,
+        task: payload.task,
+        error: "malformed_payload",
+        rawText: raw,
+        parsedJson: null,
+        textPl: "",
+        explanation: null,
+        recommendation: null,
+        rawTextOnly: Boolean(raw),
+        finishReason,
+        cached: false
+      };
+    }
+    const enriched = { ...normalized, finishReason, cached: false };
+    console.debug("[AI Coach normalized response]", {
+      task: payload.task,
+      ok: enriched.ok,
+      error: enriched.error || null
+    });
+    if (!shouldWriteAiCache(payload.task, enriched, raw, options)) {
+      return enriched;
+    }
+    writeCachedResponse(cacheKey, enriched, storage);
+    return enriched;
   } catch (error) {
     if (error?.status === 429) setAiCooldown(60000, storage);
     throw error;
   }
 }
 
-export async function testAiCoachConnection(settings = getAiSettings()) {
-  return callAiCoach({ task: "test_connection" }, settings);
+export async function testAiCoachConnection(settings = getAiSettings(), options = {}) {
+  return callAiCoach({ task: "test_connection" }, settings, { ...options, bypassCache: true });
 }
 
 function normalizeForSafety(value) {

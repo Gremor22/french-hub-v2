@@ -1,5 +1,6 @@
 import {
   callAiCoach,
+  clearAiCoachCache,
   getAiSettings,
   getAiCooldownUntil,
   isAiCoachEnabled,
@@ -10,11 +11,10 @@ import {
   normalizeAiResponse
 } from "./aiCoach.js";
 import {
-  buildAnkiMetadataClassificationPayload,
+  classifyAnkiMetadataSequential,
   confirmedMetadataFromSuggestion,
   getAmbiguousAnkiWords,
-  isSafeAiMetadataSuggestion,
-  validateAnkiMetadataClassificationResponse
+  isSafeAiMetadataSuggestion
 } from "./ankiMetadataClassifier.js";
 import {
   getPostAttemptExplanation,
@@ -1311,6 +1311,7 @@ export class UI {
           <div class="button-row">
             <button class="primary-action" id="saveSettingsBtn">Zapisz</button>
             <button class="secondary-action" id="testAiCoachBtn">Test connection</button>
+            ${this.progressStore.isSandboxProfile() || this.shouldShowDebug() ? `<button class="secondary-action" id="clearAiCacheBtn">Wyczyść cache AI</button>` : ""}
             <button class="secondary-action" id="runTestsBtn">Uruchom testy walidacji</button>
             ${this.shouldShowDebug() ? `<button class="secondary-action" id="lexiconCoverageBtn">Raport pokrycia leksykonu</button>` : ""}
             ${this.shouldShowDebug() ? `<button class="secondary-action" id="exerciseCoverageBtn">Raport pokrycia ćwiczeń</button>` : ""}
@@ -1341,7 +1342,7 @@ export class UI {
       this.showSettingsOutput("Ustawienia zapisane.");
     });
 
-    this.view.querySelector("#testAiCoachBtn").addEventListener("click", async () => {
+    this.view.querySelector("#testAiCoachBtn")?.addEventListener("click", async () => {
       this.settings = getAiSettings();
       try {
         const normalized = await testAiCoachConnection(this.settings);
@@ -1351,6 +1352,11 @@ export class UI {
         console.warn("[ai-coach] test connection failed", error);
         this.showSettingsOutput("Nie udało się połączyć z AI Coach. Sprawdź provider, model albo API key.");
       }
+    });
+
+    this.view.querySelector("#clearAiCacheBtn")?.addEventListener("click", () => {
+      const removed = clearAiCoachCache();
+      this.showSettingsOutput(`Wyczyszczono wpisy cache AI: ${removed}.`);
     });
 
     this.view.querySelector("#runTestsBtn").addEventListener("click", async () => {
@@ -1754,27 +1760,38 @@ export class UI {
               return;
             }
             const words = getCachedAnkiVocabulary();
-            const payload = buildAnkiMetadataClassificationPayload(words);
-            if (!payload.items.length) {
+            if (!getAmbiguousAnkiWords(words).length) {
               this.ankiState.aiClassificationMessage = "Brak niejasnych słów do klasyfikacji.";
               this.renderAnki();
               return;
             }
-            const response = await callAiCoach(payload, this.settings);
-            const validated = validateAnkiMetadataClassificationResponse(
-              response,
-              payload.items.map((item) => item.id)
-            );
-            if (!validated.ok || !validated.items.length) {
-              this.ankiState.aiClassificationMessage = "Nie udało się odczytać odpowiedzi AI. Lokalna praktyka słownictwa nadal działa.";
+            this.ankiState.aiClassificationMessage = "Klasyfikowanie: paczka 0 z ?";
+            this.renderAnki();
+            const existingSuggestions = [...(this.ankiState.aiSuggestions || [])];
+            const result = await classifyAnkiMetadataSequential(words, callAiCoach, this.settings, {
+              onProgress: ({ batchIndex, totalBatches }) => {
+                this.ankiState.aiClassificationMessage = `Klasyfikowanie: paczka ${batchIndex} z ${totalBatches}`;
+                this.renderAnki();
+              }
+            });
+            if (result.error === "ai_truncated_response") {
+              this.ankiState.aiSuggestions = [...existingSuggestions, ...result.items];
+              this.ankiState.aiClassificationMessage = result.items.length
+                ? `Odpowiedź AI została ucięta w paczce ${result.stoppedAtBatch}/${result.totalBatches}. Zachowano ${result.items.length} wcześniejszych sugestii. Spróbuj ponownie; aplikacja zmniejszy paczkę słów.`
+                : "Odpowiedź AI została ucięta. Spróbuj ponownie; aplikacja zmniejszy paczkę słów.";
               this.renderAnki();
               return;
             }
-            const byId = new Map(words.map((word) => [word.id, word]));
-            this.ankiState.aiSuggestions = validated.items
-              .map((suggestion) => ({ suggestion, word: byId.get(suggestion.id) }))
-              .filter((entry) => entry.word);
-            this.ankiState.aiClassificationMessage = `Otrzymano ${this.ankiState.aiSuggestions.length} sugestii do sprawdzenia.`;
+            if (!result.ok || !result.items.length) {
+              this.ankiState.aiSuggestions = [...existingSuggestions, ...(result.items || [])];
+              this.ankiState.aiClassificationMessage = result.items?.length
+                ? `Częściowy wynik: ${result.items.length} sugestii. Nie udało się odczytać odpowiedzi AI dla późniejszej paczki. Lokalna praktyka słownictwa nadal działa.`
+                : "Nie udało się odczytać odpowiedzi AI. Lokalna praktyka słownictwa nadal działa.";
+              this.renderAnki();
+              return;
+            }
+            this.ankiState.aiSuggestions = [...existingSuggestions, ...result.items];
+            this.ankiState.aiClassificationMessage = `Otrzymano ${result.items.length} sugestii do sprawdzenia (${result.totalBatches} paczek).`;
             this.renderAnki();
           }
         } catch (error) {
